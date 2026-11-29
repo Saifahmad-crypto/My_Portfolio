@@ -65,7 +65,7 @@ body {
 .deck-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(12px, 2.8vw, 36px);
+  gap: clamp(10px, 2.4vw, 32px);
   align-items: center;
   flex: 1;
   justify-content: center;
@@ -75,7 +75,7 @@ body {
   background: none;
   border: none;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.7rem, 0.95vw, 0.82rem);
+  font-size: clamp(0.68rem, 0.9vw, 0.8rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #383633;
@@ -299,7 +299,7 @@ body {
 
 .hero-cursive-sub {
   font-family: 'Caveat', cursive;
-  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
   font-weight: 700;
   color: #2D2B28;
   text-align: right;
@@ -373,8 +373,8 @@ body {
 .polaroid-tag {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  font-size: 1.2rem;
-  line-height: 0.95;
+  font-size: 1.15rem;
+  line-height: 1.05;
   color: #F8B438;
   text-align: center;
 }
@@ -412,16 +412,16 @@ body {
   color: #FFF;
   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
-.badge-ps { left: 0; bottom: 18px; background: #001E36; color: #31A8FF; }
-.badge-ai { right: 0; bottom: 26px; background: #330000; color: #FF9A00; }
-.badge-ae { right: 8px; bottom: 2px; background: #00005B; color: #9999FF; }
+.badge-ps { left: 0; bottom: 18px; background: #0056FF; color: #FFF; }
+.badge-ai { right: 0; bottom: 26px; background: #111; color: #FF3B30; }
+.badge-ae { right: 8px; bottom: 2px; background: #7D2AE8; color: #FFF; }
 
 .contact-card-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  max-width: 260px;
+  max-width: 280px;
 }
 
 .contact-entry {
@@ -475,17 +475,18 @@ body {
 
 .tools-flex-row {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 14px;
   margin-top: 10px;
 }
 
 .tool-tile {
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 800;
   box-shadow: 0 8px 18px rgba(0,0,0,0.12);
   transition: transform 0.25s var(--ease-bounce);
@@ -496,21 +497,12 @@ body {
   transform: translateY(-6px) scale(1.08);
 }
 
-.ai-box { background: #330000; color: #FF9A00; border: 2px solid #FF9A00; }
-.capcut-box { background: #121212; color: #FFF; }
-.canva-box { background: linear-gradient(135deg, #00C4CC, #7D2AE8); color: #FFF; font-family: 'Caveat', cursive; font-size: 1.25rem; }
-.figma-box { background: #1E1E1E; }
-
-.figma-grid-icons {
-  display: grid;
-  grid-template-columns: repeat(2, 8px);
-  gap: 3px;
-}
-.figma-grid-icons span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
+.canva-box { background: linear-gradient(135deg, #00C4CC, #7D2AE8); color: #FFF; font-family: 'Caveat', cursive; font-size: 1.2rem; }
+.vn-box { background: #0E0E10; color: #FF3B30; border: 2px solid #FF3B30; font-family: 'Montserrat', sans-serif; }
+.photoroom-box { background: linear-gradient(135deg, #6C28FF, #9D6BFF); color: #FFF; }
+.picsart-box { background: linear-gradient(135deg, #FF3366, #FF6699); color: #FFF; font-size: 0.85rem; }
+.python-box { background: #1B2936; color: #FFD43B; border: 1.5px solid #FFD43B; }
+.dev-box { background: #111; color: #00FF88; border: 1.5px solid #00FF88; font-family: monospace; font-size: 1rem; }
 
 /* ====================================================
    SLIDE 3: LOGOFOLIO (3x3 Grid)
@@ -547,7 +539,7 @@ body {
 }
 
 .logo-large { font-size: 1.35rem; letter-spacing: 0.1em; }
-.serif-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; letter-spacing: 0.14em; font-weight: 700; }
+.serif-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 0.12em; font-weight: 700; }
 .cursive-title { font-family: 'Caveat', cursive; font-size: 2rem; font-weight: 700; }
 .italic-title { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.25rem; line-height: 1.1; }
 
@@ -571,9 +563,9 @@ body {
 
 .case-step-num { font-size: 1rem; font-weight: 700; color: #333; margin-bottom: 4px; }
 .case-main-name { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.2rem; line-height: 0.95; margin-bottom: 12px; }
-.cro-color { color: var(--crimson); font-family: 'Playfair Display', serif; }
-.bun-color { color: #D82218; }
-.beez-color { color: #FF661A; font-size: 3rem; }
+.cro-color { color: var(--crimson); font-family: 'Montserrat', sans-serif; text-transform: lowercase; }
+.bun-color { color: #D82218; text-transform: lowercase; }
+.beez-color { color: #FF661A; font-size: 2.8rem; text-transform: lowercase; }
 
 .case-label { font-size: 0.85rem; font-weight: 800; color: #111; margin-top: 10px; }
 .case-text { font-size: clamp(0.85rem, 1vw, 0.95rem); line-height: 1.5; color: #464440; margin-top: 2px; }
@@ -599,15 +591,15 @@ body {
   transform: translateY(-5px) scale(1.02);
 }
 
-/* Cro Haus Bento */
-.cro-1 { background: #32161A; color: #F5E5D5; font-family: 'Playfair Display', serif; font-size: 1.15rem; }
+/* Cro Haus (sudo spandr) Bento */
+.cro-1 { background: #1B2028; color: #00FF88; font-family: monospace; font-size: 1.15rem; }
 .cro-2 { background: #7C1620; color: #FFF; text-align: center; }
 .cro-3 { background: #ECE0D0; color: #7C1620; }
-.cro-4 { background: #521118; color: #FFF; }
+.cro-4 { background: #2A1015; color: #FFF; }
 .cro-5 { background: #E7D8C4; color: #32161A; }
 .cro-6 { background: #8E1B25; color: #FFF; }
 
-/* Bun Bite Bento */
+/* Bun Bite (voxtrace) Bento */
 .bun-1 { background: #801217; color: #FFCE38; font-size: 1.1rem; }
 .bun-2 { background: #1C1B1D; color: #FFCE38; text-align: center; }
 .bun-3 { background: #A01B22; color: #FFF; }
@@ -615,16 +607,16 @@ body {
 .bun-5 { background: #FFF6E5; color: #801217; }
 .bun-6 { background: #5E0D12; color: #FFCE38; }
 
-/* Beez Bento */
+/* Beez (pyverse) Bento */
 .beez-1 { background: linear-gradient(135deg, #FF6E1A, #FFA347); color: #FFF; }
-.beez-2 { background: linear-gradient(135deg, #FF3B68, #FF7B9B); color: #FFF; }
+.beez-2 { background: linear-gradient(135deg, #1B2936, #306998); color: #FFD43B; }
 .beez-3 { background: #26B2FF; color: #FFF; }
 .beez-4 { background: linear-gradient(135deg, #1A7BFF, #54B4FF); color: #FFF; }
 .beez-5 { background: linear-gradient(135deg, #6EC928, #BEE844); color: #FFF; }
 .beez-6 { background: linear-gradient(135deg, #FFDB38, #FF9B26); color: #331A00; }
 
 /* ====================================================
-   SLIDE 7: T-SHIRTS POSTERS
+   SLIDE 7: T-SHIRTS / VIDEO MOTION POSTERS
    ==================================================== */
 .posters-grid-row {
   display: grid;
@@ -676,6 +668,7 @@ body {
   display: grid;
   place-items: center;
   font-weight: 800;
+  font-size: 1.8rem;
   box-shadow: 0 6px 14px rgba(0,0,0,0.12);
 }
 .cream-tee { background: #EEE9DD; color: #333; }
@@ -733,7 +726,7 @@ body {
   gap: 6px;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   opacity: 0.95;
 }
 
@@ -848,19 +841,19 @@ body {
 .flyer-icons { font-size: 1.5rem; }
 .flyer-list { list-style: none; font-size: 0.8rem; color: #D1D5DB; display: flex; flex-direction: column; gap: 4px; }
 .flyer-list li::before { content: '▸ '; color: #F6C838; }
-.flyer-btn-dark { background: #F6C838; color: #111; font-weight: 900; font-size: 0.78rem; text-align: center; padding: 8px; border-radius: 6px; }
+.flyer-btn-dark { background: #F6C838; color: #111; font-weight: 900; font-size: 0.78rem; text-align: center; padding: 8px; border-radius: 6px; display: block; }
 
 .flyer-crimson { background: linear-gradient(160deg, #8C1D28, #4E0C13); color: #FFF; align-items: center; text-align: center; }
 .pill-tag-trans { background: rgba(255,255,255,0.18); font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 99px; }
 .flyer-crimson h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.7rem; line-height: 1; }
 .flyer-sub-text { font-size: 0.82rem; opacity: 0.9; }
 .circle-avatar-art { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.16); display: grid; place-items: center; font-size: 1.8rem; }
-.flyer-btn-white { background: #FFF; color: #8C1D28; font-weight: 800; font-size: 0.75rem; padding: 8px 20px; border-radius: 99px; }
+.flyer-btn-white { background: #FFF; color: #8C1D28; font-weight: 800; font-size: 0.75rem; padding: 8px 20px; border-radius: 99px; display: block; }
 
 .flyer-blue { background: linear-gradient(160deg, #0056FF, #002B94); color: #FFF; align-items: center; text-align: center; }
 .pill-tag-white { background: #FFF; color: #0056FF; font-size: 0.7rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
 .flyer-blue h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.7rem; line-height: 1; }
-.flyer-btn-outline { border: 1.5px solid #FFF; color: #FFF; font-weight: 800; font-size: 0.75rem; padding: 8px 20px; border-radius: 99px; }
+.flyer-btn-outline { border: 1.5px solid #FFF; color: #FFF; font-weight: 800; font-size: 0.75rem; padding: 8px 20px; border-radius: 99px; display: block; }
 
 /* ====================================================
    PERSISTENT BOTTOM TORN EDGE & WIPE CURTAIN
