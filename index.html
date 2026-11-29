@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Design Portfolio - Reel Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 9:16 INSTAGRAM REEL PHONE CONTAINER -->
+  <div class="reel-stage">
+    
+    <!-- Warm textured red wall backdrop -->
+    <div class="wall-bg">
+      <div class="wall-texture"></div>
+      <div class="wall-gradient"></div>
+      <div class="light-beam"></div>
+    </div>
+
+    <!-- Glowing 3D Headline Above Laptop -->
+    <div class="reel-header">
+      <div class="glow-title-line">
+        <span class="calligraphy-lead">M</span><span class="sub-lead">y</span>
+        <span class="serif-bold">First</span>
+      </div>
+      <div class="glow-title-line">
+        <span class="calligraphy-lead">D</span><span class="serif-bold">esign</span>
+      </div>
+      <div class="glow-title-line">
+        <span class="calligraphy-lead">P</span><span class="serif-bold">ortfolio</span>
+      </div>
+    </div>
+
+    <!-- 3D LAPTOP MOCKUP VIEWPORT -->
+    <div class="laptop-scene">
+      <div class="laptop-rig">
+        
+        <!-- Laptop Screen Unit -->
+        <div class="laptop-screen-outer">
+          <div class="laptop-bezel">
+            <div class="webcam-dot"></div>
+            
+            <!-- THE DISPLAY INNER SCREEN -->
+            <div class="laptop-display" id="portfolioScreen">
+              
+              <!-- Subtle Paper Texture Overlay inside screen -->
+              <div class="screen-grain"></div>
+
+              <!-- Top Nav Bar (as seen in reel) -->
+              <div class="screen-top-bar">
+                <div class="nav-items">
+                  <span>LOGOS</span>
+                  <span>BRAND IDENTITY</span>
+                  <span>PRESENTATION</span>
+                  <span>SOCIAL MEDIA</span>
+                  <span>AD CREATIVES</span>
+                </div>
+                <div class="nav-teal-dot"></div>
+              </div>
+
+              <!-- SLIDE TRACK -->
+              <div class="slides-wrapper" id="slidesWrapper">
+
+                <!-- 1. HERO SLIDE (PORTFOLIO + HANGING CORDED TELEPHONE) -->
+                <div class="p-slide slide-1 active" data-slide="0">
+                  <div class="hero-content">
+                    <div class="portfolio-text-wrap">
+                      <h1 class="portfolio-mega-title">
+                        <span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span class="letter-o">O
+                          <!-- Hanging Vintage Corded Burgundy Phone from 'O' -->
+                          <div class="hanging-phone-box">
+                            <svg class="phone-svg" viewBox="0 0 100 280">
+                              <!-- Coiled phone wire -->
+                              <path class="cord-path" d="M50,0 Q35,20 50,40 Q65,60 50,80 Q35,100 50,120 Q65,140 50,150 L50,160" fill="none" stroke="#681018" stroke-width="4.5" stroke-linecap="round"/>
+                              <!-- Handset Shadow -->
+                              <ellipse cx="50" cy="225" rx="18" ry="48" fill="rgba(0,0,0,0.18)" filter="blur(3px)" />
+                              <!-- Burgundy Handset body -->
+                              <g class="handset-body">
+                                <path d="M42,160 C58,158 68,168 68,182 C68,194 60,200 54,204 L52,240 C58,244 68,252 68,264 C68,278 56,286 42,284 C30,282 24,272 24,258 C24,248 30,240 36,236 L38,198 C32,194 26,186 26,174 C26,162 34,160 42,160 Z" fill="#84141E"/>
+                                <path d="M46,164 C56,164 62,172 62,182 C62,190 56,196 50,200 L48,244 C54,248 60,254 60,264 C60,272 52,278 44,278" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                              </g>
+                            </svg>
+                          </div>
+                        </span>
+                      </h1>
+                      <div class="hero-script-tag">Graphic designer</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. ABOUT ME & DESIGN TOOLS -->
+                <div class="p-slide slide-2" data-slide="1">
+                  <div class="about-split">
+                    <!-- Left: Taped Polaroid photo & contacts -->
+                    <div class="polaroid-col">
+                      <div class="polaroid-card">
+                        <div class="masking-tape"></div>
+                        <div class="photo-box">
+                          <div class="photo-banner">GRAPHIC<br>DESIGNER</div>
+                          <div class="designer-silhouette">
+                            <span class="badge-ps">Ps</span>
+                            <span class="badge-ai">Ai</span>
+                            <div class="avatar-head"></div>
+                            <div class="avatar-camera"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="contact-rows">
+                        <div class="c-row"><span class="icon-circle">📞</span><span>+92 321 9708981</span></div>
+                        <div class="c-row"><span class="icon-circle">in</span><span>hello.creativebun</span></div>
+                        <div class="c-row"><span class="icon-circle">📷</span><span>@creativebun_</span></div>
+                        <div class="c-row"><span class="icon-circle">✉️</span><span>hello.creativebun@gmail.com</span></div>
+                      </div>
+                    </div>
+                    <!-- Right: About text + Design Tools -->
+                    <div class="about-info-col">
+                      <div class="about-heading-row">• ABOUT ME</div>
+                      <p class="about-desc">
+                        Hi, I'm a Graphic Designer passionate about turning ideas into meaningful visual identities. I create thoughtful branding, eye-catching packaging, and engaging digital designs that help businesses express their personality and stand out.
+                      </p>
+                      <div class="tools-heading-row">
+                        <span>• DESIGN TOOLS</span>
+                        <svg class="hand-arrow" viewBox="0 0 60 40">
+                          <path d="M5,10 Q35,5 35,32" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+                          <path d="M28,24 L35,33 L42,25" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                      </div>
+                      <div class="tools-icons">
+                        <div class="tool-icon ai-tool">Ai</div>
+                        <div class="tool-icon capcut-tool">✂️</div>
+                        <div class="tool-icon canva-tool">Canva</div>
+                        <div class="tool-icon figma-tool">
+                          <div class="figma-dots">
+                            <span style="background:#F24E1E"></span><span style="background:#FF7262"></span>
+                            <span style="background:#A259FF"></span><span style="background:#1ABCFE"></span>
+                            <span style="background:#0ACF83"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. LOGOFOLIO -->
+                <div class="p-slide slide-3" data-slide="2">
+                  <div class="torn-badge crimson-badge">• LOGOFOLIO</div>
+                  <div class="logofolio-grid">
+                    <div class="logo-box"><strong>☕ BORISTA</strong><small>HOUSE</small></div>
+                    <div class="logo-box"><strong class="logo-pause">PAUSE</strong><small>•••</small></div>
+                    <div class="logo-box"><strong>🐾 PAWBERRY</strong></div>
+                    <div class="logo-box"><span class="serif-logo">NUVÉA</span></div>
+                    <div class="logo-box"><span class="script-logo">✦ Livora</span></div>
+                    <div class="logo-box"><strong>COURAGE</strong><small>THE FITNESS CLUB</small></div>
+                    <div class="logo-box"><span class="italic-logo">MAISON<br>MIETTE</span></div>
+                    <div class="logo-box"><span>👁️ PERSPECTIVE</span></div>
+                    <div class="logo-box"><strong>🍔 BUN<br>BITE</strong></div>
+                  </div>
+                </div>
+
+                <!-- 4. BRAND IDENTITY 1: CRO HAUS -->
+                <div class="p-slide slide-4" data-slide="3">
+                  <div class="case-study-split">
+                    <div class="case-meta">
+                      <div class="torn-badge mini-badge crimson-badge">• BRAND IDENTITY</div>
+                      <h4 class="case-num">1. Project</h4>
+                      <h2 class="case-name cro-brand">🥐 CRO<br>HAUS</h2>
+                      <div class="meta-label">ABOUT THE PROJECT</div>
+                      <p class="meta-text">CRO HAUS is an artisan bakery blending French baking traditions with modern luxury.</p>
+                      <div class="meta-label">DESIGN SOLUTION</div>
+                      <p class="meta-text">Rich burgundy and warm vanilla tones create an inviting high-end packaging experience.</p>
+                    </div>
+                    <div class="bento-mockup-grid">
+                      <div class="bento-tile bento-cro-1"><div class="mini-sign">CRO HAUS</div></div>
+                      <div class="bento-tile bento-cro-2">🥐 🥐 🥐</div>
+                      <div class="bento-tile bento-cro-3"><div class="mock-cup">CRO</div></div>
+                      <div class="bento-tile bento-cro-4"><div class="mock-bag">CRO HAUS</div></div>
+                      <div class="bento-tile bento-cro-5"><span>BAKERY</span></div>
+                      <div class="bento-tile bento-cro-6"><div class="mock-tote">TOTE</div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. BRAND IDENTITY 2: BUN BITE -->
+                <div class="p-slide slide-5" data-slide="4">
+                  <div class="case-study-split">
+                    <div class="case-meta">
+                      <div class="torn-badge mini-badge crimson-badge">2. PROJECT</div>
+                      <h2 class="case-name bun-brand">🍔 BUN<br>BITE</h2>
+                      <div class="meta-label">ABOUT THE PROJECT</div>
+                      <p class="meta-text">BUN BITE is a playful, Gen-Z burger brand inspired by loaded cheese and bold street flavors.</p>
+                      <div class="meta-label">DESIGN SOLUTION</div>
+                      <p class="meta-text">Bold mustard yellows, fiery reds, and expressive burger mascots across street food packaging.</p>
+                    </div>
+                    <div class="bento-mockup-grid">
+                      <div class="bento-tile bento-bun-1">BUN BITE</div>
+                      <div class="bento-tile bento-bun-2">🍔 SAUCY</div>
+                      <div class="bento-tile bento-bun-3">CREW TEE</div>
+                      <div class="bento-tile bento-bun-4">HOT & FRESH</div>
+                      <div class="bento-tile bento-bun-5">BURGER WRAP</div>
+                      <div class="bento-tile bento-bun-6">TAKEAWAY</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6. BRAND IDENTITY 3: BEEZ -->
+                <div class="p-slide slide-6" data-slide="5">
+                  <div class="case-study-split">
+                    <div class="case-meta">
+                      <div class="torn-badge mini-badge yellow-badge">3. PROJECT</div>
+                      <h2 class="case-name beez-brand">beez</h2>
+                      <div class="meta-label">About the Project</div>
+                      <p class="meta-text">BEEZ is a sparkling soda crafted for youthful energy, pool days, and vibrant fruit bursts.</p>
+                      <div class="meta-label">Design Solution</div>
+                      <p class="meta-text">Vibrant colorful cans, lively fruit illustrations, and retro pop aesthetics.</p>
+                    </div>
+                    <div class="bento-mockup-grid">
+                      <div class="bento-tile bento-beez-1">🍊 ORANGE</div>
+                      <div class="bento-tile bento-beez-2">🍓 BERRY</div>
+                      <div class="bento-tile bento-beez-3">🎨 PALETTE</div>
+                      <div class="bento-tile bento-beez-4">🫐 BLUE</div>
+                      <div class="bento-tile bento-beez-5">🍋 LIME</div>
+                      <div class="bento-tile bento-beez-6">4-PACK</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 7. T-SHIRTS SHOWCASE -->
+                <div class="p-slide slide-7" data-slide="6">
+                  <div class="torn-badge crimson-badge script-badge">T-Shirts</div>
+                  <div class="tshirt-cards-row">
+                    <div class="t-poster poster-1">
+                      <div class="t-top-text green">STOP 👀<br>SCROLLING</div>
+                      <div class="mockup-hoodie cream-hoodie">🌼</div>
+                      <div class="t-bottom-text">FAVORITE TEE</div>
+                    </div>
+                    <div class="t-poster poster-2">
+                      <div class="t-top-text orange">FIND<br>YOUR<br>LAYER</div>
+                      <div class="mockup-hoodie white-hoodie">🌊</div>
+                      <div class="t-bottom-text">COASTAL VIBES</div>
+                    </div>
+                    <div class="t-poster poster-3">
+                      <div class="t-top-text dark">GRAB 911<br>WHAT FITS</div>
+                      <div class="mockup-hoodie black-hoodie">PORSCHE<br>911</div>
+                      <div class="t-bottom-text">SPEED DROP</div>
+                    </div>
+                    <div class="t-poster poster-4">
+                      <div class="t-top-text red">YOUR NEXT<br><em>Obsession</em></div>
+                      <div class="mockup-hoodie maroon-hoodie">✦</div>
+                      <div class="t-bottom-text">LIMITED EDITION</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 8. PRESENTATION ORANGE BENTO -->
+                <div class="p-slide slide-8" data-slide="7">
+                  <div class="orange-presentation-grid">
+                    <div class="op-card op-manifesto">
+                      <span class="spin-asterisk">✳</span>
+                      <p>We don't just design visuals, we craft brand experiences that leave lasting impressions.</p>
+                    </div>
+                    <div class="op-card op-clients">
+                      <h4>Our Notable Clients</h4>
+                      <div class="clients-num-grid">
+                        <span>01</span><span>02</span><span>03</span>
+                        <span>04</span><span>05</span><span>06</span>
+                      </div>
+                    </div>
+                    <div class="op-card op-experience">
+                      <div class="exp-title-row">
+                        <span>Our Experience</span>
+                        <span class="spin-asterisk sm">✳</span>
+                      </div>
+                      <div class="exp-stats">
+                        <div class="stat"><strong class="count-num" data-val="5">5</strong><small>Years</small></div>
+                        <div class="stat"><strong class="count-num" data-val="50">50</strong><small>Brands</small></div>
+                        <div class="stat"><strong class="count-num" data-val="80">80</strong><small>Projects</small></div>
+                      </div>
+                    </div>
+                    <div class="op-card op-work">
+                      <h4>Our Previous Work</h4>
+                      <small>Creative branding & visual strategy</small>
+                    </div>
+                    <div class="op-card op-cta">
+                      <p>Let's Work Together to Enhance Your Brand Presence!</p>
+                      <span class="spin-asterisk">✳</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 9. SOCIAL MEDIA CAROUSEL (CRISPO) -->
+                <div class="p-slide slide-9" data-slide="8">
+                  <div class="torn-badge crimson-badge">Social Media Carousel</div>
+                  <div class="crispo-cards-row">
+                    <div class="c-card c-red card-stagger-1">
+                      <small>CRISPO</small>
+                      <h3>BETTER<br>CRUNCH</h3>
+                      <span class="c-emoji">🍗</span>
+                    </div>
+                    <div class="c-card c-cream card-stagger-2">
+                      <small>WHAT MAKES</small>
+                      <h3>CRISPO<br>DIFFERENT?</h3>
+                      <p>Double spiced crust</p>
+                    </div>
+                    <div class="c-card c-red card-stagger-3">
+                      <small>THE SECRET TO</small>
+                      <h3>PERFECT<br>CRUNCH</h3>
+                      <span class="c-emoji">🔥</span>
+                    </div>
+                    <div class="c-card c-cream card-stagger-4">
+                      <small>FROM THE</small>
+                      <h3>FIRST<br>BITE</h3>
+                      <span class="c-emoji">😋</span>
+                    </div>
+                    <div class="c-card c-red card-stagger-5">
+                      <small>READY FOR THE</small>
+                      <h3>CRUNCH?</h3>
+                      <div class="btn-order">ORDER NOW</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 10. SOCIAL POSTS FLYERS -->
+                <div class="p-slide slide-10" data-slide="9">
+                  <div class="torn-badge crimson-badge">SOCIAL POSTS</div>
+                  <div class="flyers-grid">
+                    <div class="flyer-item flyer-dark">
+                      <span class="badge-tag">24/7 AUTO</span>
+                      <h3>CAR REPAIR<br><span>SERVICES</span></h3>
+                      <div class="flyer-icons">🚗 🔧 ⚙️</div>
+                      <div class="flyer-btn">BOOK NOW</div>
+                    </div>
+                    <div class="flyer-item flyer-red">
+                      <span class="badge-tag">JOIN OUR TEAM</span>
+                      <h3>WE'RE<br>HIRING</h3>
+                      <div class="flyer-center-icon">🎨</div>
+                      <div class="flyer-btn-light">APPLY TODAY</div>
+                    </div>
+                    <div class="flyer-item flyer-blue">
+                      <span class="badge-tag">OPEN POSITION</span>
+                      <h3>WE ARE<br>HIRING</h3>
+                      <div class="flyer-center-icon">💼</div>
+                      <div class="flyer-btn-border">SEND RESUME</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Persistent Bottom Torn Crimson & Gold Paper -->
+              <div class="screen-bottom-torn">
+                <svg viewBox="0 0 1000 70" preserveAspectRatio="none">
+                  <!-- Gold inner tear -->
+                  <path d="M0,70 L0,35 L40,25 L90,42 L150,20 L210,38 L270,18 L340,36 L400,22 L460,40 L530,16 L600,38 L670,20 L730,42 L800,22 L870,40 L930,24 L1000,36 L1000,70 Z" fill="#D49A3A"/>
+                  <!-- Crimson foreground tear -->
+                  <path d="M0,70 L0,45 L40,35 L90,52 L150,30 L210,48 L270,28 L340,46 L400,32 L460,50 L530,26 L600,48 L670,30 L730,52 L800,32 L870,50 L930,34 L1000,46 L1000,70 Z" fill="#8C1D28"/>
+                </svg>
+              </div>
+
+              <!-- Animated Torn Red Wipe Curtain (Active during slide transitions) -->
+              <div class="wipe-curtain" id="wipeCurtain">
+                <svg viewBox="0 0 1000 60" preserveAspectRatio="none" class="wipe-edge">
+                  <path d="M0,60 L0,30 L50,15 L110,38 L180,12 L250,36 L320,18 L390,40 L460,16 L530,38 L600,20 L670,42 L740,16 L810,38 L880,18 L940,36 L1000,22 L1000,60 Z" fill="#8C1D28"/>
+                </svg>
+                <div class="wipe-fill"></div>
+              </div>
+
+            </div>
+          </div>
+          <!-- Laptop Bottom Bezel with Dell logo -->
+          <div class="laptop-chin">
+            <span class="dell-logo">DELL</span>
+          </div>
+        </div>
+
+        <!-- Laptop Keyboard Base (Perspective Extrusion) -->
+        <div class="laptop-keyboard-base">
+          <div class="keyboard-chassis">
+            <div class="keyboard-keys-mesh">
+              <div class="keys-row"></div>
+              <div class="keys-row"></div>
+              <div class="keys-row"></div>
+              <div class="keys-row"></div>
+            </div>
+            <div class="trackpad"></div>
+          </div>
+          <div class="laptop-lip"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- REEL AUDIO & PLAY CONTROLS -->
+    <div class="reel-audio-bar">
+      <div class="music-info">
+        <span class="music-note">🎵</span>
+        <span class="music-title">Boney M. • Rasputin (Original Audio)</span>
+      </div>
+      <button class="reel-toggle-btn" id="playBtn">⏸ PAUSE</button>
+    </div>
+
+    <!-- Slide progress dots on phone frame -->
+    <div class="reel-progress-indicators" id="progressDots"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
