@@ -1038,6 +1038,83 @@ body {
   z-index: 6;
 }
 
+/* Resume Header Button */
+.resume-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 154, 58, 0.45);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #7A4B0C;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.resume-header-btn:hover {
+  background: #D49A3A;
+  color: #FFF;
+  border-color: #D49A3A;
+  transform: translateY(-2px);
+}
+
+/* WhatsApp & Phone Buttons in Slide 10 */
+.contact-btns-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 8px;
+}
+
+.flyer-btn-wa {
+  background: #25D366;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 0.76rem;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  display: block;
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.flyer-btn-wa:hover {
+  background: #1EBE5B;
+  transform: translateY(-2px);
+}
+
+/* Toast Message Notification */
+.toast-notice {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1A1918;
+  color: #FFF;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border-left: 4px solid #D49A3A;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.toast-notice.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Music Playing Status Badge */
 .reel-music-badge {
   display: inline-flex;

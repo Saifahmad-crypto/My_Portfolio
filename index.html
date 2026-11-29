@@ -3,7 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saif Ahmad — Web Developer &amp; Creative Editor</title>
+  <title>Saif Ahmad — Web Developer &amp; Creative Video Editor</title>
+  
+  <!-- SEO & Social OpenGraph Tags (WhatsApp, LinkedIn, Twitter Previews) -->
+  <meta name="description" content="Portfolio of Saif Ahmad - 1st Year B.Tech CSE Undergrad, Full-Stack Web Developer, and Creative Video Editor. Explore featured projects like sudo spandr, voxtrace, pyverse.">
+  <meta name="keywords" content="Saif Ahmad, Web Developer, Video Editor, Portfolio, sudo spandr, voxtrace, pyverse, B.Tech CSE">
+  <meta name="author" content="Saif Ahmad">
+  
+  <!-- OpenGraph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saifahmad-crypto.github.io/My_Portfolio/">
+  <meta property="og:title" content="Saif Ahmad — Web Developer &amp; Creative Video Editor">
+  <meta property="og:description" content="1st Year B.Tech Undergrad, Web Developer &amp; Video Editor. Check out my interactive portfolio with reel-inspired animations &amp; real projects!">
+  <meta property="og:image" content="https://saifahmad-crypto.github.io/My_Portfolio/saif-closeup.jpg">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Saif4hmad">
+  <meta name="twitter:creator" content="@Saif4hmad">
+  <meta name="twitter:title" content="Saif Ahmad — Web Developer &amp; Video Editor">
+  <meta name="twitter:description" content="Interactive Reel-Style Portfolio: Full-Stack Web Development, Video Motion &amp; Systems.">
+  <meta name="twitter:image" content="https://saifahmad-crypto.github.io/My_Portfolio/saif-closeup.jpg">
+  
+  <link rel="icon" type="image/jpeg" href="saif-closeup.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -52,6 +74,10 @@
           <span class="music-wave-bar"></span>
           <span class="music-track-text">🎵 Boney M. • Rasputin</span>
         </div>
+        <!-- Smart Resume Button (Shows toast if resume is being updated) -->
+        <button class="resume-header-btn" id="resumeBtn" title="Resume coming soon">
+          <span>📄</span> Resume
+        </button>
         <button class="auto-play-pill" id="autoPlayToggle">
           <span class="live-dot"></span>
           <span class="auto-label">Auto Slide</span>
@@ -331,14 +357,17 @@
         <div class="flyers-flex-row">
           <article class="flyer-card flyer-dark">
             <span class="pill-tag">DIRECT CALL / WA</span>
-            <h3>PHONE &amp;<br><span>WHATSAPP</span></h3>
+            <h3>WHATSAPP &amp;<br><span>PHONE</span></h3>
             <div class="flyer-icons">📱 💬 📞</div>
             <ul class="flyer-list">
               <li>+91 9472003550</li>
               <li>Open for Internships</li>
               <li>Freelance Projects</li>
             </ul>
-            <a href="tel:+919472003550" class="flyer-btn-dark">CALL NOW</a>
+            <div class="contact-btns-grid">
+              <a href="https://wa.me/919472003550?text=Hi%20Saif,%20I%20saw%20your%20portfolio%20and%20want%20to%20connect!" target="_blank" rel="noopener" class="flyer-btn-wa">💬 WHATSAPP</a>
+              <a href="tel:+919472003550" class="flyer-btn-dark">📞 CALL</a>
+            </div>
           </article>
 
           <article class="flyer-card flyer-crimson">

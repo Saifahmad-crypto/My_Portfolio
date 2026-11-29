@@ -246,6 +246,29 @@
     else stopAutoPlay();
   }
 
+  // Resume Button Click Handler (Polite feedback notice since resume is coming soon)
+  const resumeBtn = document.getElementById('resumeBtn');
+  if (resumeBtn) {
+    resumeBtn.addEventListener('click', () => {
+      startMusic();
+      showToast('📄 Resume is currently being updated! Please connect via WhatsApp or Email.');
+    });
+  }
+
+  function showToast(msg) {
+    let toast = document.querySelector('.toast-notice');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'toast-notice';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3500);
+  }
+
   // Event Listeners
   prevBtn.addEventListener('click', () => { startMusic(); prevSlide(); });
   nextBtn.addEventListener('click', () => { startMusic(); nextSlide(); });
