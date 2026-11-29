@@ -45,11 +45,13 @@
         <button class="nav-btn" data-slide="9">CONNECT</button>
       </nav>
       <div class="deck-actions">
-        <!-- Sound FX / Music Toggle Pill -->
-        <button class="sound-toggle-pill" id="soundToggle" title="Toggle Sound / Reel Beat" aria-label="Toggle Sound">
-          <span class="sound-icon">🔊</span>
-          <span class="sound-label">Sound ON</span>
-        </button>
+        <!-- Persistent Audio Playing Status (No mute/toggle button) -->
+        <div class="reel-music-badge">
+          <span class="music-wave-bar"></span>
+          <span class="music-wave-bar"></span>
+          <span class="music-wave-bar"></span>
+          <span class="music-track-text">🎵 Boney M. • Rasputin</span>
+        </div>
         <button class="auto-play-pill" id="autoPlayToggle">
           <span class="live-dot"></span>
           <span class="auto-label">Auto Slide</span>
@@ -95,8 +97,8 @@
               <div class="masking-tape-strip"></div>
               <div class="polaroid-outer">
                 <div class="polaroid-image-box">
-                  <!-- User's Real Uploaded Portrait Photo -->
-                  <img src="saif-portrait.png" alt="Saif Ahmad" class="polaroid-real-img" />
+                  <!-- User's Real Close-up Portrait Photo -->
+                  <img src="saif-closeup.jpg" alt="Saif Ahmad" class="polaroid-real-img" />
                   <div class="polaroid-tag-overlay">SAIF AHMAD</div>
                   <span class="soft-badge badge-ps">&lt;/&gt;</span>
                   <span class="soft-badge badge-ai">VN</span>

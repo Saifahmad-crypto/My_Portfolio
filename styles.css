@@ -1038,34 +1038,51 @@ body {
   z-index: 6;
 }
 
-/* Sound Button Styling */
-.sound-toggle-pill {
+/* Music Playing Status Badge */
+.reel-music-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(140, 29, 40, 0.35);
-  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(140, 29, 40, 0.25);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(8px);
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--crimson);
-  cursor: pointer;
-  transition: all 0.25s ease;
 }
 
-.sound-toggle-pill:hover {
+.music-wave-bar {
+  width: 2.5px;
+  height: 12px;
   background: var(--crimson);
-  color: #FFF;
+  border-radius: 2px;
+  animation: audioWave 1.2s ease-in-out infinite alternate;
 }
 
-.sound-toggle-pill.muted {
-  opacity: 0.65;
-  color: #666;
-  border-color: #BBB;
+.music-wave-bar:nth-child(2) {
+  height: 16px;
+  animation-delay: 0.2s;
 }
+
+.music-wave-bar:nth-child(3) {
+  height: 10px;
+  animation-delay: 0.4s;
+}
+
+@keyframes audioWave {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1.1); }
+}
+
+.music-track-text {
+  margin-left: 2px;
+  letter-spacing: 0.02em;
+}
+
+/* Sound Button Styling */
 
 /* Live Link Buttons on Case Studies */
 .case-live-btn {

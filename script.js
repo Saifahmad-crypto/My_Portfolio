@@ -5,7 +5,6 @@
   const prevBtn = document.getElementById('prevSlideBtn');
   const nextBtn = document.getElementById('nextSlideBtn');
   const autoPlayToggle = document.getElementById('autoPlayToggle');
-  const soundToggle = document.getElementById('soundToggle');
   const slideIndicator = document.getElementById('slideIndicator');
   const dotsContainer = document.getElementById('dotsContainer');
   const phoneHang = document.getElementById('phoneHang');
@@ -14,17 +13,29 @@
   let isAutoPlaying = true;
   let autoTimer = null;
   let isTransitioning = false;
-  let isSoundEnabled = true;
-  const SLIDE_INTERVAL = 4200;
+  const SLIDE_INTERVAL = 4000;
 
-  // Web Audio Synthesizer for Paper Tear & Vintage Bell Sound Effects
+  // 1. Background Music (Boney M. - Rasputin) - Always ON
+  const bgMusic = new Audio('rasputin.opus');
+  bgMusic.loop = true;
+  bgMusic.volume = 0.55;
+
+  let hasStartedMusic = false;
+  function startMusic() {
+    if (hasStartedMusic) return;
+    bgMusic.play().then(() => {
+      hasStartedMusic = true;
+    }).catch(() => {
+      // Browsers require first user gesture to play audio
+    });
+  }
+
+  // 2. High-Fidelity Physical Paper Tear Sound Synthesizer
   let audioCtx = null;
   function getAudioContext() {
     if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioClass) audioCtx = new AudioClass();
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -32,54 +43,52 @@
     return audioCtx;
   }
 
-  // Realistic Paper Whoosh / Rip Sound Effect
-  function playPaperTearSound() {
-    if (!isSoundEnabled) return;
+  function playRealPaperTearSound() {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
 
-      const bufferSize = ctx.sampleRate * 0.22;
+      const duration = 0.28;
+      const bufferSize = ctx.sampleRate * duration;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
+      const output = buffer.getChannelData(0);
 
-      // Generate brown/pink noise burst for crisp paper rip
-      let lastOut = 0.0;
+      // Multi-frequency granular noise simulating paper fibers ripping
+      let lastVal = 0;
       for (let i = 0; i < bufferSize; i++) {
         const white = Math.random() * 2 - 1;
-        data[i] = (lastOut + (0.04 * white)) / 1.04;
-        lastOut = data[i];
-        // Decay envelope
-        data[i] *= Math.pow(1 - (i / bufferSize), 1.8);
+        // Brownian noise base with random spikes (fiber snaps)
+        const fiberSnap = Math.random() > 0.94 ? (Math.random() * 2 - 1) * 1.5 : 0;
+        lastVal = (lastVal + (0.05 * white)) / 1.05;
+        output[i] = (lastVal * 0.7 + fiberSnap * 0.3);
+        // Exponential fade-out envelope
+        output[i] *= Math.pow(1 - (i / bufferSize), 2.2);
       }
 
       const noiseNode = ctx.createBufferSource();
       noiseNode.buffer = buffer;
 
-      // Bandpass filter to mimic tactile physical paper friction
-      const bandpass = ctx.createBiquadFilter();
-      bandpass.type = 'bandpass';
-      bandpass.frequency.setValueAtTime(1400, ctx.currentTime);
-      bandpass.frequency.exponentialRampToValueAtTime(350, ctx.currentTime + 0.2);
-      bandpass.Q.setValueAtTime(2.5, ctx.currentTime);
+      // Bandpass shaping for distinct crunchy paper sound
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1800, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + duration);
+      filter.Q.setValueAtTime(3.2, ctx.currentTime);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.35, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.22);
+      gain.gain.setValueAtTime(0.42, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
 
-      noiseNode.connect(bandpass);
-      bandpass.connect(gain);
+      noiseNode.connect(filter);
+      filter.connect(gain);
       gain.connect(ctx.destination);
 
       noiseNode.start();
-    } catch (err) {
-      // Audio autoplay policy fallback
-    }
+    } catch (e) {}
   }
 
-  // Vintage Phone Ringing Bell Sound Effect on Phone Click
+  // Vintage Phone Ring
   function playPhoneRing() {
-    if (!isSoundEnabled) return;
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
@@ -90,11 +99,11 @@
 
       osc1.type = 'sine';
       osc2.type = 'sine';
-      osc1.frequency.setValueAtTime(853, ctx.currentTime); // Standard vintage dual-tone
+      osc1.frequency.setValueAtTime(853, ctx.currentTime);
       osc2.frequency.setValueAtTime(960, ctx.currentTime);
 
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      gain.gain.setValueAtTime(0.25, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
 
       osc1.connect(gain);
       osc2.connect(gain);
@@ -102,13 +111,14 @@
 
       osc1.start();
       osc2.start();
-      osc1.stop(ctx.currentTime + 0.4);
-      osc2.stop(ctx.currentTime + 0.4);
+      osc1.stop(ctx.currentTime + 0.45);
+      osc2.stop(ctx.currentTime + 0.45);
     } catch (e) {}
   }
 
   if (phoneHang) {
     phoneHang.addEventListener('click', () => {
+      startMusic();
       phoneHang.style.animation = 'none';
       void phoneHang.offsetWidth;
       phoneHang.style.animation = 'telephonePendulum 0.8s ease-in-out infinite';
@@ -136,7 +146,10 @@
     const d = document.createElement('button');
     d.className = 'd-dot' + (i === 0 ? ' active' : '');
     d.setAttribute('aria-label', `Go to slide ${i + 1}`);
-    d.addEventListener('click', () => goToSlide(i));
+    d.addEventListener('click', () => {
+      startMusic();
+      goToSlide(i);
+    });
     dotsContainer.appendChild(d);
     return d;
   });
@@ -182,8 +195,8 @@
     void wipeCurtain.offsetWidth;
     wipeCurtain.classList.add('wipe-running');
 
-    // Trigger crisp paper whoosh sound
-    playPaperTearSound();
+    // Real Paper Tear sound
+    playRealPaperTearSound();
 
     setTimeout(() => {
       slides[currentIndex].classList.remove('active');
@@ -225,6 +238,7 @@
   }
 
   function toggleAutoPlay() {
+    startMusic();
     isAutoPlaying = !isAutoPlaying;
     autoPlayToggle.classList.toggle('paused', !isAutoPlaying);
     autoPlayToggle.querySelector('.auto-label').textContent = isAutoPlaying ? 'Auto Slide' : 'Paused';
@@ -232,31 +246,21 @@
     else stopAutoPlay();
   }
 
-  function toggleSound() {
-    isSoundEnabled = !isSoundEnabled;
-    soundToggle.classList.toggle('muted', !isSoundEnabled);
-    soundToggle.querySelector('.sound-icon').textContent = isSoundEnabled ? '🔊' : '🔇';
-    soundToggle.querySelector('.sound-label').textContent = isSoundEnabled ? 'Sound ON' : 'Muted';
-    if (isSoundEnabled) {
-      getAudioContext();
-      playPaperTearSound();
-    }
-  }
-
   // Event Listeners
-  prevBtn.addEventListener('click', prevSlide);
-  nextBtn.addEventListener('click', nextSlide);
+  prevBtn.addEventListener('click', () => { startMusic(); prevSlide(); });
+  nextBtn.addEventListener('click', () => { startMusic(); nextSlide(); });
   autoPlayToggle.addEventListener('click', toggleAutoPlay);
-  if (soundToggle) soundToggle.addEventListener('click', toggleSound);
 
   navBtns.forEach(b => {
     b.addEventListener('click', () => {
+      startMusic();
       const target = Number(b.dataset.slide);
       if (!Number.isNaN(target)) goToSlide(target);
     });
   });
 
   document.addEventListener('keydown', (e) => {
+    startMusic();
     if (e.key === 'ArrowRight') nextSlide();
     else if (e.key === 'ArrowLeft') prevSlide();
     else if (e.key === ' ') {
@@ -265,10 +269,14 @@
     }
   });
 
-  // Enable audio context on first user interaction
-  document.addEventListener('click', () => {
-    if (isSoundEnabled) getAudioContext();
-  }, { once: true });
+  // Enable audio context & start music on first user touch / click anywhere
+  const enableAudioEvents = ['click', 'touchstart', 'keydown'];
+  enableAudioEvents.forEach(evt => {
+    document.addEventListener(evt, () => {
+      startMusic();
+      getAudioContext();
+    }, { once: true });
+  });
 
   // Start
   updateIndicator(0);
