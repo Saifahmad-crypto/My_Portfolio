@@ -1,6 +1,6 @@
 :root {
   --crimson: #8C1D28;
-  --crimson-dark: #62121A;
+  --crimson-dark: #580D14;
   --crimson-light: #A5222E;
   --gold: #D49A3A;
   --paper-cream: #EBEAE5;
@@ -25,6 +25,13 @@ body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   color: var(--ink-black);
   user-select: none;
+}
+
+.svg-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
 /* ====================================================
@@ -179,7 +186,7 @@ body {
 .p-slide {
   position: absolute;
   inset: 0;
-  padding: 20px clamp(24px, 5vw, 80px) 100px;
+  padding: 20px clamp(24px, 5vw, 80px) 115px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -198,12 +205,12 @@ body {
 }
 
 /* ====================================================
-   SHARED TORN PAPER RIBBON BANNER
+   HYPER-REALISTIC TORN PAPER RIBBON BANNER
    ==================================================== */
 .torn-ribbon {
   display: inline-block;
   align-self: center;
-  padding: 10px 42px;
+  padding: 12px 46px;
   color: #FFF;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
@@ -211,12 +218,33 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: clamp(16px, 3vh, 32px);
-  box-shadow: 0 8px 18px rgba(104, 18, 27, 0.25);
+  position: relative;
+  filter: drop-shadow(0 6px 14px rgba(60, 10, 18, 0.35)) drop-shadow(0 2px 4px rgba(0,0,0,0.2));
   clip-path: polygon(
-    2% 8%, 12% 2%, 24% 7%, 38% 1%, 52% 6%, 66% 2%, 80% 7%, 93% 2%, 99% 10%,
-    97% 32%, 100% 55%, 97% 84%, 99% 94%,
-    88% 98%, 74% 92%, 58% 99%, 44% 93%, 28% 98%, 14% 92%, 3% 97%,
-    0% 76%, 3% 45%
+    1% 12%, 4% 5%, 8% 10%, 14% 3%, 19% 8%, 25% 2%, 31% 7%, 38% 1%, 44% 6%, 50% 2%, 
+    56% 7%, 63% 1%, 69% 6%, 76% 2%, 82% 8%, 88% 3%, 94% 9%, 99% 4%, 
+    98% 22%, 100% 38%, 97% 55%, 99% 72%, 97% 88%, 99% 96%,
+    94% 92%, 88% 97%, 82% 91%, 76% 98%, 70% 93%, 63% 98%, 56% 92%, 50% 97%,
+    43% 91%, 37% 98%, 31% 92%, 24% 97%, 18% 91%, 12% 98%, 6% 92%, 1% 97%,
+    2% 82%, 0% 64%, 3% 45%, 1% 28%
+  );
+}
+
+/* Exposed ragged white paper border underneath banner */
+.torn-ribbon::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: #FFFDF9;
+  z-index: -1;
+  opacity: 0.95;
+  clip-path: polygon(
+    0% 10%, 5% 3%, 9% 12%, 15% 1%, 20% 9%, 26% 0%, 32% 8%, 39% 0%, 45% 7%, 51% 0%, 
+    57% 8%, 64% 0%, 70% 7%, 77% 1%, 83% 9%, 89% 1%, 95% 10%, 100% 2%, 
+    99% 24%, 100% 40%, 96% 57%, 100% 74%, 96% 90%, 100% 98%,
+    93% 90%, 87% 99%, 81% 89%, 75% 100%, 69% 91%, 62% 100%, 55% 90%, 49% 99%,
+    42% 89%, 36% 100%, 30% 90%, 23% 99%, 17% 89%, 11% 100%, 5% 90%, 0% 99%,
+    3% 80%, 0% 62%, 4% 43%, 0% 25%
   );
 }
 
@@ -231,7 +259,7 @@ body {
 
 .mini-ribbon {
   font-size: clamp(0.78rem, 1.2vw, 0.95rem);
-  padding: 6px 24px;
+  padding: 6px 26px;
   margin-bottom: 12px;
 }
 
@@ -856,19 +884,19 @@ body {
 .flyer-btn-outline { border: 1.5px solid #FFF; color: #FFF; font-weight: 800; font-size: 0.75rem; padding: 8px 20px; border-radius: 99px; display: block; }
 
 /* ====================================================
-   PERSISTENT BOTTOM TORN EDGE & WIPE CURTAIN
+   HYPER-REALISTIC ORGANIC BOTTOM TORN PAPER BANNER
    ==================================================== */
 .bottom-torn-banner {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -2px;
-  height: clamp(54px, 10vh, 92px);
+  bottom: -4px;
+  height: clamp(80px, 14vh, 125px);
   z-index: 18;
   pointer-events: none;
 }
 
-.bottom-torn-banner svg {
+.torn-layered-svg {
   width: 100%;
   height: 100%;
   display: block;
@@ -897,7 +925,7 @@ body {
 
 .wipe-top-edge {
   width: 100%;
-  height: 80px;
+  height: 90px;
   flex-shrink: 0;
 }
 
@@ -940,7 +968,7 @@ body {
 
 .deck-dots {
   position: absolute;
-  bottom: 20px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;

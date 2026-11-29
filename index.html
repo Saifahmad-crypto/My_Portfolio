@@ -11,6 +11,23 @@
 </head>
 <body>
 
+  <!-- SVG FILTERS FOR REALISTIC TORN PAPER FIBERS -->
+  <svg class="svg-filters" width="0" height="0" aria-hidden="true">
+    <defs>
+      <!-- Jagged Paper Fiber Displacement Filter -->
+      <filter id="torn-fiber-filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="5" result="noise" seed="42" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      </filter>
+      
+      <!-- Delicate Banner Edge Fiber Filter -->
+      <filter id="banner-torn-filter" x="-5%" y="-15%" width="110%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06 0.08" numOctaves="4" result="noise" seed="88" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- FULLSCREEN PORTFOLIO PRESENTATION -->
   <main class="portfolio-deck">
     
@@ -50,17 +67,12 @@
                 <!-- Vintage Corded Burgundy Phone Hanging from 'O' -->
                 <div class="vintage-phone-hang">
                   <svg class="phone-svg" viewBox="0 0 100 280">
-                    <!-- Coiled wire -->
                     <path class="cord-path" d="M50,0 Q35,22 50,44 Q65,66 50,88 Q35,110 50,132 Q65,154 50,166 L50,175" fill="none" stroke="#681018" stroke-width="4.5" stroke-linecap="round"/>
-                    <!-- Handset Shadow -->
                     <ellipse cx="50" cy="235" rx="20" ry="50" fill="rgba(60,10,15,0.18)" filter="blur(4px)" />
-                    <!-- Handset Body -->
                     <g class="handset-body">
                       <path d="M42,175 C58,173 70,183 70,198 C70,210 62,217 55,221 L53,252 C60,256 70,264 70,277 C70,292 57,300 42,298 C28,296 22,285 22,270 C22,259 28,251 35,247 L37,214 C30,210 24,201 24,188 C24,175 33,174 42,175 Z" fill="#84141E"/>
-                      <!-- Inner cup recesses -->
                       <ellipse cx="36" cy="198" rx="6" ry="14" fill="#42060B"/>
                       <ellipse cx="36" cy="277" rx="6" ry="15" fill="#42060B"/>
-                      <!-- Specular gloss line -->
                       <path d="M48,179 C57,180 64,188 64,198 C64,206 58,212 52,216 L50,257 C56,261 62,267 62,277 C62,286 54,292 46,292" stroke="rgba(255,255,255,0.4)" stroke-width="3" stroke-linecap="round" fill="none"/>
                     </g>
                   </svg>
@@ -342,18 +354,53 @@
 
     </div>
 
-    <!-- Persistent Bottom Torn Crimson & Gold Paper -->
+    <!-- ULTRA-REALISTIC TORN PAPER EDGE WITH FIBERS & 3 LAYERS -->
     <div class="bottom-torn-banner" aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <path d="M0,90 L0,48 L50,38 L100,56 L160,32 L220,52 L280,30 L350,50 L420,34 L490,54 L560,32 L630,56 L700,34 L770,58 L840,36 L910,58 L980,38 L1050,56 L1120,34 L1190,56 L1260,36 L1330,58 L1400,38 L1440,50 L1440,90 Z" fill="#D49A3A"/>
-        <path d="M0,90 L0,58 L50,48 L100,66 L160,42 L220,62 L280,40 L350,60 L420,44 L490,64 L560,42 L630,66 L700,44 L770,68 L840,46 L910,68 L980,48 L1050,66 L1120,44 L1190,66 L1260,46 L1330,68 L1400,48 L1440,60 L1440,90 Z" fill="#8C1D28"/>
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none" class="torn-layered-svg">
+        <defs>
+          <!-- Paper Drop Shadow -->
+          <filter id="torn-drop-shadow" x="-5%" y="-15%" width="110%" height="135%">
+            <feDropShadow dx="0" dy="-4" stdDeviation="5" flood-color="rgba(30,10,15,0.35)" />
+          </filter>
+        </defs>
+
+        <!-- 1. Raw White Paper Fiber Core (Underneath ragged edge) -->
+        <path d="M0,130 L0,55 
+          C 40,51 60,65 100,52 C 140,40 170,62 210,48 C 250,34 290,56 330,42 
+          C 370,30 410,54 450,38 C 490,22 530,50 570,36 C 610,24 640,48 680,32 
+          C 720,16 760,46 800,28 C 840,14 880,42 920,26 C 960,12 1000,44 1040,24 
+          C 1080,10 1120,40 1160,22 C 1200,8 1240,38 1280,24 C 1320,10 1370,36 1410,20 
+          L1440,32 L1440,130 Z" 
+          fill="#FFFDF8" opacity="0.9" filter="url(#torn-fiber-filter)"/>
+
+        <!-- 2. Warm Amber/Gold Middle Torn Layer -->
+        <path d="M0,130 L0,62 
+          C 35,58 75,72 115,59 C 155,48 185,68 225,54 C 265,42 305,64 345,50 
+          C 385,38 425,62 465,46 C 505,32 545,58 585,44 C 625,32 655,56 695,40 
+          C 735,26 775,54 815,36 C 855,22 895,50 935,34 C 975,20 1015,52 1055,32 
+          C 1095,18 1135,48 1175,30 C 1215,16 1255,46 1295,32 C 1335,18 1385,44 1425,28 
+          L1440,38 L1440,130 Z" 
+          fill="#D49A3A" filter="url(#torn-fiber-filter)"/>
+
+        <!-- 3. Deep Crimson Foreground Torn Paper Layer with Realistic Ragged Torn Path -->
+        <path d="M0,130 L0,74 
+          C 30,68 65,82 105,70 C 145,58 180,78 220,64 C 260,52 295,74 335,60 
+          C 375,48 415,72 455,56 C 495,42 535,68 575,54 C 615,42 650,66 690,50 
+          C 730,36 770,64 810,46 C 850,32 890,60 930,44 C 970,30 1010,62 1050,42 
+          C 1090,28 1130,58 1170,40 C 1210,26 1250,56 1290,42 C 1330,28 1380,54 1420,38 
+          L1440,48 L1440,130 Z" 
+          fill="#8C1D28" filter="url(#torn-fiber-filter) torn-drop-shadow"/>
       </svg>
     </div>
 
     <!-- Animated Torn Red Wipe Curtain (Active during slide transitions) -->
     <div class="torn-wipe-curtain" id="wipeCurtain" aria-hidden="true">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="wipe-top-edge">
-        <path d="M0,90 L0,45 L60,25 L130,55 L200,20 L280,50 L360,24 L440,54 L520,22 L600,52 L680,26 L760,56 L840,24 L920,54 L1000,26 L1080,56 L1160,24 L1240,54 L1320,28 L1400,56 L1440,35 L1440,90 Z" fill="#8C1D28"/>
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" class="wipe-top-edge">
+        <path d="M0,100 L0,50 
+          C 40,35 90,65 140,30 C 200,60 260,25 320,55 C 380,20 440,55 500,25 
+          C 560,58 620,22 680,52 C 740,20 800,56 860,24 C 920,58 980,22 1040,52 
+          C 1100,24 1160,56 1220,26 C 1280,54 1340,28 1400,52 L1440,38 L1440,100 Z" 
+          fill="#8C1D28" filter="url(#torn-fiber-filter)"/>
       </svg>
       <div class="wipe-curtain-body"></div>
     </div>
