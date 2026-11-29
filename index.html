@@ -14,13 +14,11 @@
   <!-- SVG FILTERS FOR REALISTIC TORN PAPER FIBERS -->
   <svg class="svg-filters" width="0" height="0" aria-hidden="true">
     <defs>
-      <!-- Jagged Paper Fiber Displacement Filter -->
       <filter id="torn-fiber-filter" x="-10%" y="-10%" width="120%" height="120%">
         <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="5" result="noise" seed="42" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="displaced" />
       </filter>
       
-      <!-- Delicate Banner Edge Fiber Filter -->
       <filter id="banner-torn-filter" x="-5%" y="-15%" width="110%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency="0.06 0.08" numOctaves="4" result="noise" seed="88" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
@@ -47,6 +45,11 @@
         <button class="nav-btn" data-slide="9">CONNECT</button>
       </nav>
       <div class="deck-actions">
+        <!-- Sound FX / Music Toggle Pill -->
+        <button class="sound-toggle-pill" id="soundToggle" title="Toggle Sound / Reel Beat" aria-label="Toggle Sound">
+          <span class="sound-icon">🔊</span>
+          <span class="sound-label">Sound ON</span>
+        </button>
         <button class="auto-play-pill" id="autoPlayToggle">
           <span class="live-dot"></span>
           <span class="auto-label">Auto Slide</span>
@@ -65,7 +68,7 @@
             <h1 class="mega-portfolio-title">
               <span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span class="letter-o-wrap">O
                 <!-- Vintage Corded Burgundy Phone Hanging from 'O' -->
-                <div class="vintage-phone-hang">
+                <div class="vintage-phone-hang" id="phoneHang" title="Click to ring!">
                   <svg class="phone-svg" viewBox="0 0 100 280">
                     <path class="cord-path" d="M50,0 Q35,22 50,44 Q65,66 50,88 Q35,110 50,132 Q65,154 50,166 L50,175" fill="none" stroke="#681018" stroke-width="4.5" stroke-linecap="round"/>
                     <ellipse cx="50" cy="235" rx="20" ry="50" fill="rgba(60,10,15,0.18)" filter="blur(4px)" />
@@ -84,7 +87,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 2: ABOUT ME & TOOLS -->
+      <!-- SLIDE 2: ABOUT ME & TOOLS (REAL PHOTO EMBEDDED) -->
       <section class="p-slide slide-about" data-index="1">
         <div class="about-fullscreen-grid">
           <div class="about-left-col">
@@ -92,29 +95,28 @@
               <div class="masking-tape-strip"></div>
               <div class="polaroid-outer">
                 <div class="polaroid-image-box">
-                  <div class="polaroid-tag">SAIF AHMAD<br><small style="font-size:0.6rem;color:#FFF;letter-spacing:0.05em">B.TECH 1ST YEAR</small></div>
-                  <div class="polaroid-portrait">
-                    <span class="soft-badge badge-ps">&lt;/&gt;</span>
-                    <span class="soft-badge badge-ai">VN</span>
-                    <span class="soft-badge badge-ae">🎨</span>
-                    <div class="avatar-head-round"></div>
-                    <div class="avatar-cam-block"></div>
-                  </div>
+                  <!-- User's Real Uploaded Portrait Photo -->
+                  <img src="saif-portrait.png" alt="Saif Ahmad" class="polaroid-real-img" />
+                  <div class="polaroid-tag-overlay">SAIF AHMAD</div>
+                  <span class="soft-badge badge-ps">&lt;/&gt;</span>
+                  <span class="soft-badge badge-ai">VN</span>
+                  <span class="soft-badge badge-ae">🎨</span>
                 </div>
               </div>
             </div>
             <div class="contact-card-list">
-              <div class="contact-entry"><span class="c-badge">📞</span><span>+91 9472003550</span></div>
-              <div class="contact-entry"><span class="c-badge">✉️</span><span>saif4ahmad30@gmail.com</span></div>
-              <div class="contact-entry"><span class="c-badge">in</span><span>linkedin.com/in/saifahmad</span></div>
-              <div class="contact-entry"><span class="c-badge">📷</span><span>instagram.com/saifahmad</span></div>
+              <a href="tel:+919472003550" class="contact-entry"><span class="c-badge">📞</span><span>+91 9472003550</span></a>
+              <a href="mailto:saif4ahmad30@gmail.com" class="contact-entry"><span class="c-badge">✉️</span><span>saif4ahmad30@gmail.com</span></a>
+              <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener" class="contact-entry"><span class="c-badge">in</span><span>linkedin.com/in/saif-ahmad-tech</span></a>
+              <a href="https://www.instagram.com/saif_4hmad" target="_blank" rel="noopener" class="contact-entry"><span class="c-badge">📷</span><span>@saif_4hmad</span></a>
+              <a href="https://x.com/Saif4hmad" target="_blank" rel="noopener" class="contact-entry"><span class="c-badge">𝕏</span><span>@Saif4hmad</span></a>
             </div>
           </div>
 
           <div class="about-right-col">
             <h2 class="bullet-section-title">• ABOUT ME</h2>
             <p class="about-paragraph">
-              Hey, I'm <strong>Saif Ahmad</strong> — a passionate 1st-year B.Tech undergrad, Full-Stack Web Developer, and Creative Video Editor. I love building sleek, performant web applications and crafting visually engaging multimedia edits that capture attention. Combining logical backend code with creative visual storytelling, I thrive on turning ideas into dynamic real-world digital experiences.
+              Hey, I'm <strong>Saif Ahmad</strong> — a 1st-year B.Tech undergrad, Full-Stack Web Developer, and Creative Video Editor. I build modern, responsive web systems and create viral, high-retention video edits. Blending clean architectural code with cinematic visual storytelling, I turn complex ideas into engaging digital experiences.
             </p>
 
             <div class="tools-header-line">
@@ -126,12 +128,12 @@
             </div>
 
             <div class="tools-flex-row">
-              <div class="tool-tile canva-box" title="Canva">Canva</div>
+              <div class="tool-tile canva-box" title="Canva Pro">Canva</div>
               <div class="tool-tile vn-box" title="VN Video Editor">VN</div>
               <div class="tool-tile photoroom-box" title="PhotoRoom">PR</div>
-              <div class="tool-tile picsart-box" title="PicsArt">Pics</div>
-              <div class="tool-tile python-box" title="Python">Py</div>
-              <div class="tool-tile dev-box" title="Web Dev &amp; Git">&lt;/&gt;</div>
+              <div class="tool-tile picsart-box" title="PicsArt Studio">Pics</div>
+              <div class="tool-tile python-box" title="Python 3">Py</div>
+              <div class="tool-tile dev-box" title="Full-Stack Web Dev">&lt;/&gt;</div>
             </div>
           </div>
         </div>
@@ -141,19 +143,19 @@
       <section class="p-slide slide-logofolio" data-index="2">
         <div class="torn-ribbon crimson-ribbon">• CORE COMPETENCIES</div>
         <div class="logos-fullscreen-grid">
-          <div class="logo-card"><strong>⚡ WEB DEV</strong><small>FRONTEND &amp; UI</small></div>
-          <div class="logo-card"><strong class="logo-large">PYTHON</strong><small>BACKEND &amp; SCRIPTS</small></div>
-          <div class="logo-card"><strong>🎬 VIDEO EDITING</strong><small>REELS &amp; EFFECTS</small></div>
+          <div class="logo-card"><strong>⚡ WEB DEV</strong><small>FRONTEND &amp; UI/UX</small></div>
+          <div class="logo-card"><strong class="logo-large">PYTHON</strong><small>ALGORITHMS &amp; SCRIPTS</small></div>
+          <div class="logo-card"><strong>🎬 VIDEO EDITING</strong><small>REELS, SHORTS &amp; PACING</small></div>
           <div class="logo-card"><span class="serif-title">CANVA PRO</span><small>GRAPHIC ASSETS</small></div>
-          <div class="logo-card"><span class="cursive-title">✦ PhotoRoom</span><small>STUDIO CUTS</small></div>
-          <div class="logo-card"><strong>VN EDITOR</strong><small>PACING &amp; MOTION</small></div>
+          <div class="logo-card"><span class="cursive-title">✦ PhotoRoom</span><small>STUDIO CUTOUTS</small></div>
+          <div class="logo-card"><strong>VN EDITOR</strong><small>TIMELINE MOTION</small></div>
           <div class="logo-card"><span class="italic-title">PICSART<br>STUDIO</span></div>
           <div class="logo-card"><span>🐙 GITHUB</span><small>VERSION CONTROL</small></div>
           <div class="logo-card"><strong>🚀 B.TECH CSE</strong><small>ENGINEERING MINDSET</small></div>
         </div>
       </section>
 
-      <!-- SLIDE 4: PROJECT 1: SUDO SPANDR -->
+      <!-- SLIDE 4: PROJECT 1: SUDO SPANDR (REAL VERCEL LINK) -->
       <section class="p-slide slide-case-study" data-index="3">
         <div class="case-content-grid">
           <div class="case-sidebar">
@@ -161,60 +163,63 @@
             <h3 class="case-step-num">1. Project</h3>
             <h2 class="case-main-name cro-color">sudo spandr</h2>
             <div class="case-label">ABOUT THE PROJECT</div>
-            <p class="case-text">An advanced developer-centric system utility and command pipeline tool engineered to automate complex system tasks and enhance workstation productivity.</p>
-            <div class="case-label">CORE TECH STACK</div>
-            <p class="case-text">Built with modern architecture, optimized script execution, modular CLI utilities, and robust developer workflows.</p>
+            <p class="case-text">An advanced developer-centric system utility and command pipeline tool engineered to automate complex system tasks and boost terminal efficiency.</p>
+            <div class="case-label">LIVE DEPLOYMENT</div>
+            <p class="case-text">Hosted on Vercel with real-time documentation, reactive UI overview, and modular components.</p>
+            <a href="https://sudospandrsce.vercel.app/#/overview" target="_blank" rel="noopener" class="case-live-btn">🚀 LAUNCH SUDO SPANDR &rarr;</a>
           </div>
           <div class="case-bento-grid">
-            <div class="bento-cell cro-1"><div class="store-sign">sudo spandr</div></div>
-            <div class="bento-cell cro-2"><span>⚡ FAST EXECUTION<br>CLI UTILITY</span></div>
-            <div class="bento-cell cro-3"><div class="cup-mock">CORE</div></div>
+            <a href="https://sudospandrsce.vercel.app/#/overview" target="_blank" rel="noopener" class="bento-cell cro-1"><div class="store-sign">sudo spandr<br><small style="font-size:0.65rem;color:#FFF">CLICK TO OPEN</small></div></a>
+            <div class="bento-cell cro-2"><span>⚡ FAST EXECUTION<br>CLI PIPELINES</span></div>
+            <div class="bento-cell cro-3"><div class="cup-mock">CORE ENGINE</div></div>
             <div class="bento-cell cro-4"><div class="bag-mock">AUTOMATION</div></div>
-            <div class="bento-cell cro-5"><div class="apron-mock">CLEAN ARCH</div></div>
-            <div class="bento-cell cro-6"><div class="tote-mock">OPEN SOURCE</div></div>
+            <div class="bento-cell cro-5"><div class="apron-mock">CLEAN UI</div></div>
+            <div class="bento-cell cro-6"><div class="tote-mock">VERCEL LIVE</div></div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 5: PROJECT 2: VOXTRACE -->
+      <!-- SLIDE 5: PROJECT 2: VOXTRACE (REAL VERCEL LINK) -->
       <section class="p-slide slide-case-study" data-index="4">
         <div class="case-content-grid">
           <div class="case-sidebar">
             <div class="torn-ribbon mini-ribbon crimson-ribbon">2. PROJECT</div>
             <h2 class="case-main-name bun-color">voxtrace</h2>
             <div class="case-label">ABOUT THE PROJECT</div>
-            <p class="case-text">A modern voice &amp; audio signal tracing platform focused on intelligent audio processing, sound wave recognition, and clean real-time data visualization.</p>
-            <div class="case-label">DEVELOPMENT &amp; UX</div>
-            <p class="case-text">Engineered with low-latency audio capture pipelines, interactive sound graphs, and a clean minimalist UI interface.</p>
+            <p class="case-text">A sleek voice &amp; audio signal tracing platform focused on intelligent audio processing, frequency spectrum visualizer, and low-latency waveforms.</p>
+            <div class="case-label">LIVE DEPLOYMENT</div>
+            <p class="case-text">Interactive sound visualizer web app deployed on Vercel with clean modular design.</p>
+            <a href="https://voxtrace.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🎙️ LAUNCH VOXTRACE &rarr;</a>
           </div>
           <div class="case-bento-grid">
-            <div class="bento-cell bun-1">VOXTRACE</div>
+            <a href="https://voxtrace.vercel.app/" target="_blank" rel="noopener" class="bento-cell bun-1">VOXTRACE<br><small style="font-size:0.65rem;color:#FFD238">CLICK TO OPEN</small></a>
             <div class="bento-cell bun-2">🎙️ AUDIO ANALYSIS</div>
             <div class="bento-cell bun-3">WAVEFORM UI</div>
             <div class="bento-cell bun-4">REAL-TIME</div>
             <div class="bento-cell bun-5">SIGNAL TRACE</div>
-            <div class="bento-cell bun-6">SMART AUDIO</div>
+            <div class="bento-cell bun-6">VERCEL LIVE</div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: PROJECT 3: PYVERSE -->
+      <!-- SLIDE 6: PROJECT 3: PYVERSE (REAL VERCEL LINK) -->
       <section class="p-slide slide-case-study" data-index="5">
         <div class="case-content-grid">
           <div class="case-sidebar">
             <div class="torn-ribbon mini-ribbon yellow-ribbon">3. PROJECT</div>
             <h2 class="case-main-name beez-color">pyverse</h2>
             <div class="case-label">ABOUT THE PROJECT</div>
-            <p class="case-text">A comprehensive Python ecosystem and web portal featuring curated Python developer libraries, code modules, tutorials, and practical scripts.</p>
-            <div class="case-label">KEY HIGHLIGHTS</div>
-            <p class="case-text">Clean modular Python codebase, developer-first documentation, interactive sandboxes, and modern frontend design.</p>
+            <p class="case-text">A comprehensive Python ecosystem and web portal featuring curated Python developer libraries, code modules, tutorials, and ready-to-run automation scripts.</p>
+            <div class="case-label">LIVE DEPLOYMENT</div>
+            <p class="case-text">Interactive Python resource hub built by Saif and hosted on Vercel.</p>
+            <a href="https://pyversesaif.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🐍 LAUNCH PYVERSE &rarr;</a>
           </div>
           <div class="case-bento-grid">
-            <div class="bento-cell beez-1">🐍 PYVERSE CORE</div>
+            <a href="https://pyversesaif.vercel.app/" target="_blank" rel="noopener" class="bento-cell beez-1">🐍 PYVERSE<br><small style="font-size:0.65rem;color:#FFF">CLICK TO OPEN</small></a>
             <div class="bento-cell beez-2">⚡ SCRIPT ENGINE</div>
             <div class="bento-cell beez-3">🎨 DEV PORTAL</div>
             <div class="bento-cell beez-4">📦 MODULES</div>
-            <div class="bento-cell beez-5">🌐 WEB APP</div>
+            <div class="bento-cell beez-5">🌐 VERCEL APP</div>
             <div class="bento-cell beez-6">ECOSYSTEM</div>
           </div>
         </div>
@@ -271,12 +276,12 @@
             </div>
             <div class="stats-counter-row">
               <div class="stat-unit"><strong class="stat-val" data-target="1">1</strong><small>Year B.Tech</small></div>
-              <div class="stat-unit"><strong class="stat-val" data-target="3">3</strong><small>Core Projects</small></div>
+              <div class="stat-unit"><strong class="stat-val" data-target="3">3</strong><small>Live Projects</small></div>
               <div class="stat-unit"><strong class="stat-val" data-target="100">100</strong><small>% Dedication</small></div>
             </div>
           </div>
           <div class="oc-card oc-work">
-            <h4>Featured Systems</h4>
+            <h4>Live Ecosystems</h4>
             <p>sudo spandr &bull; voxtrace &bull; pyverse &bull; high-engagement video edits.</p>
           </div>
           <div class="oc-card oc-cta">
@@ -313,7 +318,7 @@
           <div class="c-card c-red stagger-5">
             <small>GET IN TOUCH</small>
             <h3>CONNECT<br>NOW</h3>
-            <div class="order-badge">HIRE ME</div>
+            <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener" class="order-badge" style="text-decoration:none;">HIRE ME</a>
           </div>
         </div>
       </section>
@@ -323,7 +328,7 @@
         <div class="torn-ribbon crimson-ribbon">LET'S CONNECT</div>
         <div class="flyers-flex-row">
           <article class="flyer-card flyer-dark">
-            <span class="pill-tag">DIRECT CALL</span>
+            <span class="pill-tag">DIRECT CALL / WA</span>
             <h3>PHONE &amp;<br><span>WHATSAPP</span></h3>
             <div class="flyer-icons">📱 💬 📞</div>
             <ul class="flyer-list">
@@ -331,7 +336,7 @@
               <li>Open for Internships</li>
               <li>Freelance Projects</li>
             </ul>
-            <a href="tel:+919472003550" style="text-decoration:none;" class="flyer-btn-dark">CALL NOW</a>
+            <a href="tel:+919472003550" class="flyer-btn-dark">CALL NOW</a>
           </article>
 
           <article class="flyer-card flyer-crimson">
@@ -339,15 +344,18 @@
             <h3>WRITE AN<br>EMAIL</h3>
             <p class="flyer-sub-text">saif4ahmad30@gmail.com</p>
             <div class="circle-avatar-art">✉️</div>
-            <a href="mailto:saif4ahmad30@gmail.com" style="text-decoration:none;" class="flyer-btn-white">SEND EMAIL</a>
+            <a href="mailto:saif4ahmad30@gmail.com" class="flyer-btn-white">SEND EMAIL</a>
           </article>
 
           <article class="flyer-card flyer-blue">
-            <span class="pill-tag-white">SOCIAL PROFILES</span>
-            <h3>LINKEDIN &amp;<br>INSTAGRAM</h3>
-            <p class="flyer-sub-text">Let's connect &amp; collaborate</p>
-            <div class="circle-avatar-art">🌐</div>
-            <a href="https://github.com/Saifahmad-crypto" target="_blank" style="text-decoration:none;" class="flyer-btn-outline">VIEW GITHUB</a>
+            <span class="pill-tag-white">SOCIAL CHANNELS</span>
+            <h3>LINKEDIN, X &amp;<br>INSTAGRAM</h3>
+            <div class="social-pills-row">
+              <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener" class="flyer-sub-btn">LinkedIn</a>
+              <a href="https://x.com/Saif4hmad" target="_blank" rel="noopener" class="flyer-sub-btn">𝕏 Twitter</a>
+              <a href="https://www.instagram.com/saif_4hmad" target="_blank" rel="noopener" class="flyer-sub-btn">Instagram</a>
+            </div>
+            <a href="https://github.com/Saifahmad-crypto" target="_blank" rel="noopener" class="flyer-btn-outline">VIEW GITHUB</a>
           </article>
         </div>
       </section>
@@ -358,13 +366,12 @@
     <div class="bottom-torn-banner" aria-hidden="true">
       <svg viewBox="0 0 1440 130" preserveAspectRatio="none" class="torn-layered-svg">
         <defs>
-          <!-- Paper Drop Shadow -->
           <filter id="torn-drop-shadow" x="-5%" y="-15%" width="110%" height="135%">
             <feDropShadow dx="0" dy="-4" stdDeviation="5" flood-color="rgba(30,10,15,0.35)" />
           </filter>
         </defs>
 
-        <!-- 1. Raw White Paper Fiber Core (Underneath ragged edge) -->
+        <!-- 1. Raw White Paper Fiber Core -->
         <path d="M0,130 L0,55 
           C 40,51 60,65 100,52 C 140,40 170,62 210,48 C 250,34 290,56 330,42 
           C 370,30 410,54 450,38 C 490,22 530,50 570,36 C 610,24 640,48 680,32 
@@ -382,7 +389,7 @@
           L1440,38 L1440,130 Z" 
           fill="#D49A3A" filter="url(#torn-fiber-filter)"/>
 
-        <!-- 3. Deep Crimson Foreground Torn Paper Layer with Realistic Ragged Torn Path -->
+        <!-- 3. Deep Crimson Foreground Torn Paper Layer -->
         <path d="M0,130 L0,74 
           C 30,68 65,82 105,70 C 145,58 180,78 220,64 C 260,52 295,74 335,60 
           C 375,48 415,72 455,56 C 495,42 535,68 575,54 C 615,42 650,66 690,50 

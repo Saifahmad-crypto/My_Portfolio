@@ -5,14 +5,119 @@
   const prevBtn = document.getElementById('prevSlideBtn');
   const nextBtn = document.getElementById('nextSlideBtn');
   const autoPlayToggle = document.getElementById('autoPlayToggle');
+  const soundToggle = document.getElementById('soundToggle');
   const slideIndicator = document.getElementById('slideIndicator');
   const dotsContainer = document.getElementById('dotsContainer');
+  const phoneHang = document.getElementById('phoneHang');
 
   let currentIndex = 0;
   let isAutoPlaying = true;
   let autoTimer = null;
   let isTransitioning = false;
-  const SLIDE_INTERVAL = 4000;
+  let isSoundEnabled = true;
+  const SLIDE_INTERVAL = 4200;
+
+  // Web Audio Synthesizer for Paper Tear & Vintage Bell Sound Effects
+  let audioCtx = null;
+  function getAudioContext() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  // Realistic Paper Whoosh / Rip Sound Effect
+  function playPaperTearSound() {
+    if (!isSoundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const bufferSize = ctx.sampleRate * 0.22;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      // Generate brown/pink noise burst for crisp paper rip
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + (0.04 * white)) / 1.04;
+        lastOut = data[i];
+        // Decay envelope
+        data[i] *= Math.pow(1 - (i / bufferSize), 1.8);
+      }
+
+      const noiseNode = ctx.createBufferSource();
+      noiseNode.buffer = buffer;
+
+      // Bandpass filter to mimic tactile physical paper friction
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(1400, ctx.currentTime);
+      bandpass.frequency.exponentialRampToValueAtTime(350, ctx.currentTime + 0.2);
+      bandpass.Q.setValueAtTime(2.5, ctx.currentTime);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.35, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.22);
+
+      noiseNode.connect(bandpass);
+      bandpass.connect(gain);
+      gain.connect(ctx.destination);
+
+      noiseNode.start();
+    } catch (err) {
+      // Audio autoplay policy fallback
+    }
+  }
+
+  // Vintage Phone Ringing Bell Sound Effect on Phone Click
+  function playPhoneRing() {
+    if (!isSoundEnabled) return;
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = 'sine';
+      osc2.type = 'sine';
+      osc1.frequency.setValueAtTime(853, ctx.currentTime); // Standard vintage dual-tone
+      osc2.frequency.setValueAtTime(960, ctx.currentTime);
+
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start();
+      osc2.start();
+      osc1.stop(ctx.currentTime + 0.4);
+      osc2.stop(ctx.currentTime + 0.4);
+    } catch (e) {}
+  }
+
+  if (phoneHang) {
+    phoneHang.addEventListener('click', () => {
+      phoneHang.style.animation = 'none';
+      void phoneHang.offsetWidth;
+      phoneHang.style.animation = 'telephonePendulum 0.8s ease-in-out infinite';
+      playPhoneRing();
+      setTimeout(() => {
+        phoneHang.style.animation = 'telephonePendulum 4s ease-in-out infinite';
+      }, 1600);
+    });
+  }
 
   // Nav target mapping
   const navTargetMap = {
@@ -77,6 +182,9 @@
     void wipeCurtain.offsetWidth;
     wipeCurtain.classList.add('wipe-running');
 
+    // Trigger crisp paper whoosh sound
+    playPaperTearSound();
+
     setTimeout(() => {
       slides[currentIndex].classList.remove('active');
       currentIndex = nextIdx;
@@ -124,10 +232,22 @@
     else stopAutoPlay();
   }
 
+  function toggleSound() {
+    isSoundEnabled = !isSoundEnabled;
+    soundToggle.classList.toggle('muted', !isSoundEnabled);
+    soundToggle.querySelector('.sound-icon').textContent = isSoundEnabled ? '🔊' : '🔇';
+    soundToggle.querySelector('.sound-label').textContent = isSoundEnabled ? 'Sound ON' : 'Muted';
+    if (isSoundEnabled) {
+      getAudioContext();
+      playPaperTearSound();
+    }
+  }
+
   // Event Listeners
   prevBtn.addEventListener('click', prevSlide);
   nextBtn.addEventListener('click', nextSlide);
   autoPlayToggle.addEventListener('click', toggleAutoPlay);
+  if (soundToggle) soundToggle.addEventListener('click', toggleSound);
 
   navBtns.forEach(b => {
     b.addEventListener('click', () => {
@@ -144,6 +264,11 @@
       toggleAutoPlay();
     }
   });
+
+  // Enable audio context on first user interaction
+  document.addEventListener('click', () => {
+    if (isSoundEnabled) getAudioContext();
+  }, { once: true });
 
   // Start
   updateIndicator(0);
