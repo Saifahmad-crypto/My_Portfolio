@@ -25,11 +25,13 @@
   <meta name="twitter:description" content="Interactive Developer Portfolio: Modern Full-Stack Systems, CLI Pipelines &amp; Architecture.">
   <meta name="twitter:image" content="https://saifahmad-crypto.github.io/My_Portfolio/saif-closeup.jpg">
   
-  <link rel="icon" type="image/jpeg" href="saif-closeup.jpg">
+  <link rel="icon" type="image/webp" href="saif-closeup.webp">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.1">
+  <link rel="stylesheet" href="styles.css?v=2.2">
 </head>
 <body>
 
@@ -133,7 +135,10 @@
               <div class="masking-tape-strip"></div>
               <div class="polaroid-outer">
                 <div class="polaroid-image-box">
-                  <img src="saif-closeup.jpg" alt="Saif Ahmad" class="polaroid-real-img" />
+                  <picture>
+                    <source srcset="saif-closeup.webp" type="image/webp">
+                    <img src="saif-closeup.jpg" alt="Saif Ahmad" class="polaroid-real-img" width="280" height="280" loading="lazy" decoding="async" />
+                  </picture>
                   <div class="polaroid-tag-overlay">SAIF AHMAD</div>
                   <span class="soft-badge badge-ps">&lt;/&gt;</span>
                   <span class="soft-badge badge-ai">Py</span>
@@ -666,6 +671,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

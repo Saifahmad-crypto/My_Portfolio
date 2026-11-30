@@ -15,10 +15,18 @@
   let isTransitioning = false;
   const SLIDE_INTERVAL = 4000;
 
-  // 1. Background Music (Boney M. - Rasputin) - Always ON by default, toggleable via badge
-  const bgMusic = new Audio('rasputin.opus');
-  bgMusic.loop = true;
-  bgMusic.volume = 0.55;
+  // 1. Background Music (Boney M. - Rasputin) - On-demand streaming to save 4.7MB on initial load
+  let bgMusic = null;
+  function getBgMusic() {
+    if (!bgMusic) {
+      bgMusic = new Audio();
+      bgMusic.preload = 'none';
+      bgMusic.src = 'rasputin.opus';
+      bgMusic.loop = true;
+      bgMusic.volume = 0.55;
+    }
+    return bgMusic;
+  }
 
   let hasStartedMusic = false;
   let isMuted = false;
@@ -28,7 +36,8 @@
 
   function startMusic() {
     if (hasStartedMusic || isMuted) return;
-    bgMusic.play().then(() => {
+    const music = getBgMusic();
+    music.play().then(() => {
       hasStartedMusic = true;
     }).catch(() => {
       // Browsers require first user gesture to play audio
@@ -43,9 +52,10 @@
     }
 
     if (isMuted) {
-      bgMusic.pause();
+      if (bgMusic) bgMusic.pause();
     } else {
-      bgMusic.play().catch(() => {});
+      const music = getBgMusic();
+      music.play().catch(() => {});
       hasStartedMusic = true;
     }
   }
@@ -430,11 +440,14 @@
       el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover-active'));
     });
 
-    // Smooth fluid animation loop
+    // Smooth fluid animation loop with idle sleeping to save battery & CPU
+    let isLoopRunning = false;
     function animateCursorAndParticles() {
       // Ring follows mouse with smooth lerp
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      ringX += dx * 0.18;
+      ringY += dy * 0.18;
       cursorRing.style.left = `${ringX}px`;
       cursorRing.style.top = `${ringY}px`;
 
@@ -449,9 +462,25 @@
         }
       }
 
-      requestAnimationFrame(animateCursorAndParticles);
+      // If particles active or ring still settling, keep loop alive; otherwise sleep
+      if (particles.length > 0 || Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+        requestAnimationFrame(animateCursorAndParticles);
+        isLoopRunning = true;
+      } else {
+        isLoopRunning = false;
+      }
     }
-    requestAnimationFrame(animateCursorAndParticles);
+
+    function wakeLoop() {
+      if (!isLoopRunning) {
+        isLoopRunning = true;
+        requestAnimationFrame(animateCursorAndParticles);
+      }
+    }
+
+    window.addEventListener('mousemove', () => wakeLoop(), { passive: true });
+    window.addEventListener('click', () => wakeLoop(), { passive: true });
+    wakeLoop();
   }
 
 
