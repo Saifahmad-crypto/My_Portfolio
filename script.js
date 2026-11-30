@@ -305,3 +305,124 @@
   updateIndicator(0);
   startAutoPlay();
 })();
+
+
+  // ====================================================
+  // 3. CUSTOM FLUID CURSOR & INTERACTIVE TORN PAPER PARTICLES
+  // ====================================================
+  const cursorDot = document.getElementById('cursorDot');
+  const cursorRing = document.getElementById('cursorRing');
+  const canvas = document.getElementById('particlesCanvas');
+
+  if (cursorDot && cursorRing && canvas && window.matchMedia('(pointer: fine)').matches) {
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    let mouseX = width / 2;
+    let mouseY = height / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+    let particles = [];
+    const colors = ['#8C1D28', '#D49A3A', '#FFFDF8', '#A5222E', '#F4F2EC'];
+
+    class PaperParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        // Irregular tiny paper scrap dimensions
+        this.w = Math.random() * 6 + 3;
+        this.h = Math.random() * 4 + 2;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.vx = (Math.random() - 0.5) * 3.5;
+        this.vy = (Math.random() - 0.5) * 3.5 + 0.6; // subtle gravity
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.18;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.025 + 0.015;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.rotSpeed;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        // Draw irregular tiny torn fiber polygon
+        ctx.beginPath();
+        ctx.moveTo(-this.w / 2, -this.h / 2);
+        ctx.lineTo(this.w / 2, -this.h / 3);
+        ctx.lineTo(this.w / 3, this.h / 2);
+        ctx.lineTo(-this.w / 2, this.h / 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let lastSpawn = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+
+      // Spawn paper particles on cursor movement (throttled)
+      const now = performance.now();
+      if (now - lastSpawn > 32) {
+        for (let i = 0; i < 2; i++) {
+          particles.push(new PaperParticle(mouseX, mouseY));
+        }
+        lastSpawn = now;
+      }
+    });
+
+    // Particle burst on click
+    window.addEventListener('click', (e) => {
+      for (let i = 0; i < 18; i++) {
+        particles.push(new PaperParticle(e.clientX, e.clientY));
+      }
+    });
+
+    // Hover detection for interactive targets
+    const interactiveSelectors = 'a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .poster-tile, .c-card, .flyer-card';
+    document.querySelectorAll(interactiveSelectors).forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover-active'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover-active'));
+    });
+
+    // Smooth fluid animation loop
+    function animateCursorAndParticles() {
+      // Ring follows mouse with smooth lerp
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+
+      // Render canvas particles
+      ctx.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateCursorAndParticles);
+    }
+    requestAnimationFrame(animateCursorAndParticles);
+  }

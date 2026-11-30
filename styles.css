@@ -1226,3 +1226,67 @@ body {
   color: var(--crimson);
   transform: translateX(4px);
 }
+
+
+/* ====================================================
+   CUSTOM FLUID CURSOR & PAPER PARTICLES STYLES
+   ==================================================== */
+@media (pointer: fine) {
+  body, a, button, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang {
+    cursor: none !important;
+  }
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--crimson);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  box-shadow: 0 0 10px rgba(140, 29, 40, 0.6);
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(140, 29, 40, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+/* Hover State on Clickable Elements */
+.cursor-hover-active .custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+}
+
+.cursor-hover-active .custom-cursor-ring {
+  width: 52px;
+  height: 52px;
+  border-color: var(--gold);
+  background: rgba(212, 154, 58, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+/* Paper Fiber Particles Canvas */
+.particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9990;
+}
