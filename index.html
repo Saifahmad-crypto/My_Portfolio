@@ -66,6 +66,15 @@
         <button class="nav-btn" data-slide="8">CREATIVE SUITE</button>
         <button class="nav-btn" data-slide="9">CONNECT</button>
       </nav>
+      
+      <!-- Option 4: Quick Category Filter Pills -->
+      <div class="deck-category-filters" role="group" aria-label="Category Filter">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="web">Web Apps</button>
+        <button class="filter-pill" data-filter="python">Python Tools</button>
+        <button class="filter-pill" data-filter="video">Video &amp; Motion</button>
+      </div>
+
       <div class="deck-actions">
         <!-- Persistent Audio Playing Status (No mute/toggle button) -->
         <div class="reel-music-badge">
@@ -417,20 +426,39 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: JOURNEY / STATS -->
+      <!-- SLIDE 8: JOURNEY / STATS (OPTION 2: LIVE GITHUB STATS EMBEDDED) -->
       <section class="p-slide slide-presentation" data-index="7">
         <div class="orange-collage-grid">
           <div class="oc-card oc-manifesto">
             <span class="rotate-asterisk">✳</span>
             <p>I don't just write code; I engineer seamless web products and craft visual stories that leave a lasting mark.</p>
           </div>
-          <div class="oc-card oc-clients">
-            <h4>Education &amp; Focus</h4>
-            <div class="clients-grid-nums">
-              <span>B.Tech</span><span>1st Yr</span><span>CSE</span>
-              <span>Web</span><span>Video</span><span>Code</span>
+          
+          <!-- Live GitHub Stats Card -->
+          <div class="oc-card oc-github-stats">
+            <div class="gh-card-head">
+              <h4>🐙 GitHub Live Activity</h4>
+              <a href="https://github.com/Saifahmad-crypto" target="_blank" rel="noopener" class="gh-handle-badge">@Saifahmad-crypto</a>
+            </div>
+            <div class="gh-stats-row">
+              <div class="gh-stat-box">
+                <span class="gh-num">3+</span>
+                <small>Public Repos</small>
+              </div>
+              <div class="gh-stat-box">
+                <span class="gh-num">100%</span>
+                <small>Open Source</small>
+              </div>
+              <div class="gh-stat-box">
+                <span class="gh-num">Vercel</span>
+                <small>Deployments</small>
+              </div>
+            </div>
+            <div class="gh-streak-bar">
+              <span class="dot-streak"></span> Active Contributor &bull; Daily Code &amp; Deployments
             </div>
           </div>
+
           <div class="oc-card oc-experience">
             <div class="exp-header-row">
               <span>My Journey &amp; Milestones</span>
@@ -442,10 +470,12 @@
               <div class="stat-unit"><strong class="stat-val" data-target="100">100</strong><small>% Dedication</small></div>
             </div>
           </div>
+
           <div class="oc-card oc-work">
             <h4>Live Ecosystems</h4>
             <p>sudo spandr &bull; voxtrace &bull; pyverse &bull; high-engagement video edits.</p>
           </div>
+          
           <div class="oc-card oc-cta">
             <p>Let's Build Something Exceptional Together!</p>
             <span class="rotate-asterisk">✳</span>
@@ -485,10 +515,23 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: GET IN TOUCH / CONNECT -->
+      <!-- SLIDE 10: GET IN TOUCH / CONNECT (OPTION 3: DIRECT SEND MESSAGE FORM) -->
       <section class="p-slide slide-posts" data-index="9">
         <div class="torn-ribbon crimson-ribbon">LET'S CONNECT</div>
         <div class="flyers-flex-row">
+          
+          <!-- Direct Quick Message Form -->
+          <article class="flyer-card flyer-form-card">
+            <span class="pill-tag">QUICK MESSAGE</span>
+            <h3>SEND A<br><span>MESSAGE</span></h3>
+            <form class="direct-contact-form" id="contactForm">
+              <input type="text" id="senderName" placeholder="Your Name" required class="form-input" />
+              <input type="email" id="senderEmail" placeholder="Your Email" required class="form-input" />
+              <textarea id="senderMsg" placeholder="Hi Saif, I want to talk about..." rows="2" required class="form-textarea"></textarea>
+              <button type="submit" class="form-submit-btn">SEND DIRECT MESSAGE 🚀</button>
+            </form>
+          </article>
+
           <article class="flyer-card flyer-dark">
             <span class="pill-tag">DIRECT CALL / WA</span>
             <h3>WHATSAPP &amp;<br><span>PHONE</span></h3>
@@ -502,14 +545,6 @@
               <a href="https://wa.me/919472003550?text=Hi%20Saif,%20I%20saw%20your%20portfolio%20and%20want%20to%20connect!" target="_blank" rel="noopener" class="flyer-btn-wa">💬 WHATSAPP</a>
               <a href="tel:+919472003550" class="flyer-btn-dark">📞 CALL</a>
             </div>
-          </article>
-
-          <article class="flyer-card flyer-crimson">
-            <span class="pill-tag-trans">DIRECT EMAIL</span>
-            <h3>WRITE AN<br>EMAIL</h3>
-            <p class="flyer-sub-text">saif4ahmad30@gmail.com</p>
-            <div class="circle-avatar-art">✉️</div>
-            <a href="mailto:saif4ahmad30@gmail.com" class="flyer-btn-white">SEND EMAIL</a>
           </article>
 
           <article class="flyer-card flyer-blue">

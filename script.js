@@ -555,3 +555,50 @@
       }
     }
   }, { passive: true });
+
+
+  // ====================================================
+  // OPTIONS 3 & 4 LOGIC: CONTACT FORM & CATEGORY FILTERS
+  // ====================================================
+  // 1. Direct Contact Form (mailto / WhatsApp instant delivery)
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value;
+      const email = document.getElementById('senderEmail').value;
+      const msg = document.getElementById('senderMsg').value;
+
+      // Create pre-filled direct WhatsApp link
+      const encodedMsg = encodeURIComponent(`Hi Saif, my name is ${name} (${email}). Message: ${msg}`);
+      const waUrl = `https://wa.me/919472003550?text=${encodedMsg}`;
+
+      showToast('🚀 Message generated! Redirecting to WhatsApp to send directly...');
+      setTimeout(() => {
+        window.open(waUrl, '_blank');
+        contactForm.reset();
+      }, 1000);
+    });
+  }
+
+  // 2. Category Filter Pills Logic
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const categorySlideMap = {
+    all: 0,
+    web: 3,      // Jump to sudo spandr
+    python: 5,   // Jump to pyverse
+    video: 6     // Jump to video & motion
+  };
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const cat = pill.dataset.filter;
+      const targetSlide = categorySlideMap[cat];
+      if (targetSlide !== undefined) {
+        startMusic();
+        goToSlide(targetSlide);
+      }
+    });
+  });

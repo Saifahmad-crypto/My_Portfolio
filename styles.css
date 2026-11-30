@@ -1977,3 +1977,175 @@ body {
     min-height: 240px;
   }
 }
+
+
+/* ====================================================
+   OPTIONS 2, 3, 4 STYLES: FILTERS, GITHUB & FORM
+   ==================================================== */
+/* Category Filters in Header */
+.deck-category-filters {
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 4px 6px;
+  border-radius: 99px;
+  border: 1px solid rgba(140, 29, 40, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.filter-pill {
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #555;
+  padding: 4px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  background: var(--crimson);
+  color: #FFF;
+}
+
+/* GitHub Live Card */
+.oc-github-stats {
+  grid-column: 7 / 13;
+  grid-row: 1 / 4;
+  background: linear-gradient(135deg, #18191C, #282A2E) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+  color: #FFF !important;
+  transform: rotate(1deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gh-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gh-card-head h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFF;
+}
+
+.gh-handle-badge {
+  font-size: 0.7rem;
+  font-family: monospace;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gold);
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.gh-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.gh-stat-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.gh-num {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #00FF88;
+}
+
+.gh-stat-box small {
+  font-size: 0.65rem;
+  color: #BBB;
+}
+
+.gh-streak-bar {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #A3E635;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot-streak {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 6px #22C55E;
+  animation: pulseDot 1.5s infinite;
+}
+
+/* Direct Contact Form in Slide 10 */
+.flyer-form-card {
+  background: linear-gradient(160deg, #1C1B1F, #0E0D10);
+  border: 1.5px solid rgba(212, 154, 58, 0.4);
+  color: #FFF;
+}
+
+.direct-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.76rem;
+  color: #FFF;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.form-submit-btn {
+  background: linear-gradient(135deg, var(--gold), #B57D22);
+  color: #111;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 0.76rem;
+  padding: 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.form-submit-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+@media (max-width: 1024px) {
+  .deck-category-filters {
+    display: none; /* Hide category pills on smaller devices to prevent header clutter */
+  }
+}
