@@ -1067,12 +1067,34 @@ body {
 
 .deck-dots {
   position: absolute;
-  bottom: 22px;
+  bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 30;
   display: flex;
   gap: 8px;
+}
+
+.deck-micro-footer {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.6rem, 0.85vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 253, 248, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+}
+
+.deck-micro-footer strong {
+  color: #FFD238;
+  font-weight: 700;
 }
 
 .d-dot {
@@ -2090,7 +2112,15 @@ body {
   }
 
   .deck-dots {
-    bottom: 12px;
+    bottom: 22px;
+  }
+
+  .deck-micro-footer {
+    bottom: 4px;
+    font-size: 0.56rem;
+    max-width: 94vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Modal on Mobile */

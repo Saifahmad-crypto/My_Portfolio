@@ -658,3 +658,29 @@
       }
     });
   });
+
+  // ====================================================
+  // DYNAMIC TAB TITLE ANIMATION ON TAB SWITCH
+  // ====================================================
+  const originalTitle = document.title;
+  const awayTitles = [
+    'Saif is coding... 🚀',
+    'Come back to see projects! 👋'
+  ];
+  let awayTitleIdx = 0;
+  let awayTitleTimer = null;
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.title = awayTitles[awayTitleIdx];
+      awayTitleTimer = setInterval(() => {
+        awayTitleIdx = (awayTitleIdx + 1) % awayTitles.length;
+        document.title = awayTitles[awayTitleIdx];
+      }, 2200);
+    } else {
+      clearInterval(awayTitleTimer);
+      awayTitleTimer = null;
+      document.title = originalTitle;
+    }
+  });
+})();
