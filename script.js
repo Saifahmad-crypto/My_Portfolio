@@ -351,7 +351,7 @@
   const cursorRing = document.getElementById('cursorRing');
   const canvas = document.getElementById('particlesCanvas');
 
-  if (cursorDot && cursorRing && canvas && window.matchMedia('(pointer: fine)').matches) {
+  if (cursorDot && cursorRing && canvas && window.matchMedia('(any-pointer: fine)').matches) {
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;

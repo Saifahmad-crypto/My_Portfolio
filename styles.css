@@ -1378,9 +1378,10 @@ body {
 /* ====================================================
    CUSTOM FLUID CURSOR & PAPER PARTICLES STYLES
    ==================================================== */
-/* Keep native OS cursor always visible so user never loses their pointer */
-a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .poster-tile, .c-card, .flyer-card, .filter-pill {
-  cursor: pointer;
+@media (any-pointer: fine) {
+  body, a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .poster-tile, .c-card, .flyer-card, .filter-pill {
+    cursor: none !important;
+  }
 }
 
 .custom-cursor-dot {
@@ -1392,7 +1393,7 @@ a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .
   background: var(--crimson);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 10005;
   transform: translate(-50%, -50%);
   transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
   box-shadow: 0 0 10px rgba(140, 29, 40, 0.6);
@@ -1407,7 +1408,7 @@ a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .
   border: 1.5px solid rgba(140, 29, 40, 0.55);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 9998;
+  z-index: 10004;
   transform: translate(-50%, -50%);
   transition: transform 0.15s ease-out, width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
@@ -1434,7 +1435,7 @@ a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 9990;
+  z-index: 10003;
 }
 
 
