@@ -2311,3 +2311,150 @@ body {
 .react-box { background: #20232A; color: #61DAFB; font-size: 1.4rem; }
 .git-box { background: #F05032; color: #FFF; font-size: 1.3rem; }
 .vercel-box { background: #000; color: #FFF; font-size: 1.2rem; }
+
+/* ====================================================
+   INTERACTIVE DEV TERMINAL (Ctrl+K or ~)
+   ==================================================== */
+.terminal-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #1E1D1B;
+  background: #1E1D1B;
+  color: #4ADE80;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.terminal-header-btn:hover {
+  background: #0F0E0D;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.dev-terminal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 13, 12, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.dev-terminal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.dev-terminal-window {
+  width: min(680px, 95vw);
+  background: #111113;
+  border: 1.5px solid rgba(212, 154, 58, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  transform: scale(0.96);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.dev-terminal-backdrop.is-open .dev-terminal-window {
+  transform: scale(1);
+}
+
+.terminal-titlebar {
+  background: #1D1D21;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.t-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.t-red { background: #FF5F56; }
+.t-yellow { background: #FFBD2E; }
+.t-green { background: #27C93F; }
+
+.terminal-title {
+  color: #A1A1AA;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.terminal-close-btn {
+  background: none;
+  border: none;
+  color: #A1A1AA;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0 4px;
+}
+.terminal-close-btn:hover { color: #FFF; }
+
+.terminal-output {
+  padding: 16px;
+  height: clamp(220px, 38vh, 320px);
+  overflow-y: auto;
+  color: #E4E4E7;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  user-select: text;
+}
+
+.t-line { margin-bottom: 6px; word-break: break-word; }
+.t-muted { color: #9CA3AF; }
+.t-cmd { color: #FBBF24; font-weight: 700; }
+.t-ok { color: #4ADE80; }
+.t-err { color: #F87171; }
+.t-accent { color: #F472B6; }
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  background: #16161A;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminal-prompt {
+  color: #4ADE80;
+  font-weight: 700;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #FFF;
+  font-family: inherit;
+  font-size: 0.85rem;
+}

@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.7">
+  <link rel="stylesheet" href="styles.css?v=2.8">
 </head>
 <body>
 
@@ -90,6 +90,10 @@
         <!-- Smart Resume Button (Shows toast if resume is being updated) -->
         <button class="resume-header-btn" id="resumeBtn" title="Resume coming soon">
           <span>📄</span> Resume
+        </button>
+        <!-- Quick Dev Terminal Trigger (Ctrl+K or ~) -->
+        <button class="terminal-header-btn" id="openTerminalBtn" title="Open Dev Terminal (Ctrl+K or ~)" aria-label="Open Developer Terminal">
+          &gt;_
         </button>
         <button class="auto-play-pill" id="autoPlayToggle">
           <span class="live-dot"></span>
@@ -457,7 +461,7 @@
         <div class="orange-collage-grid">
           <div class="oc-card oc-manifesto">
             <span class="rotate-asterisk">✳</span>
-            <p>I don't just write code; I engineer seamless web products and craft visual stories that leave a lasting mark.</p>
+            <p>I don't just write code; I engineer clean, resilient web products and developer tools that solve real problems.</p>
           </div>
           
           <!-- Live GitHub Stats Card -->
@@ -468,7 +472,7 @@
             </div>
             <div class="gh-stats-row">
               <div class="gh-stat-box">
-                <span class="gh-num">3+</span>
+                <span class="gh-num" id="ghReposCount">3+</span>
                 <small>Public Repos</small>
               </div>
               <div class="gh-stat-box">
@@ -696,6 +700,29 @@
     </div>
   </div>
 
-  <script src="script.js?v=2.6" defer></script>
+  <!-- INTERACTIVE DEVELOPER TERMINAL MODAL (Ctrl+K or ~) -->
+  <div class="dev-terminal-backdrop" id="devTerminalModal" aria-hidden="true">
+    <div class="dev-terminal-window" role="dialog" aria-modal="true" aria-label="Saif Developer Terminal">
+      <div class="terminal-titlebar">
+        <div class="terminal-dots">
+          <span class="t-dot t-red" id="closeTerminalDot" title="Close"></span>
+          <span class="t-dot t-yellow"></span>
+          <span class="t-dot t-green"></span>
+        </div>
+        <span class="terminal-title">saif@btech-cse:~/portfolio — bash</span>
+        <button class="terminal-close-btn" id="closeTerminalBtn" aria-label="Close Terminal">&times;</button>
+      </div>
+      <div class="terminal-output" id="terminalOutput">
+        <div class="t-line t-muted">Welcome to Saif Ahmad's Interactive Shell (v1.0).</div>
+        <div class="t-line t-muted">Type <span class="t-cmd">help</span> to see available commands, or <span class="t-cmd">exit</span> to close.</div>
+      </div>
+      <form class="terminal-input-row" id="terminalForm" autocomplete="off">
+        <span class="terminal-prompt">saif@dev:~$</span>
+        <input type="text" id="terminalInput" class="terminal-input" placeholder="type 'help', 'projects', 'skills'..." spellcheck="false" />
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js?v=2.7" defer></script>
 </body>
 </html>

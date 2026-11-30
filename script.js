@@ -643,7 +643,7 @@
     all: 0,
     web: 3,      // Jump to sudo spandr
     python: 5,   // Jump to pyverse
-    video: 6     // Jump to video & motion
+    systems: 6   // Jump to development workflow
   };
 
   filterPills.forEach(pill => {
@@ -683,4 +683,130 @@
       document.title = originalTitle;
     }
   });
+
+  // ====================================================
+  // LIVE GITHUB STATS FETCHER (WITH GRACEFUL FALLBACK)
+  // ====================================================
+  const ghReposEl = document.getElementById('ghReposCount');
+  if (ghReposEl) {
+    fetch('https://api.github.com/users/Saifahmad-crypto')
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data && typeof data.public_repos === 'number' && data.public_repos > 0) {
+          ghReposEl.textContent = `${data.public_repos}+`;
+        }
+      })
+      .catch(() => {
+        // Keep static fallback silently if offline or rate-limited
+      });
+  }
+
+  // ====================================================
+  // INTERACTIVE DEV TERMINAL (Ctrl+K, ~, or >_ Button)
+  // ====================================================
+  const terminalModal = document.getElementById('devTerminalModal');
+  const openTerminalBtn = document.getElementById('openTerminalBtn');
+  const closeTerminalBtn = document.getElementById('closeTerminalBtn');
+  const closeTerminalDot = document.getElementById('closeTerminalDot');
+  const terminalForm = document.getElementById('terminalForm');
+  const terminalInput = document.getElementById('terminalInput');
+  const terminalOutput = document.getElementById('terminalOutput');
+
+  function openTerminal() {
+    if (!terminalModal) return;
+    terminalModal.classList.add('is-open');
+    terminalModal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => { if (terminalInput) terminalInput.focus(); }, 60);
+  }
+
+  function closeTerminal() {
+    if (!terminalModal) return;
+    terminalModal.classList.remove('is-open');
+    terminalModal.setAttribute('aria-hidden', 'true');
+  }
+
+  function appendTermLine(html, cls = '') {
+    if (!terminalOutput) return;
+    const div = document.createElement('div');
+    div.className = `t-line ${cls}`.trim();
+    div.innerHTML = html;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  if (openTerminalBtn) openTerminalBtn.addEventListener('click', openTerminal);
+  if (closeTerminalBtn) closeTerminalBtn.addEventListener('click', closeTerminal);
+  if (closeTerminalDot) closeTerminalDot.addEventListener('click', closeTerminal);
+  if (terminalModal) {
+    terminalModal.addEventListener('click', (e) => {
+      if (e.target === terminalModal) closeTerminal();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const isInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      terminalModal?.classList.contains('is-open') ? closeTerminal() : openTerminal();
+    } else if ((e.key === '`' || e.key === '~') && !isInput) {
+      e.preventDefault();
+      terminalModal?.classList.contains('is-open') ? closeTerminal() : openTerminal();
+    } else if (e.key === 'Escape' && terminalModal?.classList.contains('is-open')) {
+      closeTerminal();
+    }
+  });
+
+  if (terminalForm && terminalInput) {
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = terminalInput.value.trim();
+      terminalInput.value = '';
+      if (!raw) return;
+
+      appendTermLine(`<span class="t-ok">saif@dev:~$</span> ${raw.replace(/</g, '&lt;')}`);
+      const parts = raw.toLowerCase().split(/\s+/);
+      const cmd = parts[0];
+
+      switch (cmd) {
+        case 'help':
+          appendTermLine('Available commands: <span class="t-cmd">whoami</span>, <span class="t-cmd">skills</span>, <span class="t-cmd">projects</span>, <span class="t-cmd">github</span>, <span class="t-cmd">contact</span>, <span class="t-cmd">goto &lt;1-10&gt;</span>, <span class="t-cmd">clear</span>, <span class="t-cmd">exit</span>');
+          break;
+        case 'whoami':
+          appendTermLine('<span class="t-ok">Saif Ahmad</span> — 1st-Year B.Tech CSE Undergrad, Full-Stack Web Developer &amp; Systems Programmer.');
+          break;
+        case 'skills':
+          appendTermLine('Stack: <span class="t-cmd">HTML5, CSS3, JavaScript (ES6+), React.js, Python 3, Git/GitHub, Vercel Edge</span>. Currently exploring WebSockets &amp; Go.');
+          break;
+        case 'projects':
+          appendTermLine('1. <span class="t-cmd">sudo spandr</span> — CLI &amp; System Automation Dashboard (sudospandrsce.vercel.app)');
+          appendTermLine('2. <span class="t-cmd">voxtrace</span> — Real-time Web Audio &amp; Signal Tracer (voxtrace.vercel.app)');
+          appendTermLine('3. <span class="t-cmd">pyverse</span> — Python Modules &amp; Automation Hub (pyversesaif.vercel.app)');
+          break;
+        case 'github':
+          appendTermLine('GitHub: <span class="t-accent">github.com/Saifahmad-crypto</span> (Public Repos: ' + (ghReposEl ? ghReposEl.textContent : '3+') + ')');
+          break;
+        case 'contact':
+          appendTermLine('Email: <span class="t-cmd">saif4ahmad30@gmail.com</span> | Phone/WA: <span class="t-cmd">+91 9472003550</span>');
+          break;
+        case 'goto': {
+          const num = parseInt(parts[1], 10);
+          if (!Number.isNaN(num) && num >= 1 && num <= slides.length) {
+            goToSlide(num - 1);
+            appendTermLine(`Jumping to slide ${num}...`, 't-ok');
+          } else {
+            appendTermLine(`Usage: goto <1-${slides.length}>`, 't-err');
+          }
+          break;
+        }
+        case 'clear':
+          if (terminalOutput) terminalOutput.innerHTML = '';
+          break;
+        case 'exit':
+          closeTerminal();
+          break;
+        default:
+          appendTermLine(`Command not found: ${cmd}. Type <span class="t-cmd">help</span>.`, 't-err');
+      }
+    });
+  }
 })();
