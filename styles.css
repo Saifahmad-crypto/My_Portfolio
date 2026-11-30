@@ -210,69 +210,55 @@ body {
 .torn-ribbon {
   display: inline-block;
   align-self: center;
-  padding: 14px 50px;
+  padding: 10px 42px;
   color: #FFFFFF;
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  font-size: clamp(1.2rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: clamp(18px, 3vh, 32px);
+  margin-bottom: clamp(16px, 3vh, 30px);
   position: relative;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  filter: drop-shadow(0 6px 14px rgba(40, 5, 10, 0.45)) drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  z-index: 10;
+  border-radius: 2px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
   clip-path: polygon(
-    1% 12%, 4% 5%, 8% 10%, 14% 3%, 19% 8%, 25% 2%, 31% 7%, 38% 1%, 44% 6%, 50% 2%, 
-    56% 7%, 63% 1%, 69% 6%, 76% 2%, 82% 8%, 88% 3%, 94% 9%, 99% 4%, 
-    98% 22%, 100% 38%, 97% 55%, 99% 72%, 97% 88%, 99% 96%,
-    94% 92%, 88% 97%, 82% 91%, 76% 98%, 70% 93%, 63% 98%, 56% 92%, 50% 97%,
-    43% 91%, 37% 98%, 31% 92%, 24% 97%, 18% 91%, 12% 98%, 6% 92%, 1% 97%,
-    2% 82%, 0% 64%, 3% 45%, 1% 28%
-  );
-}
-
-/* Exposed ragged white paper border underneath banner */
-.torn-ribbon::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  background: #FFFFFF;
-  z-index: -1;
-  opacity: 1;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  clip-path: polygon(
-    0% 10%, 5% 3%, 9% 12%, 15% 1%, 20% 9%, 26% 0%, 32% 8%, 39% 0%, 45% 7%, 51% 0%, 
-    57% 8%, 64% 0%, 70% 7%, 77% 1%, 83% 9%, 89% 1%, 95% 10%, 100% 2%, 
-    99% 24%, 100% 40%, 96% 57%, 100% 74%, 96% 90%, 100% 98%,
-    93% 90%, 87% 99%, 81% 89%, 75% 100%, 69% 91%, 62% 100%, 55% 90%, 49% 99%,
-    42% 89%, 36% 100%, 30% 90%, 23% 99%, 17% 89%, 11% 100%, 5% 90%, 0% 99%,
-    3% 80%, 0% 62%, 4% 43%, 0% 25%
+    0% 4%, 3% 0%, 7% 5%, 12% 1%, 18% 6%, 24% 0%, 30% 5%, 36% 1%, 42% 6%, 48% 0%, 
+    54% 5%, 60% 0%, 66% 5%, 72% 1%, 78% 6%, 84% 0%, 90% 5%, 96% 1%, 100% 4%,
+    98% 25%, 100% 50%, 97% 75%, 100% 96%,
+    96% 100%, 90% 95%, 84% 100%, 78% 95%, 72% 100%, 66% 95%, 60% 100%, 54% 95%,
+    48% 100%, 42% 95%, 36% 100%, 30% 95%, 24% 100%, 18% 95%, 12% 100%, 6% 95%, 0% 97%,
+    2% 75%, 0% 50%, 3% 25%
   );
 }
 
 .crimson-ribbon {
-  background: linear-gradient(135deg, #A81B27, #6B0812);
-  color: #FFFFFF;
+  background: #8C1D28 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .yellow-ribbon {
-  background: linear-gradient(135deg, #F5BA13, #D99B00);
-  color: #111111;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+  background: #F0B810 !important;
+  color: #111111 !important;
+  text-shadow: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
 .mini-ribbon {
-  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
-  padding: 8px 30px;
-  margin-bottom: 14px;
+  align-self: flex-start;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  padding: 6px 26px;
+  margin-bottom: 12px;
+  letter-spacing: 0.08em;
 }
 
 .script-ribbon {
   font-family: 'Caveat', cursive;
   text-transform: none;
-  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
-  padding: 6px 56px;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  padding: 4px 48px;
   letter-spacing: 0.04em;
 }
 
