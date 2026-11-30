@@ -1378,10 +1378,9 @@ body {
 /* ====================================================
    CUSTOM FLUID CURSOR & PAPER PARTICLES STYLES
    ==================================================== */
-@media (pointer: fine) {
-  body, a, button, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang {
-    cursor: none !important;
-  }
+/* Keep native OS cursor always visible so user never loses their pointer */
+a, button, .nav-btn, .tool-tile, .logo-card, .bento-cell, .vintage-phone-hang, .poster-tile, .c-card, .flyer-card, .filter-pill {
+  cursor: pointer;
 }
 
 .custom-cursor-dot {
