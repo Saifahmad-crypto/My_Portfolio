@@ -489,6 +489,51 @@ body {
   max-width: 580px;
 }
 
+/* Authentic Human Sticky Notes & Learning Tags */
+.dev-quick-sticky-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+
+.sticky-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.72rem, 0.9vw, 0.8rem);
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.sticky-tag:hover {
+  transform: translateY(-2px) rotate(1deg);
+}
+
+.sticky-yellow {
+  background: #FEF08A;
+  color: #713F12;
+  border: 1px dashed rgba(161, 98, 7, 0.4);
+  transform: rotate(-1.5deg);
+}
+
+.sticky-cream {
+  background: #E0E7FF;
+  color: #312E81;
+  border: 1px dashed rgba(67, 56, 202, 0.35);
+  transform: rotate(1deg);
+}
+
+.sticky-pink {
+  background: #FEE2E2;
+  color: #881337;
+  border: 1px dashed rgba(190, 18, 60, 0.35);
+  transform: rotate(-0.8deg);
+}
+
 .tools-header-line {
   display: flex;
   align-items: center;
