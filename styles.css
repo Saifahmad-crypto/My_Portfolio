@@ -1355,24 +1355,40 @@ body {
   margin-top: 2px;
 }
 
-.chip-bar-track {
-  width: 100%;
-  height: 6px;
-  background: rgba(0, 0, 0, 0.08);
-  border-radius: 99px;
-  overflow: hidden;
+.chip-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
 }
 
-.chip-bar-fill {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--gold), var(--crimson));
+.chip-tags-list span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
   border-radius: 99px;
-  transition: width 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+  background: rgba(140, 29, 40, 0.08);
+  color: var(--crimson);
+  border: 1px solid rgba(140, 29, 40, 0.15);
+  transition: all 0.2s ease;
 }
 
-.slide-logofolio.active .chip-bar-fill {
-  width: var(--level, 80%);
+.skill-chip-card:hover .chip-tags-list span {
+  background: var(--crimson);
+  color: #FFF;
+  border-color: var(--crimson);
+}
+
+.highlight-btech .chip-tags-list span {
+  background: rgba(212, 154, 58, 0.12);
+  color: #8C580D;
+  border-color: rgba(212, 154, 58, 0.3);
+}
+
+.highlight-btech:hover .chip-tags-list span {
+  background: #D49A3A;
+  color: #FFF;
 }
 
 .highlight-btech {
