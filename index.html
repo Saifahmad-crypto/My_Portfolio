@@ -76,13 +76,14 @@
       </div>
 
       <div class="deck-actions">
-        <!-- Persistent Audio Playing Status (No mute/toggle button) -->
-        <div class="reel-music-badge">
+        <!-- Persistent Audio Status with Clickable Mute/Unmute Icon -->
+        <button class="reel-music-badge" id="musicMuteBtn" title="Click to Mute / Unmute Audio" aria-label="Toggle Sound">
           <span class="music-wave-bar"></span>
           <span class="music-wave-bar"></span>
           <span class="music-wave-bar"></span>
-          <span class="music-track-text">🎵 Boney M. • Rasputin</span>
-        </div>
+          <span class="music-track-text">🎵 Rasputin</span>
+          <span class="audio-state-icon" id="audioStateIcon">🔊</span>
+        </button>
         <!-- Smart Resume Button (Shows toast if resume is being updated) -->
         <button class="resume-header-btn" id="resumeBtn" title="Resume coming soon">
           <span>📄</span> Resume

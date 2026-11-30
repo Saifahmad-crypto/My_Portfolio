@@ -15,18 +15,45 @@
   let isTransitioning = false;
   const SLIDE_INTERVAL = 4000;
 
-  // 1. Background Music (Boney M. - Rasputin) - Always ON
+  // 1. Background Music (Boney M. - Rasputin) - Always ON by default, toggleable via badge
   const bgMusic = new Audio('rasputin.opus');
   bgMusic.loop = true;
   bgMusic.volume = 0.55;
 
   let hasStartedMusic = false;
+  let isMuted = false;
+
+  const musicMuteBtn = document.getElementById('musicMuteBtn');
+  const audioStateIcon = document.getElementById('audioStateIcon');
+
   function startMusic() {
-    if (hasStartedMusic) return;
+    if (hasStartedMusic || isMuted) return;
     bgMusic.play().then(() => {
       hasStartedMusic = true;
     }).catch(() => {
       // Browsers require first user gesture to play audio
+    });
+  }
+
+  function toggleMute() {
+    isMuted = !isMuted;
+    if (musicMuteBtn && audioStateIcon) {
+      musicMuteBtn.classList.toggle('is-muted', isMuted);
+      audioStateIcon.textContent = isMuted ? '🔇' : '🔊';
+    }
+
+    if (isMuted) {
+      bgMusic.pause();
+    } else {
+      bgMusic.play().catch(() => {});
+      hasStartedMusic = true;
+    }
+  }
+
+  if (musicMuteBtn) {
+    musicMuteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMute();
     });
   }
 
