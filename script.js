@@ -528,3 +528,30 @@
       closeProjectModal();
     }
   });
+
+
+  // ====================================================
+  // MOBILE TOUCH SWIPE SUPPORT (LEFT / RIGHT SWIPE)
+  // ====================================================
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    const deltaX = e.changedTouches[0].screenX - touchStartX;
+    const deltaY = e.changedTouches[0].screenY - touchStartY;
+
+    // Detect horizontal swipe if deltaX is significantly larger than vertical scroll
+    if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+      startMusic();
+      if (deltaX < 0) {
+        nextSlide(); // Swipe left -> Next slide
+      } else {
+        prevSlide(); // Swipe right -> Previous slide
+      }
+    }
+  }, { passive: true });
