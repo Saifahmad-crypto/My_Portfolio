@@ -167,19 +167,73 @@
         </div>
       </section>
 
-      <!-- SLIDE 3: TECH & SKILLS GRID -->
+      <!-- SLIDE 3: TECH & SKILLS GRID (ANIMATED TECH CHIPS & PROGRESS) -->
       <section class="p-slide slide-logofolio" data-index="2">
-        <div class="torn-ribbon crimson-ribbon">• CORE COMPETENCIES</div>
-        <div class="logos-fullscreen-grid">
-          <div class="logo-card"><strong>⚡ WEB DEV</strong><small>FRONTEND &amp; UI/UX</small></div>
-          <div class="logo-card"><strong class="logo-large">PYTHON</strong><small>ALGORITHMS &amp; SCRIPTS</small></div>
-          <div class="logo-card"><strong>🎬 VIDEO EDITING</strong><small>REELS, SHORTS &amp; PACING</small></div>
-          <div class="logo-card"><span class="serif-title">CANVA PRO</span><small>GRAPHIC ASSETS</small></div>
-          <div class="logo-card"><span class="cursive-title">✦ PhotoRoom</span><small>STUDIO CUTOUTS</small></div>
-          <div class="logo-card"><strong>VN EDITOR</strong><small>TIMELINE MOTION</small></div>
-          <div class="logo-card"><span class="italic-title">PICSART<br>STUDIO</span></div>
-          <div class="logo-card"><span>🐙 GITHUB</span><small>VERSION CONTROL</small></div>
-          <div class="logo-card"><strong>🚀 B.TECH CSE</strong><small>ENGINEERING MINDSET</small></div>
+        <div class="torn-ribbon crimson-ribbon">• CORE COMPETENCIES &amp; TECH STACK</div>
+        <div class="skills-chips-container">
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">⚡</span>
+              <div><strong>Frontend Web</strong><small>React, HTML5, CSS3, Modern JS</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 90%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">🐍</span>
+              <div><strong>Python Ecosystem</strong><small>Automation, Core Scripting, Algorithms</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 85%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">🎬</span>
+              <div><strong>Video Editing &amp; Pacing</strong><small>VN Editor, Reels, Sound Design, SFX</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 92%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">🎨</span>
+              <div><strong>Canva Pro &amp; Branding</strong><small>Thumbnails, Posters, Social Assets</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 88%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">✂️</span>
+              <div><strong>PhotoRoom Studio</strong><small>Product Cutouts, Retouching, Depth</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 85%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">🖼️</span>
+              <div><strong>PicsArt Studio</strong><small>Creative Color Grading &amp; Overlays</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 82%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">🐙</span>
+              <div><strong>Git &amp; GitHub</strong><small>Version Control, CI/CD, Deployment</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 80%;"></div></div>
+          </div>
+          <div class="skill-chip-card">
+            <div class="chip-head">
+              <span class="chip-icon">🌐</span>
+              <div><strong>Vercel &amp; Cloud</strong><small>Serverless Web Hosting, DNS, CDN</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 88%;"></div></div>
+          </div>
+          <div class="skill-chip-card highlight-btech">
+            <div class="chip-head">
+              <span class="chip-icon">🚀</span>
+              <div><strong>B.Tech CSE Undergrad</strong><small>1st Year &bull; Engineering Mindset</small></div>
+            </div>
+            <div class="chip-bar-track"><div class="chip-bar-fill" style="--level: 95%;"></div></div>
+          </div>
         </div>
       </section>
 
@@ -194,10 +248,13 @@
             <p class="case-text">An advanced developer-centric system utility and command pipeline tool engineered to automate complex system tasks and boost terminal efficiency.</p>
             <div class="case-label">LIVE DEPLOYMENT</div>
             <p class="case-text">Hosted on Vercel with real-time documentation, reactive UI overview, and modular components.</p>
-            <a href="https://sudospandrsce.vercel.app/#/overview" target="_blank" rel="noopener" class="case-live-btn">🚀 LAUNCH SUDO SPANDR &rarr;</a>
+            <div class="case-buttons-row">
+              <button class="case-preview-btn" data-project="spandr">🔍 PREVIEW INSIDE MODAL</button>
+              <a href="https://sudospandrsce.vercel.app/#/overview" target="_blank" rel="noopener" class="case-live-btn">🚀 LAUNCH APP &rarr;</a>
+            </div>
           </div>
           <div class="case-bento-grid">
-            <a href="https://sudospandrsce.vercel.app/#/overview" target="_blank" rel="noopener" class="bento-cell cro-1"><div class="store-sign">sudo spandr<br><small style="font-size:0.65rem;color:#FFF">CLICK TO OPEN</small></div></a>
+            <div class="bento-cell cro-1 open-modal-tile" data-project="spandr"><div class="store-sign">sudo spandr<br><small style="font-size:0.65rem;color:#FFF">CLICK TO PREVIEW</small></div></div>
             <div class="bento-cell cro-2"><span>⚡ FAST EXECUTION<br>CLI PIPELINES</span></div>
             <div class="bento-cell cro-3"><div class="cup-mock">CORE ENGINE</div></div>
             <div class="bento-cell cro-4"><div class="bag-mock">AUTOMATION</div></div>
@@ -217,10 +274,13 @@
             <p class="case-text">A sleek voice &amp; audio signal tracing platform focused on intelligent audio processing, frequency spectrum visualizer, and low-latency waveforms.</p>
             <div class="case-label">LIVE DEPLOYMENT</div>
             <p class="case-text">Interactive sound visualizer web app deployed on Vercel with clean modular design.</p>
-            <a href="https://voxtrace.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🎙️ LAUNCH VOXTRACE &rarr;</a>
+            <div class="case-buttons-row">
+              <button class="case-preview-btn" data-project="voxtrace">🔍 PREVIEW INSIDE MODAL</button>
+              <a href="https://voxtrace.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🎙️ LAUNCH APP &rarr;</a>
+            </div>
           </div>
           <div class="case-bento-grid">
-            <a href="https://voxtrace.vercel.app/" target="_blank" rel="noopener" class="bento-cell bun-1">VOXTRACE<br><small style="font-size:0.65rem;color:#FFD238">CLICK TO OPEN</small></a>
+            <div class="bento-cell bun-1 open-modal-tile" data-project="voxtrace">VOXTRACE<br><small style="font-size:0.65rem;color:#FFD238">CLICK TO PREVIEW</small></div>
             <div class="bento-cell bun-2">🎙️ AUDIO ANALYSIS</div>
             <div class="bento-cell bun-3">WAVEFORM UI</div>
             <div class="bento-cell bun-4">REAL-TIME</div>
@@ -240,10 +300,13 @@
             <p class="case-text">A comprehensive Python ecosystem and web portal featuring curated Python developer libraries, code modules, tutorials, and ready-to-run automation scripts.</p>
             <div class="case-label">LIVE DEPLOYMENT</div>
             <p class="case-text">Interactive Python resource hub built by Saif and hosted on Vercel.</p>
-            <a href="https://pyversesaif.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🐍 LAUNCH PYVERSE &rarr;</a>
+            <div class="case-buttons-row">
+              <button class="case-preview-btn" data-project="pyverse">🔍 PREVIEW INSIDE MODAL</button>
+              <a href="https://pyversesaif.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🐍 LAUNCH APP &rarr;</a>
+            </div>
           </div>
           <div class="case-bento-grid">
-            <a href="https://pyversesaif.vercel.app/" target="_blank" rel="noopener" class="bento-cell beez-1">🐍 PYVERSE<br><small style="font-size:0.65rem;color:#FFF">CLICK TO OPEN</small></a>
+            <div class="bento-cell beez-1 open-modal-tile" data-project="pyverse">🐍 PYVERSE<br><small style="font-size:0.65rem;color:#FFF">CLICK TO PREVIEW</small></div>
             <div class="bento-cell beez-2">⚡ SCRIPT ENGINE</div>
             <div class="bento-cell beez-3">🎨 DEV PORTAL</div>
             <div class="bento-cell beez-4">📦 MODULES</div>
@@ -456,6 +519,45 @@
   <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
   <canvas class="particles-canvas" id="particlesCanvas" aria-hidden="true"></canvas>
+
+  <!-- PROJECT LIVE PREVIEW MODAL (OPTION 2) -->
+  <div class="project-modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="project-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Preview">&times;</button>
+      
+      <div class="modal-header-strip">
+        <span class="modal-tag-badge" id="modalTag">FEATURED PROJECT</span>
+        <h2 class="modal-project-title" id="modalProjectTitle">Project Title</h2>
+      </div>
+
+      <div class="modal-body-layout">
+        <div class="modal-preview-frame">
+          <div class="browser-dots-bar">
+            <span></span><span></span><span></span>
+            <div class="browser-url-pill" id="modalUrlPill">https://vercel.app</div>
+          </div>
+          <div class="modal-live-view">
+            <iframe id="modalIframe" src="" title="Live Project Preview" loading="lazy"></iframe>
+            <div class="modal-loader" id="modalLoader"><span>⚡ Loading Live Preview...</span></div>
+          </div>
+        </div>
+
+        <div class="modal-sidebar-info">
+          <h3>Overview &amp; Architecture</h3>
+          <p id="modalDesc">Detailed description of the project.</p>
+          
+          <div class="modal-tech-chips" id="modalTechChips">
+            <!-- Tech chips populated dynamically -->
+          </div>
+
+          <div class="modal-actions-row">
+            <a href="#" target="_blank" rel="noopener" class="modal-launch-btn" id="modalLaunchBtn">🚀 Open Live App &rarr;</a>
+            <a href="https://github.com/Saifahmad-crypto" target="_blank" rel="noopener" class="modal-github-btn">🐙 GitHub Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

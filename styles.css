@@ -1290,3 +1290,386 @@ body {
   pointer-events: none;
   z-index: 9990;
 }
+
+
+/* ====================================================
+   OPTION 4: ANIMATED TECH CHIPS & PROGRESS BARS
+   ==================================================== */
+.skills-chips-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.skill-chip-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, background 0.28s ease;
+}
+
+.skill-chip-card:hover {
+  background: #FFF;
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(140, 29, 40, 0.12);
+}
+
+.chip-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chip-icon {
+  font-size: 1.6rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(140, 29, 40, 0.08);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.chip-head strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink-black);
+}
+
+.chip-head small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-gray);
+  margin-top: 2px;
+}
+
+.chip-bar-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.chip-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--crimson));
+  border-radius: 99px;
+  transition: width 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.slide-logofolio.active .chip-bar-fill {
+  width: var(--level, 80%);
+}
+
+.highlight-btech {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 230, 0.9));
+  border: 1.5px solid var(--gold);
+}
+
+/* ====================================================
+   OPTION 2: PROJECT LIVE PREVIEW MODAL STYLES
+   ==================================================== */
+.case-buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.case-preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #1E1D1B;
+  color: #FFD238;
+  border: 1.5px solid #FFD238;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.25s ease;
+}
+
+.case-preview-btn:hover {
+  background: #FFD238;
+  color: #111;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(255, 210, 56, 0.35);
+}
+
+.open-modal-tile {
+  cursor: pointer;
+}
+
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 11, 10, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 36px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.project-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-modal-sheet {
+  position: relative;
+  width: min(100%, 1160px);
+  max-height: 90vh;
+  background: #181719;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(140, 29, 40, 0.3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.94) translateY(20px);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.project-modal-backdrop.is-open .project-modal-sheet {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: var(--crimson);
+  color: #FFF;
+  transform: rotate(90deg);
+}
+
+.modal-header-strip {
+  padding: 18px 24px 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-tag-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.modal-project-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  color: #FFF;
+  margin-top: 4px;
+}
+
+.modal-body-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.modal-preview-frame {
+  background: #0E0D0F;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.browser-dots-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #141315;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.browser-dots-bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF5F56;
+}
+.browser-dots-bar span:nth-child(2) { background: #FFBD2E; }
+.browser-dots-bar span:nth-child(3) { background: #27C93F; }
+
+.browser-url-pill {
+  margin-left: 10px;
+  font-size: 0.72rem;
+  font-family: monospace;
+  color: #9CA3AF;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 75%;
+}
+
+.modal-live-view {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  background: #000;
+}
+
+.modal-live-view iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #FFF;
+}
+
+.modal-loader {
+  position: absolute;
+  inset: 0;
+  background: #141315;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.modal-loader.is-hidden {
+  opacity: 0;
+}
+
+.modal-sidebar-info {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.modal-sidebar-info h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFF;
+  margin-bottom: 8px;
+}
+
+.modal-sidebar-info p {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #D1D5DB;
+}
+
+.modal-tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tech-chip-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.modal-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-launch-btn {
+  background: linear-gradient(135deg, var(--crimson-light), var(--crimson));
+  color: #FFF;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(140, 29, 40, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.modal-launch-btn:hover {
+  transform: translateY(-2px);
+  background: var(--crimson-light);
+}
+
+.modal-github-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.modal-github-btn:hover {
+  background: #FFF;
+  color: #111;
+}
+
+@media (max-width: 860px) {
+  .skills-chips-container { grid-template-columns: 1fr; }
+  .modal-body-layout { grid-template-columns: 1fr; }
+  .modal-live-view { min-height: 280px; }
+}

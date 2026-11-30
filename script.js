@@ -426,3 +426,105 @@
     }
     requestAnimationFrame(animateCursorAndParticles);
   }
+
+
+  // ====================================================
+  // OPTION 2: PROJECT LIVE PREVIEW MODALS LOGIC
+  // ====================================================
+  const projectData = {
+    spandr: {
+      title: 'sudo spandr',
+      tag: 'CLI & SYSTEM AUTOMATION PLATFORM',
+      url: 'https://sudospandrsce.vercel.app/#/overview',
+      desc: 'An advanced developer-centric system utility and command pipeline tool engineered to automate complex system tasks, optimize workstation efficiency, and streamline local developer workflows.',
+      stack: ['Vue / React', 'Vercel Serverless', 'Modern CLI Architecture', 'Shell Automation', 'System Utilities']
+    },
+    voxtrace: {
+      title: 'voxtrace',
+      tag: 'INTELLIGENT AUDIO SIGNAL TRACER',
+      url: 'https://voxtrace.vercel.app/',
+      desc: 'A modern voice & audio signal tracing platform focused on intelligent audio frequency processing, interactive sound wave recognition, and real-time canvas data visualization.',
+      stack: ['Web Audio API', 'Canvas DSP', 'Vercel Deployment', 'Audio Waveforms', 'Modern JavaScript']
+    },
+    pyverse: {
+      title: 'pyverse',
+      tag: 'PYTHON DEVELOPER ECOSYSTEM',
+      url: 'https://pyversesaif.vercel.app/',
+      desc: 'A comprehensive Python ecosystem and web portal featuring curated developer libraries, clean code modules, tutorials, and practical ready-to-run automation scripts built by Saif Ahmad.',
+      stack: ['Python 3', 'Web Ecosystem', 'Modular Architecture', 'Documentation', 'Vercel Edge']
+    }
+  };
+
+  const projectModal = document.getElementById('projectModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalProjectTitle = document.getElementById('modalProjectTitle');
+  const modalTag = document.getElementById('modalTag');
+  const modalUrlPill = document.getElementById('modalUrlPill');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalTechChips = document.getElementById('modalTechChips');
+  const modalIframe = document.getElementById('modalIframe');
+  const modalLoader = document.getElementById('modalLoader');
+  const modalLaunchBtn = document.getElementById('modalLaunchBtn');
+
+  function openProjectModal(key) {
+    const data = projectData[key];
+    if (!data) return;
+
+    modalProjectTitle.textContent = data.title;
+    modalTag.textContent = data.tag;
+    modalUrlPill.textContent = data.url;
+    modalDesc.textContent = data.desc;
+    modalLaunchBtn.href = data.url;
+
+    // Populate tech chips
+    modalTechChips.innerHTML = '';
+    data.stack.forEach(tech => {
+      const chip = document.createElement('span');
+      chip.className = 'tech-chip-item';
+      chip.textContent = tech;
+      modalTechChips.appendChild(chip);
+    });
+
+    // Show loader & load live iframe
+    if (modalLoader) modalLoader.classList.remove('is-hidden');
+    modalIframe.src = data.url;
+    modalIframe.onload = () => {
+      if (modalLoader) modalLoader.classList.add('is-hidden');
+    };
+
+    projectModal.classList.add('is-open');
+    projectModal.setAttribute('aria-hidden', 'false');
+
+    // Pause autoplay during modal inspection
+    if (isAutoPlaying) {
+      toggleAutoPlay();
+    }
+  }
+
+  function closeProjectModal() {
+    projectModal.classList.remove('is-open');
+    projectModal.setAttribute('aria-hidden', 'true');
+    modalIframe.src = '';
+  }
+
+  // Bind clicks for modal triggers
+  document.querySelectorAll('[data-project]').forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      const pKey = trigger.dataset.project;
+      openProjectModal(pKey);
+    });
+  });
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && projectModal && projectModal.classList.contains('is-open')) {
+      closeProjectModal();
+    }
+  });
