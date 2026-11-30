@@ -2175,3 +2175,10 @@ body {
     display: none; /* Hide category pills on smaller devices to prevent header clutter */
   }
 }
+
+
+/* Tech Stack Tiles Styling */
+.js-box { background: #F7DF1E; color: #000; font-weight: 900; }
+.react-box { background: #20232A; color: #61DAFB; font-size: 1.4rem; }
+.git-box { background: #F05032; color: #FFF; font-size: 1.3rem; }
+.vercel-box { background: #000; color: #FFF; font-size: 1.2rem; }
