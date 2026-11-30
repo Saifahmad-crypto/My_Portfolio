@@ -298,13 +298,19 @@ body {
 
 .vintage-phone-hang {
   position: absolute;
-  top: 70%;
+  top: 52%;
   left: 50%;
-  width: clamp(70px, 8.5vw, 120px);
+  width: clamp(95px, 11vw, 150px);
   transform-origin: top center;
   transform: translateX(-50%);
   animation: telephonePendulum 4s ease-in-out infinite;
-  z-index: 20;
+  z-index: 25;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.vintage-phone-hang:hover {
+  filter: drop-shadow(0 12px 24px rgba(140, 29, 40, 0.45));
 }
 
 @keyframes telephonePendulum {
@@ -1887,8 +1893,8 @@ body {
   }
 
   .vintage-phone-hang {
-    width: 58px;
-    top: 65%;
+    width: clamp(75px, 20vw, 105px);
+    top: 52%;
   }
 
   .hero-cursive-sub {
