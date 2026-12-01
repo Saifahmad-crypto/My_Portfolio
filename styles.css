@@ -1878,7 +1878,7 @@ body {
 @media (max-width: 768px) {
   /* Scrollable slides for mobile without breaking layout */
   .p-slide {
-    padding: 12px 30px 85px;
+    padding: 12px 26px 85px;
     justify-content: flex-start;
     overflow-y: auto;
     overflow-x: hidden;
@@ -1993,8 +1993,32 @@ body {
 
   /* Slides 4-6: Projects */
   .case-content-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .case-sidebar,
+  .project-showcase-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .case-buttons-row {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .case-preview-btn,
+  .case-live-btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    padding: 8px 12px;
   }
 
   .case-main-name {
