@@ -321,6 +321,7 @@
   // Mobile Haptic Vibration helper
   function triggerHaptic(pattern) {
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      if (navigator.userActivation && !navigator.userActivation.hasActive) return;
       try { navigator.vibrate(pattern); } catch (e) {}
     }
   }
