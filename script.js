@@ -260,32 +260,53 @@
     } catch (e) {}
   }
 
-  // Vintage Phone Ring
+  // Realistic Vintage Twin-Bell Telephone Ring ("trrring... trrring!")
   function playPhoneRing() {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
 
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const triggerBellBurst = (startOffset, burstDur) => {
+        const start = ctx.currentTime + startOffset;
+        const end = start + burstDur;
 
-      osc1.type = 'sine';
-      osc2.type = 'sine';
-      osc1.frequency.setValueAtTime(853, ctx.currentTime);
-      osc2.frequency.setValueAtTime(960, ctx.currentTime);
+        // Inharmonic metallic brass bell partials
+        const freqs = [1220, 2480, 3690];
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, start);
+        master.gain.linearRampToValueAtTime(0.22, start + 0.02);
+        master.gain.setValueAtTime(0.22, end - 0.05);
+        master.gain.exponentialRampToValueAtTime(0.0001, end);
 
-      gain.gain.setValueAtTime(0.25, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        // Mechanical clapper hammer AM modulation (~22 Hz strikes)
+        const hammerLfo = ctx.createOscillator();
+        const hammerDepth = ctx.createGain();
+        hammerLfo.type = 'triangle';
+        hammerLfo.frequency.setValueAtTime(22, start);
+        hammerDepth.gain.setValueAtTime(0.16, start);
+        hammerLfo.connect(hammerDepth);
+        hammerDepth.connect(master.gain);
 
-      osc1.connect(gain);
-      osc2.connect(gain);
-      gain.connect(ctx.destination);
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(f, start);
+          g.gain.setValueAtTime(idx === 0 ? 0.6 : idx === 1 ? 0.35 : 0.2, start);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(start);
+          osc.stop(end + 0.02);
+        });
 
-      osc1.start();
-      osc2.start();
-      osc1.stop(ctx.currentTime + 0.45);
-      osc2.stop(ctx.currentTime + 0.45);
+        master.connect(ctx.destination);
+        hammerLfo.start(start);
+        hammerLfo.stop(end + 0.02);
+      };
+
+      // Classic double ring cadence
+      triggerBellBurst(0, 0.42);
+      triggerBellBurst(0.56, 0.44);
     } catch (e) {}
   }
 
