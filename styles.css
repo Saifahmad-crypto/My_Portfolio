@@ -66,13 +66,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px clamp(20px, 4vw, 64px) 10px;
+  gap: 12px;
+  padding: 16px clamp(16px, 3vw, 48px) 10px;
 }
 
 .deck-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(10px, 2.4vw, 32px);
+  gap: clamp(8px, 1.3vw, 22px);
   align-items: center;
   flex: 1;
   justify-content: center;
@@ -82,9 +83,10 @@ body {
   background: none;
   border: none;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+  font-size: clamp(0.68rem, 0.85vw, 0.8rem);
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
   color: #1A1918;
   cursor: pointer;
   padding: 6px 4px;
@@ -186,7 +188,7 @@ body {
 .p-slide {
   position: absolute;
   inset: 0;
-  padding: 20px clamp(24px, 5vw, 80px) 115px;
+  padding: 28px clamp(24px, 5vw, 80px) 90px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -352,13 +354,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .polaroid-wrapper {
   position: relative;
   transform: rotate(-3deg);
   transition: transform 0.3s var(--ease-spring);
+  margin-top: 8px;
 }
 
 .polaroid-wrapper:hover {
@@ -379,15 +382,15 @@ body {
 
 .polaroid-outer {
   background: #FFF;
-  padding: 14px 14px 38px;
+  padding: 12px 12px 30px;
   border-radius: 4px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
-  width: clamp(210px, 20vw, 255px);
+  width: clamp(195px, 17vw, 235px);
 }
 
 .polaroid-image-box {
   position: relative;
-  height: clamp(190px, 20vw, 235px);
+  height: clamp(175px, 17vw, 215px);
   background: radial-gradient(circle at center, #D82626 0%, #7E1018 70%, #44050A 100%);
   border-radius: 2px;
   overflow: hidden;
