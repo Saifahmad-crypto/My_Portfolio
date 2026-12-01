@@ -3279,3 +3279,50 @@ body {
     display: none !important;
   }
 }
+
+/* Cover Status Tag & Real Project Screenshots */
+.cover-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  margin-bottom: 12px;
+  border-radius: 99px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(140, 29, 40, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.64rem, 0.85vw, 0.76rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #1E1D1B;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16A34A;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.showcase-screen.has-real-shot {
+  padding: 0;
+  min-height: 0;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.showcase-real-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.project-showcase-card:hover .showcase-real-img {
+  transform: scale(1.03);
+}
