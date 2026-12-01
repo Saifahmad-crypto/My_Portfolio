@@ -1556,21 +1556,22 @@ body {
 .skills-chips-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(14px, 2vw, 22px);
-  max-width: 1060px;
+  gap: clamp(18px, 2.4vw, 28px);
+  max-width: 1020px;
   width: 100%;
   margin: 0 auto;
 }
 
 .skill-chip-card {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 20px 22px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 14px;
   gap: 12px;
   transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, background 0.28s ease;
 }
