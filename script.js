@@ -179,6 +179,12 @@
         musicDropdown.classList.remove('is-open');
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && musicDropdown.classList.contains('is-open')) {
+        musicDropdown.classList.remove('is-open');
+      }
+    });
   }
 
   musicOptions.forEach(opt => {
@@ -766,6 +772,8 @@
       title: 'sudo spandr',
       tag: 'AI EMAIL THREAT DETECTION & FORENSICS',
       url: 'https://sudospandrsce.vercel.app/#/overview',
+      previewImg: 'spandr-preview.webp',
+      embedBlocked: true,
       desc: 'AI-Powered Email Threat Detection & Forensic Intelligence Platform — selected at the college-level hackathon. Contributed to UI/UX research, interface planning, technical research, and solution design.',
       stack: ['AI Threat Detection', 'UI/UX Research', 'Interface Planning', 'Hackathon Selected', 'Vercel Live']
     },
@@ -773,6 +781,8 @@
       title: 'voxtrace',
       tag: 'VOICE ANALYSIS PLATFORM · PROTOTYPE',
       url: 'https://voxtrace.vercel.app/',
+      previewImg: 'voxtrace-preview.webp',
+      embedBlocked: true,
       desc: 'Voice Analysis Platform (Prototype) — contributed to frontend interface development, UI/UX exploration, project research, and structured documentation.',
       stack: ['Voice Analysis', 'Interface Dev', 'UI/UX Exploration', 'Documentation', 'Vercel Live']
     },
@@ -793,8 +803,10 @@
   const modalDesc = document.getElementById('modalDesc');
   const modalTechChips = document.getElementById('modalTechChips');
   const modalIframe = document.getElementById('modalIframe');
+  const modalPreviewImg = document.getElementById('modalPreviewImg');
   const modalLoader = document.getElementById('modalLoader');
   const modalFallback = document.getElementById('modalFallback');
+  const modalFallbackText = document.getElementById('modalFallbackText');
   const modalFallbackLink = document.getElementById('modalFallbackLink');
   const modalLaunchBtn = document.getElementById('modalLaunchBtn');
   const modalPrevBtn = document.getElementById('modalPrevBtn');
@@ -825,24 +837,48 @@
 
     // Lazy-load live iframe only when modal opens, with small loader & fallback
     clearTimeout(modalLoadTimer);
-    if (modalFallback) modalFallback.hidden = true;
+    if (modalFallback) {
+      modalFallback.hidden = true;
+      modalFallback.classList.remove('is-banner');
+    }
     if (modalFallbackLink) modalFallbackLink.href = data.url;
-    if (modalLoader) modalLoader.classList.remove('is-hidden');
 
-    const showPreviewFallback = () => {
-      clearTimeout(modalLoadTimer);
+    if (data.embedBlocked && data.previewImg && modalPreviewImg) {
+      modalIframe.onload = null;
+      modalIframe.onerror = null;
+      modalIframe.removeAttribute('src');
+      modalPreviewImg.src = data.previewImg;
+      modalPreviewImg.alt = `${data.title} preview screenshot`;
+      modalPreviewImg.hidden = false;
       if (modalLoader) modalLoader.classList.add('is-hidden');
-      if (modalFallback) modalFallback.hidden = false;
-    };
+      if (modalFallbackText) modalFallbackText.textContent = 'Direct iframe embed is restricted by this app — preview shown above.';
+      if (modalFallback) {
+        modalFallback.classList.add('is-banner');
+        modalFallback.hidden = false;
+      }
+    } else {
+      if (modalPreviewImg) {
+        modalPreviewImg.hidden = true;
+        modalPreviewImg.removeAttribute('src');
+      }
+      if (modalFallbackText) modalFallbackText.textContent = 'Live preview couldn\u2019t load inside this frame.';
+      if (modalLoader) modalLoader.classList.remove('is-hidden');
 
-    modalIframe.onload = () => {
-      clearTimeout(modalLoadTimer);
-      if (modalLoader) modalLoader.classList.add('is-hidden');
-      if (modalFallback) modalFallback.hidden = true;
-    };
-    modalIframe.onerror = showPreviewFallback;
-    modalLoadTimer = setTimeout(showPreviewFallback, 7000);
-    modalIframe.src = data.url;
+      const showPreviewFallback = () => {
+        clearTimeout(modalLoadTimer);
+        if (modalLoader) modalLoader.classList.add('is-hidden');
+        if (modalFallback) modalFallback.hidden = false;
+      };
+
+      modalIframe.onload = () => {
+        clearTimeout(modalLoadTimer);
+        if (modalLoader) modalLoader.classList.add('is-hidden');
+        if (modalFallback) modalFallback.hidden = true;
+      };
+      modalIframe.onerror = showPreviewFallback;
+      modalLoadTimer = setTimeout(showPreviewFallback, 7000);
+      modalIframe.src = data.url;
+    }
 
     projectModal.classList.add('is-open');
     projectModal.setAttribute('aria-hidden', 'false');
@@ -869,7 +905,14 @@
     modalIframe.onload = null;
     modalIframe.onerror = null;
     modalIframe.removeAttribute('src');
-    if (modalFallback) modalFallback.hidden = true;
+    if (modalPreviewImg) {
+      modalPreviewImg.hidden = true;
+      modalPreviewImg.removeAttribute('src');
+    }
+    if (modalFallback) {
+      modalFallback.hidden = true;
+      modalFallback.classList.remove('is-banner');
+    }
   }
 
   // Bind clicks for modal triggers
