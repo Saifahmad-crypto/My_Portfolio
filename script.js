@@ -203,39 +203,55 @@
       const ctx = getAudioContext();
       if (!ctx) return;
 
-      const duration = 0.28;
-      const bufferSize = ctx.sampleRate * duration;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const duration = 0.24;
+      const sr = ctx.sampleRate;
+      const bufferSize = Math.floor(sr * duration);
+      const buffer = ctx.createBuffer(1, bufferSize, sr);
       const output = buffer.getChannelData(0);
 
-      // Multi-frequency granular noise simulating paper fibers ripping
-      let lastVal = 0;
+      // Realistic dry paper rip: high-frequency noise + irregular stuttering fiber-snap bursts
+      let burstEnv = 0;
+      let burstHold = 0;
       for (let i = 0; i < bufferSize; i++) {
+        const t = i / sr;
+        const progress = i / bufferSize;
+
+        // Irregular micro-bursts (simulates individual paper fibers snapping at ~45-85 Hz)
+        if (burstHold <= 0) {
+          burstEnv = Math.random() > 0.35 ? (0.4 + Math.random() * 0.6) : 0.12;
+          burstHold = Math.floor(sr * (0.004 + Math.random() * 0.011));
+        }
+        burstHold--;
+
         const white = Math.random() * 2 - 1;
-        // Brownian noise base with random spikes (fiber snaps)
-        const fiberSnap = Math.random() > 0.94 ? (Math.random() * 2 - 1) * 1.5 : 0;
-        lastVal = (lastVal + (0.05 * white)) / 1.05;
-        output[i] = (lastVal * 0.7 + fiberSnap * 0.3);
-        // Exponential fade-out envelope
-        output[i] *= Math.pow(1 - (i / bufferSize), 2.2);
+        // Fast attack (12ms), crisp sustained rip, quick natural tail
+        const attack = Math.min(1, t / 0.012);
+        const tail = Math.pow(1 - progress, 1.35);
+        output[i] = white * burstEnv * attack * tail;
       }
 
       const noiseNode = ctx.createBufferSource();
       noiseNode.buffer = buffer;
 
-      // Bandpass shaping for distinct crunchy paper sound
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1800, ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + duration);
-      filter.Q.setValueAtTime(3.2, ctx.currentTime);
+      // Remove muddy bass (< 1800 Hz) so it sounds crisp & papery, never like a low whoosh
+      const highpass = ctx.createBiquadFilter();
+      highpass.type = 'highpass';
+      highpass.frequency.setValueAtTime(1800, ctx.currentTime);
+
+      // Emphasize papery crackle band around 3.6 kHz
+      const presence = ctx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.setValueAtTime(3600, ctx.currentTime);
+      presence.Q.setValueAtTime(1.4, ctx.currentTime);
+      presence.gain.setValueAtTime(7, ctx.currentTime);
 
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.42, ctx.currentTime);
+      gain.gain.setValueAtTime(0.45, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
 
-      noiseNode.connect(filter);
-      filter.connect(gain);
+      noiseNode.connect(highpass);
+      highpass.connect(presence);
+      presence.connect(gain);
       gain.connect(ctx.destination);
 
       noiseNode.start();
