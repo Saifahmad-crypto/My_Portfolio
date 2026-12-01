@@ -1191,6 +1191,88 @@ body {
   transform: translateY(-2px);
 }
 
+/* 5-Track Music Switcher Dropdown */
+.music-switcher-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.music-select-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 29, 40, 0.25);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--crimson);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.music-select-toggle:hover {
+  background: var(--crimson);
+  color: #FFF;
+}
+
+.music-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 195px;
+  background: #FFFDF8;
+  border: 1.5px solid rgba(140, 29, 40, 0.28);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.music-dropdown-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.music-option {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1E1D1B;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.music-option:hover {
+  background: rgba(140, 29, 40, 0.1);
+  color: var(--crimson);
+}
+
+.music-option.active {
+  background: var(--crimson);
+  color: #FFF;
+}
+
 /* WhatsApp & Phone Buttons in Slide 10 */
 .contact-btns-grid {
   display: grid;

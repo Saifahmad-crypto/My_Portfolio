@@ -15,15 +15,42 @@
   let isTransitioning = false;
   const SLIDE_INTERVAL = 4000;
 
-  // 1. Background Music (Boney M. - Rasputin) - On-demand streaming to save 4.7MB on initial load
+  // 1. Background Music Switcher (5 Hook Tracks) - On-demand streaming
+  const MUSIC_TRACKS = {
+    rasputin: { label: '🎵 Rasputin', src: 'rasputin.opus', hookStart: 69, hookEnd: 99 },
+    dilruba: { label: '🎶 Dilruba', src: 'dilrubadilnaseen.mp3' },
+    billiejean: { label: '🕺 Billie Jean', src: 'billiejean.mp3' },
+    avenger: { label: '🛡️ Avengers', src: 'avenger.mp3' },
+    bellaciao: { label: '🎭 Bella Ciao', src: 'bellaciao.mp3' }
+  };
+
+  let currentTrackKey = 'rasputin';
   let bgMusic = null;
+
   function getBgMusic() {
     if (!bgMusic) {
       bgMusic = new Audio();
       bgMusic.preload = 'none';
-      bgMusic.src = 'rasputin.opus';
+      bgMusic.src = MUSIC_TRACKS[currentTrackKey].src;
       bgMusic.loop = true;
       bgMusic.volume = 0.55;
+
+      // Enforce hook-only loop for tracks with hookStart/hookEnd (e.g., Rasputin)
+      bgMusic.addEventListener('timeupdate', () => {
+        const track = MUSIC_TRACKS[currentTrackKey];
+        if (track && typeof track.hookStart === 'number' && typeof track.hookEnd === 'number') {
+          if (bgMusic.currentTime >= track.hookEnd || bgMusic.currentTime < track.hookStart - 0.5) {
+            bgMusic.currentTime = track.hookStart;
+          }
+        }
+      });
+
+      bgMusic.addEventListener('loadedmetadata', () => {
+        const track = MUSIC_TRACKS[currentTrackKey];
+        if (track && typeof track.hookStart === 'number' && bgMusic.currentTime < track.hookStart) {
+          bgMusic.currentTime = track.hookStart;
+        }
+      });
     }
     return bgMusic;
   }
@@ -33,10 +60,18 @@
 
   const musicMuteBtn = document.getElementById('musicMuteBtn');
   const audioStateIcon = document.getElementById('audioStateIcon');
+  const musicTrackName = document.getElementById('musicTrackName');
+  const musicMenuBtn = document.getElementById('musicMenuBtn');
+  const musicDropdown = document.getElementById('musicDropdown');
+  const musicOptions = Array.from(document.querySelectorAll('.music-option'));
 
   function startMusic() {
     if (hasStartedMusic || isMuted) return;
     const music = getBgMusic();
+    const track = MUSIC_TRACKS[currentTrackKey];
+    if (track && typeof track.hookStart === 'number' && music.readyState >= 1 && music.currentTime < track.hookStart) {
+      music.currentTime = track.hookStart;
+    }
     music.play().then(() => {
       hasStartedMusic = true;
     }).catch(() => {
@@ -60,12 +95,64 @@
     }
   }
 
+  function selectTrack(trackKey) {
+    const track = MUSIC_TRACKS[trackKey];
+    if (!track) return;
+    currentTrackKey = trackKey;
+
+    if (musicTrackName) musicTrackName.textContent = track.label;
+    musicOptions.forEach(opt => opt.classList.toggle('active', opt.dataset.track === trackKey));
+
+    // Unmute automatically when user explicitly chooses a track
+    if (isMuted) {
+      isMuted = false;
+      if (musicMuteBtn && audioStateIcon) {
+        musicMuteBtn.classList.remove('is-muted');
+        audioStateIcon.textContent = '🔊';
+      }
+    }
+
+    const music = getBgMusic();
+    music.pause();
+    music.src = track.src;
+    music.load();
+    music.play().then(() => {
+      hasStartedMusic = true;
+      if (typeof track.hookStart === 'number') {
+        music.currentTime = track.hookStart;
+      }
+    }).catch(() => {});
+
+    if (musicDropdown) musicDropdown.classList.remove('is-open');
+    showToast(`🎧 Playing: ${track.label}`);
+  }
+
   if (musicMuteBtn) {
     musicMuteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleMute();
     });
   }
+
+  if (musicMenuBtn && musicDropdown) {
+    musicMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      musicDropdown.classList.toggle('is-open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!musicDropdown.contains(e.target) && e.target !== musicMenuBtn) {
+        musicDropdown.classList.remove('is-open');
+      }
+    });
+  }
+
+  musicOptions.forEach(opt => {
+    opt.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectTrack(opt.dataset.track);
+    });
+  });
 
   // 2. High-Fidelity Physical Paper Tear Sound Synthesizer
   let audioCtx = null;
