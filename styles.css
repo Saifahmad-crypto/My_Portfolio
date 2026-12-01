@@ -270,7 +270,7 @@ body {
   align-items: center;
   justify-content: center;
   height: 100%;
-  margin-top: -3vh;
+  margin-top: -12vh;
 }
 
 .mega-title-wrap {
@@ -298,9 +298,9 @@ body {
 
 .vintage-phone-hang {
   position: absolute;
-  top: 52%;
+  top: 62%;
   left: 50%;
-  width: clamp(95px, 11vw, 150px);
+  width: clamp(82px, 8.5vw, 122px);
   transform-origin: top center;
   transform: translateX(-50%);
   animation: telephonePendulum 4s ease-in-out infinite;
@@ -326,12 +326,13 @@ body {
 
 .hero-cursive-sub {
   font-family: 'Caveat', cursive;
-  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
   font-weight: 700;
   color: #2D2B28;
-  text-align: right;
-  margin-top: 4px;
-  padding-right: 12px;
+  text-align: left;
+  margin-top: 8px;
+  padding-left: 8px;
+  padding-right: clamp(90px, 11vw, 150px);
 }
 
 /* ====================================================
@@ -1954,24 +1955,27 @@ body {
 
   /* Slide 1: Hero Cover */
   .hero-center-box {
-    margin-top: 5vh;
+    margin-top: 0;
+    height: auto;
+    padding-top: 8vh;
   }
 
   .mega-portfolio-title {
-    font-size: clamp(3.2rem, 15vw, 5.5rem);
+    font-size: clamp(3rem, 14.5vw, 5.2rem);
     letter-spacing: -0.01em;
   }
 
   .vintage-phone-hang {
-    width: clamp(75px, 20vw, 105px);
-    top: 52%;
+    width: clamp(68px, 17vw, 90px);
+    top: 62%;
   }
 
   .hero-cursive-sub {
     font-size: 1.35rem;
-    text-align: center;
-    margin-top: 10px;
-    padding-right: 0;
+    text-align: left;
+    margin-top: 12px;
+    padding-left: 4px;
+    padding-right: 78px;
   }
 
   /* Slide 2: About Me */
