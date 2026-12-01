@@ -1376,6 +1376,28 @@ body {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
+.contact-entry-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.copy-mini-btn {
+  background: rgba(140, 29, 40, 0.08);
+  border: 1px solid rgba(140, 29, 40, 0.22);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.copy-mini-btn:hover {
+  background: var(--crimson);
+  color: #FFF;
+  transform: scale(1.08);
+}
+
 .contact-entry:hover {
   color: var(--crimson);
   transform: translateX(4px);

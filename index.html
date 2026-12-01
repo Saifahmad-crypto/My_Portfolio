@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=3.3">
 </head>
 <body>
 
@@ -151,8 +151,14 @@
               </div>
             </div>
             <div class="contact-card-list">
-              <a href="tel:+919472003550" class="contact-entry"><span class="c-badge">📞</span><span>+91 9472003550</span></a>
-              <a href="mailto:saif4ahmad30@gmail.com" class="contact-entry"><span class="c-badge">✉️</span><span>saif4ahmad30@gmail.com</span></a>
+              <div class="contact-entry-row">
+                <a href="tel:+919472003550" class="contact-entry"><span class="c-badge">📞</span><span>+91 9472003550</span></a>
+                <button type="button" class="copy-mini-btn" data-copy="+91 9472003550" title="Copy Phone Number" aria-label="Copy Phone Number">📋</button>
+              </div>
+              <div class="contact-entry-row">
+                <a href="mailto:saif4ahmad30@gmail.com" class="contact-entry"><span class="c-badge">✉️</span><span>saif4ahmad30@gmail.com</span></a>
+                <button type="button" class="copy-mini-btn" data-copy="saif4ahmad30@gmail.com" title="Copy Email Address" aria-label="Copy Email Address">📋</button>
+              </div>
               <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener" class="contact-entry"><span class="c-badge">in</span><span>linkedin.com/in/saif-ahmad-tech</span></a>
               <a href="https://x.com/Saif4hmad" target="_blank" rel="noopener" class="contact-entry"><span class="c-badge">𝕏</span><span>@Saif4hmad</span></a>
               <a href="https://www.instagram.com/saif_4hmad?bqrl=dDJ5emFpNGRwY2V2" target="_blank" rel="noopener" class="contact-entry"><span class="c-badge">📸</span><span>@saif_4hmad</span></a>
@@ -469,15 +475,15 @@
                 <small>Public Repos</small>
               </div>
               <div class="gh-stat-box">
-                <span class="gh-num">100%</span>
-                <small>Open Source</small>
+                <span class="gh-num" id="ghTopLang">JS / Py</span>
+                <small>Top Stack</small>
               </div>
               <div class="gh-stat-box">
-                <span class="gh-num">Vercel</span>
-                <small>Deployments</small>
+                <span class="gh-num" id="ghStarsCount">Vercel</span>
+                <small id="ghStarsLabel">Live Deploy</small>
               </div>
             </div>
-            <div class="gh-streak-bar">
+            <div class="gh-streak-bar" id="ghLatestRepo">
               <span class="dot-streak"></span> Active Contributor &bull; Daily Code &amp; Deployments
             </div>
           </div>
@@ -716,6 +722,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3.0" defer></script>
+  <script src="script.js?v=3.1" defer></script>
 </body>
 </html>

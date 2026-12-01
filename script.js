@@ -153,9 +153,17 @@
     } catch (e) {}
   }
 
+  // Mobile Haptic Vibration helper
+  function triggerHaptic(pattern) {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(pattern); } catch (e) {}
+    }
+  }
+
   if (phoneHang) {
     phoneHang.addEventListener('click', () => {
       startMusic();
+      triggerHaptic([40, 30, 40]);
       phoneHang.style.animation = 'none';
       void phoneHang.offsetWidth;
       phoneHang.style.animation = 'telephonePendulum 0.8s ease-in-out infinite';
@@ -232,8 +240,9 @@
     void wipeCurtain.offsetWidth;
     wipeCurtain.classList.add('wipe-running');
 
-    // Real Paper Tear sound
+    // Real Paper Tear sound + subtle mobile haptic
     playRealPaperTearSound();
+    triggerHaptic(12);
 
     setTimeout(() => {
       slides[currentIndex].classList.remove('active');
@@ -618,26 +627,77 @@
 
 
   // ====================================================
-  // OPTIONS 3 & 4 LOGIC: CONTACT FORM & CATEGORY FILTERS
+  // OPTIONS 3 & 4 LOGIC: DIRECT GMAIL FORM (FORMSUBMIT) & CLIPBOARD API
   // ====================================================
-  // 1. Direct Contact Form (mailto / WhatsApp instant delivery)
+  // 1. One-Click Clipboard Copy Buttons
+  document.querySelectorAll('.copy-mini-btn').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const text = btn.dataset.copy;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        triggerHaptic(20);
+        showToast(`📋 Copied: ${text}`);
+      } catch (err) {
+        showToast(`ℹ️ ${text}`);
+      }
+    });
+  });
+
+  // 2. Direct Contact Form (Sends directly to saif4ahmad30@gmail.com via FormSubmit AJAX, with WhatsApp fallback)
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('senderName').value;
-      const email = document.getElementById('senderEmail').value;
-      const msg = document.getElementById('senderMsg').value;
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim();
+      const submitBtn = contactForm.querySelector('.form-submit-btn');
 
-      // Create pre-filled direct WhatsApp link
-      const encodedMsg = encodeURIComponent(`Hi Saif, my name is ${name} (${email}). Message: ${msg}`);
-      const waUrl = `https://wa.me/919472003550?text=${encodedMsg}`;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'SENDING... ⏳';
+      }
 
-      showToast('🚀 Message generated! Redirecting to WhatsApp to send directly...');
-      setTimeout(() => {
-        window.open(waUrl, '_blank');
-        contactForm.reset();
-      }, 1000);
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/saif4ahmad30@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message: msg,
+            _subject: `Portfolio Message from ${name}`
+          })
+        });
+
+        if (res.ok) {
+          triggerHaptic([25, 40, 25]);
+          showToast('✅ Message sent directly to Saif\'s Gmail!');
+          contactForm.reset();
+        } else {
+          throw new Error('FormSubmit response not ok');
+        }
+      } catch (err) {
+        // Fallback to WhatsApp if offline or blocked
+        const encodedMsg = encodeURIComponent(`Hi Saif, my name is ${name} (${email}). Message: ${msg}`);
+        const waUrl = `https://wa.me/919472003550?text=${encodedMsg}`;
+        showToast('💬 Opening WhatsApp to send your message directly...');
+        setTimeout(() => {
+          window.open(waUrl, '_blank');
+          contactForm.reset();
+        }, 800);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'SEND DIRECT MESSAGE 🚀';
+        }
+      }
     });
   }
 
@@ -667,9 +727,14 @@
   });
 
   // ====================================================
-  // LIVE GITHUB STATS FETCHER (WITH GRACEFUL FALLBACK)
+  // LIVE GITHUB STATS & REPOS FETCHER (WITH GRACEFUL FALLBACK)
   // ====================================================
   const ghReposEl = document.getElementById('ghReposCount');
+  const ghTopLangEl = document.getElementById('ghTopLang');
+  const ghStarsEl = document.getElementById('ghStarsCount');
+  const ghStarsLabelEl = document.getElementById('ghStarsLabel');
+  const ghLatestRepoEl = document.getElementById('ghLatestRepo');
+
   if (ghReposEl) {
     fetch('https://api.github.com/users/Saifahmad-crypto')
       .then(res => (res.ok ? res.json() : null))
@@ -678,9 +743,38 @@
           ghReposEl.textContent = `${data.public_repos}+`;
         }
       })
-      .catch(() => {
-        // Keep static fallback silently if offline or rate-limited
-      });
+      .catch(() => {});
+
+    fetch('https://api.github.com/users/Saifahmad-crypto/repos?sort=updated&per_page=10')
+      .then(res => (res.ok ? res.json() : null))
+      .then(repos => {
+        if (!Array.isArray(repos) || repos.length === 0) return;
+
+        // Calculate top language & total stars
+        const langCounts = {};
+        let totalStars = 0;
+        repos.forEach(r => {
+          totalStars += r.stargazers_count || 0;
+          if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+        });
+
+        const topLangs = Object.entries(langCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(x => x[0]);
+
+        if (ghTopLangEl && topLangs.length > 0) {
+          ghTopLangEl.textContent = topLangs.join(' / ');
+        }
+        if (ghStarsEl && ghStarsLabelEl && totalStars > 0) {
+          ghStarsEl.textContent = `${totalStars} ★`;
+          ghStarsLabelEl.textContent = 'GitHub Stars';
+        }
+        if (ghLatestRepoEl && repos[0]?.name) {
+          ghLatestRepoEl.innerHTML = `<span class="dot-streak"></span> Latest Push: <strong>${repos[0].name}</strong>`;
+        }
+      })
+      .catch(() => {});
   }
 
   // ====================================================
