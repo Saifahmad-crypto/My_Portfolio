@@ -6,7 +6,7 @@
   --paper-cream: #EBEAE5;
   --paper-warm: #F4F2EC;
   --ink-black: #1E1D1B;
-  --ink-gray: #55534F;
+  --ink-gray: #43413E;
   --ease-spring: cubic-bezier(0.2, 1, 0.3, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -839,7 +839,7 @@ body {
   font-size: clamp(0.6rem, 0.85vw, 0.72rem);
   font-weight: 500;
   letter-spacing: 0.03em;
-  color: rgba(255, 253, 248, 0.85);
+  color: rgba(255, 253, 248, 0.94);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   white-space: nowrap;
   pointer-events: none;
@@ -1112,9 +1112,9 @@ body {
 }
 
 .reel-music-badge.is-muted {
-  opacity: 0.65;
+  opacity: 0.85;
   border-color: #9CA3AF;
-  color: #6B7280;
+  color: #4B5563;
 }
 
 .reel-music-badge.is-muted .music-wave-bar {
@@ -2720,7 +2720,7 @@ body {
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 0 0 12px 12px;
   font-size: 0.75rem;
-  color: #55534F;
+  color: #3F3D3A;
 }
 
 .showcase-footer strong {
@@ -2735,8 +2735,10 @@ body {
     padding: 16px 14px;
   }
   .showcase-footer {
-    font-size: 0.68rem;
-    padding: 9px 12px;
+    font-size: 0.875rem;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 }
 
@@ -3081,7 +3083,7 @@ body {
   font-size: 0.62rem;
   font-weight: 900;
   letter-spacing: 0.1em;
-  color: #78716C;
+  color: #4A4642;
 }
 
 .c-val-group {
@@ -3571,6 +3573,39 @@ body {
   .share-floating-btn .share-label { display: none; }
   .slide-map-grid { grid-template-columns: 1fr; }
   .slide-map-sheet { padding: 18px 16px; }
+
+  /* Mobile Readability Floor (>= 14px / 0.875rem for body, labels & links) */
+  .about-bio-card p,
+  .bio-story,
+  .contact-entry,
+  .case-desc,
+  .case-meta-list li,
+  .pinned-field-note p,
+  .desk-log-item p,
+  .edu-card p,
+  .sys-note-card p,
+  .connect-sub,
+  .paper-input,
+  .paper-textarea {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .nb-label,
+  .note-kicker,
+  .c-label,
+  .sys-index,
+  .edu-tag,
+  .desk-step,
+  .showcase-url,
+  .wa-text-pill,
+  .connect-social-links a,
+  .share-connect-btn,
+  .slide-map-card small,
+  .gh-latest-pill,
+  .cover-status-tag {
+    font-size: 0.875rem !important;
+  }
 }
 
 /* 3px Thin Deck Progress Bar (Fixed Top Edge) */
