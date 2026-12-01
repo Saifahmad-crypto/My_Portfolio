@@ -17,7 +17,7 @@
 
   // 1. Background Music Switcher (5 Hook Tracks) - On-demand streaming
   const MUSIC_TRACKS = {
-    rasputin: { label: '🎵 Rasputin', src: 'rasputin.opus', hookStart: 69, hookEnd: 99 },
+    rasputin: { label: '🎵 Rasputin', src: 'rasputin-hook.opus' },
     dilruba: { label: '🎶 Dilruba', src: 'dilrubadilnaseen.mp3' },
     billiejean: { label: '🕺 Billie Jean', src: 'billiejean.mp3' },
     avenger: { label: '🛡️ Avengers', src: 'avenger.mp3' },
@@ -59,9 +59,17 @@
         }
       });
 
-      // Auto-advance when any MP3 hook clip finishes playing
+      // Auto-advance when any hook clip finishes playing
       bgMusic.addEventListener('ended', () => {
         playNextTrack();
+      });
+
+      bgMusic.addEventListener('play', () => {
+        if (musicMuteBtn) musicMuteBtn.classList.add('is-playing');
+      });
+
+      bgMusic.addEventListener('pause', () => {
+        if (musicMuteBtn) musicMuteBtn.classList.remove('is-playing');
       });
 
       bgMusic.addEventListener('loadedmetadata', () => {
@@ -359,9 +367,12 @@
   function updateIndicator(idx) {
     const num = String(idx + 1).padStart(2, '0');
     const tot = String(slides.length).padStart(2, '0');
-    slideIndicator.textContent = `${num} / ${tot}`;
+    slideIndicator.textContent = `${num} / ${tot} ▾`;
 
     dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    document.querySelectorAll('.slide-map-card').forEach(card => {
+      card.classList.toggle('is-current', Number(card.dataset.jump) === idx);
+    });
 
     const mappedTarget = navTargetMap[idx];
     navBtns.forEach(btn => {
@@ -599,6 +610,9 @@
     updateIndicator(0);
   }
   startAutoPlay();
+  window.goToSlide = goToSlide;
+  window.showToast = showToast;
+  window.triggerHaptic = triggerHaptic;
 })();
 
 
@@ -976,7 +990,7 @@
   });
 
   // ====================================================
-  // LIVE GITHUB STATS & REPOS FETCHER (WITH GRACEFUL FALLBACK)
+  // LIVE GITHUB STATS & REPOS FETCHER (WITH 20-MIN CACHE)
   // ====================================================
   const ghReposEl = document.getElementById('ghReposCount');
   const ghTopLangEl = document.getElementById('ghTopLang');
@@ -984,46 +998,64 @@
   const ghStarsLabelEl = document.getElementById('ghStarsLabel');
   const ghLatestRepoEl = document.getElementById('ghLatestRepo');
 
+  function applyGitHubStats(user, repos) {
+    if (user && typeof user.public_repos === 'number' && user.public_repos > 0 && ghReposEl) {
+      ghReposEl.textContent = `${user.public_repos}+`;
+    }
+    if (!Array.isArray(repos) || repos.length === 0) return;
+
+    const langCounts = {};
+    let totalStars = 0;
+    repos.forEach(r => {
+      totalStars += r.stargazers_count || 0;
+      if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+    });
+
+    const topLangs = Object.entries(langCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .map(x => x[0]);
+
+    if (ghTopLangEl && topLangs.length > 0) {
+      ghTopLangEl.textContent = topLangs.join(' / ');
+    }
+    if (ghStarsEl && ghStarsLabelEl && totalStars > 0) {
+      ghStarsEl.textContent = `${totalStars} ★`;
+      ghStarsLabelEl.textContent = 'GitHub Stars';
+    }
+    if (ghLatestRepoEl && repos[0]?.name) {
+      ghLatestRepoEl.innerHTML = `<span class="dot-streak"></span> Latest Push: <strong>${repos[0].name}</strong>`;
+    }
+  }
+
   if (ghReposEl) {
-    fetch('https://api.github.com/users/Saifahmad-crypto')
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (data && typeof data.public_repos === 'number' && data.public_repos > 0) {
-          ghReposEl.textContent = `${data.public_repos}+`;
-        }
-      })
-      .catch(() => {});
+    const GH_CACHE_KEY = 'saif_gh_stats_v1';
+    const GH_CACHE_TTL = 20 * 60 * 1000;
+    let usedFreshCache = false;
 
-    fetch('https://api.github.com/users/Saifahmad-crypto/repos?sort=updated&per_page=10')
-      .then(res => (res.ok ? res.json() : null))
-      .then(repos => {
-        if (!Array.isArray(repos) || repos.length === 0) return;
+    try {
+      const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || 'null');
+      if (cached && Date.now() - cached.ts < GH_CACHE_TTL) {
+        applyGitHubStats(cached.user, cached.repos);
+        usedFreshCache = true;
+      }
+    } catch (_) {}
 
-        // Calculate top language & total stars
-        const langCounts = {};
-        let totalStars = 0;
-        repos.forEach(r => {
-          totalStars += r.stargazers_count || 0;
-          if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
-        });
-
-        const topLangs = Object.entries(langCounts)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 2)
-          .map(x => x[0]);
-
-        if (ghTopLangEl && topLangs.length > 0) {
-          ghTopLangEl.textContent = topLangs.join(' / ');
-        }
-        if (ghStarsEl && ghStarsLabelEl && totalStars > 0) {
-          ghStarsEl.textContent = `${totalStars} ★`;
-          ghStarsLabelEl.textContent = 'GitHub Stars';
-        }
-        if (ghLatestRepoEl && repos[0]?.name) {
-          ghLatestRepoEl.innerHTML = `<span class="dot-streak"></span> Latest Push: <strong>${repos[0].name}</strong>`;
-        }
-      })
-      .catch(() => {});
+    if (!usedFreshCache) {
+      Promise.all([
+        fetch('https://api.github.com/users/Saifahmad-crypto').then(r => (r.ok ? r.json() : null)),
+        fetch('https://api.github.com/users/Saifahmad-crypto/repos?sort=updated&per_page=10').then(r => (r.ok ? r.json() : null))
+      ])
+        .then(([user, repos]) => {
+          applyGitHubStats(user, repos);
+          if (user || repos) {
+            try {
+              localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), user, repos }));
+            } catch (_) {}
+          }
+        })
+        .catch(() => {});
+    }
   }
 
   // ====================================================
@@ -1115,11 +1147,12 @@
           break;
         case 'goto': {
           const num = parseInt(parts[1], 10);
-          if (!Number.isNaN(num) && num >= 1 && num <= slides.length) {
+          const totalSlides = document.querySelectorAll('.p-slide').length;
+          if (!Number.isNaN(num) && num >= 1 && num <= totalSlides) {
             goToSlide(num - 1);
             appendTermLine(`Jumping to slide ${num}...`, 't-ok');
           } else {
-            appendTermLine(`Usage: goto <1-${slides.length}>`, 't-err');
+            appendTermLine(`Usage: goto <1-${totalSlides}>`, 't-err');
           }
           break;
         }
@@ -1133,4 +1166,100 @@
           appendTermLine(`Command not found: ${cmd}. Type <span class="t-cmd">help</span>.`, 't-err');
       }
     });
+  }
+
+  // ====================================================
+  // QUICK SLIDE MAP DRAWER (Click 01/10 or press G)
+  // ====================================================
+  const slideMapModal = document.getElementById('slideMapModal');
+  const closeSlideMapBtn = document.getElementById('closeSlideMapBtn');
+  const slideIndicatorBtn = document.getElementById('slideIndicator');
+
+  function openSlideMap() {
+    if (!slideMapModal) return;
+    slideMapModal.classList.add('is-open');
+    slideMapModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSlideMap() {
+    if (!slideMapModal) return;
+    slideMapModal.classList.remove('is-open');
+    slideMapModal.setAttribute('aria-hidden', 'true');
+  }
+
+  if (slideIndicatorBtn) slideIndicatorBtn.addEventListener('click', openSlideMap);
+  if (closeSlideMapBtn) closeSlideMapBtn.addEventListener('click', closeSlideMap);
+  if (slideMapModal) {
+    slideMapModal.addEventListener('click', (e) => {
+      if (e.target === slideMapModal) closeSlideMap();
+    });
+  }
+
+  document.querySelectorAll('.slide-map-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const idx = Number(card.dataset.jump);
+      closeSlideMap();
+      if (!Number.isNaN(idx)) goToSlide(idx);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const isInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+    if (e.key.toLowerCase() === 'g' && !isInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      slideMapModal?.classList.contains('is-open') ? closeSlideMap() : openSlideMap();
+    } else if (e.key === 'Escape' && slideMapModal?.classList.contains('is-open')) {
+      closeSlideMap();
+    }
+  });
+
+  // ====================================================
+  // ONE-TAP SHARE PORTFOLIO (Web Share API + Clipboard)
+  // ====================================================
+  async function handleSharePortfolio() {
+    const shareUrl = `${window.location.origin}${window.location.pathname}`;
+    const shareData = {
+      title: 'Saif Ahmad — Developer Portfolio',
+      text: 'Check out Saif Ahmad\'s interactive developer portfolio!',
+      url: shareUrl
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      triggerHaptic(20);
+      showToast('🔗 Portfolio link copied to clipboard!');
+    } catch (_) {
+      showToast(`🔗 ${shareUrl}`);
+    }
+  }
+
+  const sharePortfolioBtn = document.getElementById('sharePortfolioBtn');
+  if (sharePortfolioBtn) sharePortfolioBtn.addEventListener('click', handleSharePortfolio);
+  document.querySelectorAll('[data-share-portfolio]').forEach(btn => {
+    btn.addEventListener('click', handleSharePortfolio);
+  });
+
+  // ====================================================
+  // SILENT IDLE PRELOAD FOR PROJECT SCREENSHOTS
+  // ====================================================
+  const preloadImages = () => {
+    ['spandr-preview.webp', 'voxtrace-preview.webp', 'pyverse-preview.webp'].forEach(src => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(preloadImages, { timeout: 2500 });
+  } else {
+    setTimeout(preloadImages, 1500);
   }

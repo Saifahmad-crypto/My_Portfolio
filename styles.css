@@ -168,11 +168,24 @@ body {
 
 .slide-indicator {
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--ink-gray);
-  min-width: 54px;
-  text-align: right;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--ink-black);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  padding: 5px 11px;
+  min-width: 68px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slide-indicator:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: #FFF;
+  transform: translateY(-1px);
 }
 
 /* ====================================================
@@ -857,9 +870,6 @@ body {
     grid-template-columns: 1fr;
     overflow-y: auto;
   }
-  .posters-grid-row { grid-template-columns: repeat(2, 1fr); }
-  .crispo-cards-row { grid-template-columns: repeat(3, 1fr); }
-  .flyers-flex-row { grid-template-columns: 1fr; }
 }
 /* Polaroid Real Photo Fit */
 .polaroid-image-box {
@@ -1706,49 +1716,8 @@ body {
     gap: 28px;
   }
 
-  .skills-chips-container {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    max-height: 58vh;
-    overflow-y: auto;
-    padding-right: 6px;
-  }
-
-  .posters-grid-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    max-height: 60vh;
-    overflow-y: auto;
-  }
-
-  .crispo-cards-row {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
   .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stagger-5 {
     transform: none !important;
-  }
-
-  .orange-collage-grid {
-    height: auto;
-    max-height: 60vh;
-    overflow-y: auto;
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: auto;
-    gap: 10px;
-  }
-  .oc-manifesto { grid-column: 1 / 7; grid-row: auto; transform: none; }
-  .oc-clients { grid-column: 1 / 4; grid-row: auto; transform: none; }
-  .oc-experience { grid-column: 4 / 7; grid-row: auto; }
-  .oc-work { grid-column: 1 / 4; grid-row: auto; transform: none; }
-  .oc-cta { grid-column: 4 / 7; grid-row: auto; transform: none; }
-
-  .flyers-flex-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    max-height: 60vh;
-    overflow-y: auto;
   }
 }
 
@@ -1861,13 +1830,6 @@ body {
     font-size: 0.95rem;
   }
 
-  /* Slide 3: Skills Cards */
-  .skills-chips-container {
-    grid-template-columns: 1fr;
-    max-height: none;
-    overflow-y: visible;
-  }
-
   /* Slides 4-6: Projects */
   .case-content-grid {
     grid-template-columns: 1fr;
@@ -1890,56 +1852,6 @@ body {
     font-size: 0.75rem;
     text-align: center;
     padding: 6px;
-  }
-
-  /* Slide 7: T-shirts & Video */
-  .posters-grid-row {
-    grid-template-columns: 1fr;
-    max-height: none;
-    overflow-y: visible;
-    gap: 16px;
-  }
-
-  .poster-tile {
-    height: auto;
-    padding: 20px 16px;
-    gap: 14px;
-  }
-
-  /* Slide 8: Presentation Bento */
-  .orange-collage-grid {
-    grid-template-columns: 1fr;
-    max-height: none;
-    overflow-y: visible;
-  }
-
-  .oc-manifesto, .oc-clients, .oc-experience, .oc-work, .oc-cta {
-    grid-column: 1 / -1;
-  }
-
-  /* Slide 9: Crispo Carousel */
-  .crispo-cards-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .c-card {
-    height: auto;
-    padding: 16px 14px;
-    gap: 8px;
-  }
-
-  /* Slide 10: Contact Flyers */
-  .flyers-flex-row {
-    grid-template-columns: 1fr;
-    max-height: none;
-    overflow-y: visible;
-  }
-
-  .flyer-card {
-    height: auto;
-    padding: 18px 14px;
-    gap: 14px;
   }
 
   /* Stage Navigation Arrows for Mobile */
@@ -3327,4 +3239,213 @@ body {
 
 .project-showcase-card:hover .showcase-real-img {
   transform: scale(1.03);
+}
+
+/* ====================================================
+   SHARE BUTTON, TERMINAL KBD HINT, SLIDE MAP & TOAST
+   ==================================================== */
+.share-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 29, 40, 0.25);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--crimson);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.share-header-btn:hover {
+  background: var(--crimson);
+  color: #FFF;
+  border-color: var(--crimson);
+  transform: translateY(-2px);
+}
+
+.share-connect-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--crimson);
+  background: rgba(140, 29, 40, 0.08);
+  padding: 7px 13px;
+  border-radius: 99px;
+  border: 1px solid rgba(140, 29, 40, 0.28);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.share-connect-btn:hover {
+  background: var(--crimson);
+  color: #FFF;
+  border-color: var(--crimson);
+}
+
+.terminal-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kbd-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: inherit;
+  opacity: 0.88;
+}
+
+.reel-music-badge.is-playing {
+  border-color: rgba(140, 29, 40, 0.48);
+  box-shadow: 0 0 0 3px rgba(140, 29, 40, 0.12);
+}
+
+/* Quick Slide Map Drawer */
+.slide-map-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 15, 0.56);
+  backdrop-filter: blur(8px);
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.slide-map-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-map-sheet {
+  width: 100%;
+  max-width: 780px;
+  max-height: 84vh;
+  overflow-y: auto;
+  background: #FFFDF8;
+  border: 2px solid rgba(140, 29, 40, 0.22);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.slide-map-backdrop.is-open .slide-map-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.slide-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.slide-map-kicker {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--crimson);
+}
+
+.slide-map-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  margin: 2px 0 0;
+  color: var(--ink-black);
+}
+
+.slide-map-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #FFF;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink-black);
+  transition: all 0.2s ease;
+}
+
+.slide-map-close:hover {
+  background: var(--crimson);
+  color: #FFF;
+  border-color: var(--crimson);
+}
+
+.slide-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.slide-map-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.85);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slide-map-card:hover {
+  border-color: var(--crimson);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(140, 29, 40, 0.12);
+}
+
+.slide-map-card.is-current {
+  background: rgba(140, 29, 40, 0.08);
+  border-color: var(--crimson);
+}
+
+.sm-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 900;
+  color: var(--crimson);
+  letter-spacing: 0.08em;
+}
+
+.slide-map-card strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-black);
+}
+
+.slide-map-card small {
+  font-size: 0.74rem;
+  color: var(--ink-gray);
+}
+
+@media (max-width: 768px) {
+  .kbd-hint { display: none; }
+  .share-header-btn { padding: 4px 10px; font-size: 0.65rem; }
+  .slide-map-grid { grid-template-columns: 1fr; }
+  .slide-map-sheet { padding: 18px 16px; }
 }

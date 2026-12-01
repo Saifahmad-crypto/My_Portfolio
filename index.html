@@ -31,8 +31,8 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.8">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4.9">
 </head>
 <body>
 
@@ -94,15 +94,19 @@
         <a href="resume.pdf" target="_blank" rel="noopener" class="resume-header-btn" id="resumeBtn" title="View / Download Saif Ahmad's Resume (PDF)">
           <span>📄</span> Resume
         </a>
+        <!-- One-Tap Share Portfolio -->
+        <button type="button" class="share-header-btn" id="sharePortfolioBtn" title="Share Portfolio Link" aria-label="Share Portfolio">
+          <span>↗</span> Share
+        </button>
         <!-- Quick Dev Terminal Trigger (Ctrl+K or ~) -->
         <button class="terminal-header-btn" id="openTerminalBtn" title="Open Dev Terminal (Ctrl+K or ~)" aria-label="Open Developer Terminal">
-          &gt;_
+          &gt;_ <kbd class="kbd-hint">Ctrl+K</kbd>
         </button>
         <button class="auto-play-pill paused" id="autoPlayToggle">
           <span class="live-dot"></span>
           <span class="auto-label">Paused</span>
         </button>
-        <span class="slide-indicator" id="slideIndicator">01 / 10</span>
+        <button type="button" class="slide-indicator" id="slideIndicator" title="Quick Slide Map (Press G)" aria-label="Open Quick Slide Map">01 / 10 ▾</button>
       </div>
     </header>
 
@@ -504,6 +508,7 @@
               <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener">LinkedIn</a>
               <a href="https://x.com/Saif4hmad" target="_blank" rel="noopener">X / Twitter</a>
               <a href="https://www.instagram.com/saif_4hmad?bqrl=dDJ5emFpNGRwY2V2" target="_blank" rel="noopener">Instagram</a>
+              <button type="button" class="share-connect-btn" data-share-portfolio>↗ Share Link</button>
             </div>
           </div>
 
@@ -653,6 +658,31 @@
     </div>
   </div>
 
-  <script src="script.js?v=4.1" defer></script>
+  <!-- QUICK SLIDE MAP / OVERVIEW DRAWER (Click 01/10 or press G) -->
+  <div class="slide-map-backdrop" id="slideMapModal" aria-hidden="true">
+    <div class="slide-map-sheet" role="dialog" aria-modal="true" aria-label="Quick Slide Navigation Map">
+      <div class="slide-map-header">
+        <div>
+          <span class="slide-map-kicker">QUICK NAVIGATION (G)</span>
+          <h3>Jump to Any Slide</h3>
+        </div>
+        <button type="button" class="slide-map-close" id="closeSlideMapBtn" aria-label="Close Slide Map">&times;</button>
+      </div>
+      <div class="slide-map-grid" id="slideMapGrid">
+        <button type="button" class="slide-map-card" data-jump="0"><span class="sm-num">01</span><strong>Cover</strong><small>Portfolio &amp; Vintage Phone</small></button>
+        <button type="button" class="slide-map-card" data-jump="1"><span class="sm-num">02</span><strong>About Me</strong><small>Bio, Tools &amp; Quick Copy</small></button>
+        <button type="button" class="slide-map-card" data-jump="2"><span class="sm-num">03</span><strong>Tech Stack</strong><small>Skills &amp; Field Notes</small></button>
+        <button type="button" class="slide-map-card" data-jump="3"><span class="sm-num">04</span><strong>Sudo Spandr</strong><small>Email Forensics App</small></button>
+        <button type="button" class="slide-map-card" data-jump="4"><span class="sm-num">05</span><strong>VoxTrace</strong><small>Voice Trust Prototype</small></button>
+        <button type="button" class="slide-map-card" data-jump="5"><span class="sm-num">06</span><strong>PyVerse</strong><small>Interactive Python</small></button>
+        <button type="button" class="slide-map-card" data-jump="6"><span class="sm-num">07</span><strong>Workflow</strong><small>How I Build &amp; Ship</small></button>
+        <button type="button" class="slide-map-card" data-jump="7"><span class="sm-num">08</span><strong>Engineering</strong><small>BEU, AMU &amp; Live GitHub</small></button>
+        <button type="button" class="slide-map-card" data-jump="8"><span class="sm-num">09</span><strong>Systems</strong><small>Focus &amp; Interests</small></button>
+        <button type="button" class="slide-map-card" data-jump="9"><span class="sm-num">10</span><strong>Connect</strong><small>Contact &amp; Note Form</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=4.2" defer></script>
 </body>
 </html>
