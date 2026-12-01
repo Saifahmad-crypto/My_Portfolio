@@ -283,12 +283,12 @@
     else stopAutoPlay();
   }
 
-  // Resume Button Click Handler (Polite feedback notice since resume is coming soon)
+  // Resume Button Click Handler (Opens resume.pdf directly in new tab)
   const resumeBtn = document.getElementById('resumeBtn');
   if (resumeBtn) {
     resumeBtn.addEventListener('click', () => {
       startMusic();
-      showToast('📄 Resume is currently being updated! Please connect via WhatsApp or Email.');
+      showToast('📄 Opening Saif\'s Resume (PDF)...');
     });
   }
 
@@ -490,24 +490,24 @@
   const projectData = {
     spandr: {
       title: 'sudo spandr',
-      tag: 'CLI & SYSTEM AUTOMATION PLATFORM',
+      tag: 'AI EMAIL THREAT DETECTION & FORENSICS',
       url: 'https://sudospandrsce.vercel.app/#/overview',
-      desc: 'An advanced developer-centric system utility and command pipeline tool engineered to automate complex system tasks, optimize workstation efficiency, and streamline local developer workflows.',
-      stack: ['Vue / React', 'Vercel Serverless', 'Modern CLI Architecture', 'Shell Automation', 'System Utilities']
+      desc: 'AI-Powered Email Threat Detection & Forensic Intelligence Platform — selected at the college-level hackathon. Contributed to UI/UX research, interface planning, technical research, and solution design.',
+      stack: ['AI Threat Detection', 'UI/UX Research', 'Interface Planning', 'Hackathon Selected', 'Vercel Live']
     },
     voxtrace: {
       title: 'voxtrace',
-      tag: 'INTELLIGENT AUDIO SIGNAL TRACER',
+      tag: 'VOICE ANALYSIS PLATFORM · PROTOTYPE',
       url: 'https://voxtrace.vercel.app/',
-      desc: 'A modern voice & audio signal tracing platform focused on intelligent audio frequency processing, interactive sound wave recognition, and real-time canvas data visualization.',
-      stack: ['Web Audio API', 'Canvas DSP', 'Vercel Deployment', 'Audio Waveforms', 'Modern JavaScript']
+      desc: 'Voice Analysis Platform prototype focused on intelligent audio signal tracing, interface development, UI/UX exploration, and real-time waveform visualization.',
+      stack: ['Web Audio API', 'Voice Analysis', 'UI/UX Exploration', 'Canvas DSP', 'Vercel Live']
     },
     pyverse: {
-      title: 'pyverse',
-      tag: 'PYTHON DEVELOPER ECOSYSTEM',
+      title: 'pyverse ai tutor',
+      tag: 'INTERACTIVE PYTHON LEARNING PLATFORM',
       url: 'https://pyversesaif.vercel.app/',
-      desc: 'A comprehensive Python ecosystem and web portal featuring curated developer libraries, clean code modules, tutorials, and practical ready-to-run automation scripts built by Saif Ahmad.',
-      stack: ['Python 3', 'Web Ecosystem', 'Modular Architecture', 'Documentation', 'Vercel Edge']
+      desc: 'Interactive Python Learning Platform designed and integrated by Saif Ahmad — combining structured Python learning workflows, clean UX, and AI-assisted development.',
+      stack: ['Python Learning', 'AI-Assisted Dev', 'Interactive UX', 'Web Integration', 'Vercel Edge']
     }
   };
 
@@ -541,10 +541,14 @@
       modalTechChips.appendChild(chip);
     });
 
-    // Show loader & load live iframe
+    // Show loader & load live iframe (with timeout fallback if host blocks embedding)
     if (modalLoader) modalLoader.classList.remove('is-hidden');
     modalIframe.src = data.url;
+    const loaderFallbackTimer = setTimeout(() => {
+      if (modalLoader) modalLoader.classList.add('is-hidden');
+    }, 4000);
     modalIframe.onload = () => {
+      clearTimeout(loaderFallbackTimer);
       if (modalLoader) modalLoader.classList.add('is-hidden');
     };
 

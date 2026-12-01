@@ -1175,6 +1175,7 @@ body {
   font-size: 0.72rem;
   font-weight: 800;
   color: #7A4B0C;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -2301,9 +2302,12 @@ body {
   filter: brightness(1.1);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1320px) {
   .deck-category-filters {
-    display: none; /* Hide category pills on smaller devices to prevent header clutter */
+    display: none; /* Prevent header crowding on medium laptops & tablets */
+  }
+  .deck-nav {
+    gap: 14px;
   }
 }
 

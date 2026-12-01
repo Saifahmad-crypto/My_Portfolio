@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2.9">
+  <link rel="stylesheet" href="styles.css?v=3.0">
 </head>
 <body>
 
@@ -87,10 +87,10 @@
           <span class="music-track-text">🎵 Rasputin</span>
           <span class="audio-state-icon" id="audioStateIcon">🔊</span>
         </button>
-        <!-- Smart Resume Button (Shows toast if resume is being updated) -->
-        <button class="resume-header-btn" id="resumeBtn" title="Resume coming soon">
+        <!-- Linked Resume PDF (Opens in new tab / downloadable) -->
+        <a href="resume.pdf" target="_blank" rel="noopener" class="resume-header-btn" id="resumeBtn" title="View / Download Saif Ahmad's Resume (PDF)">
           <span>📄</span> Resume
-        </button>
+        </a>
         <!-- Quick Dev Terminal Trigger (Ctrl+K or ~) -->
         <button class="terminal-header-btn" id="openTerminalBtn" title="Open Dev Terminal (Ctrl+K or ~)" aria-label="Open Developer Terminal">
           &gt;_
@@ -175,10 +175,10 @@
 
             <div class="dev-quick-sticky-notes">
               <div class="sticky-tag sticky-yellow">
-                <span>📍 B.Tech CSE '28</span>
+                <span>📍 B.Tech CSE &bull; BEU (Supaul Engg. College)</span>
               </div>
               <div class="sticky-tag sticky-cream">
-                <span>⚡ Currently Exploring: WebSockets &amp; Go</span>
+                <span>⚡ Exploring: Cybersecurity &amp; AI-Assisted Dev</span>
               </div>
               <div class="sticky-tag sticky-pink">
                 <span>☕ Powered by Chai &amp; Git commits</span>
@@ -353,10 +353,10 @@
             <div class="torn-ribbon mini-ribbon crimson-ribbon">• FEATURED WORK</div>
             <h3 class="case-step-num">1. Project</h3>
             <h2 class="case-main-name cro-color">sudo spandr</h2>
-            <div class="case-label">WHY I BUILT THIS</div>
-            <p class="case-text">Built because I was tired of clunky terminal multi-tasking — wanted a clean, real-time command pipeline dashboard to track system jobs and boost my daily dev productivity.</p>
+            <div class="case-label">ABOUT THE PROJECT</div>
+            <p class="case-text">AI-Powered Email Threat Detection &amp; Forensic Intelligence Platform — selected at the college-level hackathon. Contributed to UI/UX research, interface planning, and solution design.</p>
             <div class="case-label">TECH HIGHLIGHTS</div>
-            <p class="case-text">Modular frontend architecture, reactive UI state, and seamless serverless hosting on Vercel Edge.</p>
+            <p class="case-text">Threat forensics UI, structured security workflow, and live Vercel deployment.</p>
             <div class="case-buttons-row">
               <button class="case-preview-btn" data-project="spandr">🔍 PREVIEW INSIDE MODAL</button>
               <a href="https://sudospandrsce.vercel.app/#/overview" target="_blank" rel="noopener" class="case-live-btn">🚀 LAUNCH APP &rarr;</a>
@@ -405,10 +405,10 @@
           <div class="case-sidebar">
             <div class="torn-ribbon mini-ribbon yellow-ribbon">3. PROJECT</div>
             <h2 class="case-main-name beez-color">pyverse</h2>
-            <div class="case-label">WHY I BUILT THIS</div>
-            <p class="case-text">Created as a central developer hub for Python programmers to discover production-ready modules, automation scripts, and practical algorithms instead of digging through random forum threads.</p>
+            <div class="case-label">ABOUT THE PROJECT</div>
+            <p class="case-text">PyVerse AI Tutor — an interactive Python learning platform designed and integrated to make learning Python hands-on, structured, and beginner-friendly.</p>
             <div class="case-label">TECH HIGHLIGHTS</div>
-            <p class="case-text">Interactive Python resource hub built by Saif and hosted on Vercel with clean responsive views.</p>
+            <p class="case-text">Interactive learning modules, AI-assisted code workflows, and clean responsive UX on Vercel.</p>
             <div class="case-buttons-row">
               <button class="case-preview-btn" data-project="pyverse">🔍 PREVIEW INSIDE MODAL</button>
               <a href="https://pyversesaif.vercel.app/" target="_blank" rel="noopener" class="case-live-btn">🐍 LAUNCH APP &rarr;</a>
@@ -723,6 +723,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2.8" defer></script>
+  <script src="script.js?v=2.9" defer></script>
 </body>
 </html>
