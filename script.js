@@ -83,7 +83,7 @@
   }
 
   let hasStartedMusic = false;
-  let isMuted = false;
+  let isMuted = true;
 
   const musicMuteBtn = document.getElementById('musicMuteBtn');
   const audioStateIcon = document.getElementById('audioStateIcon');
@@ -95,20 +95,15 @@
 
   // Sync UI badge & dropdown active state with the randomly chosen initial track
   if (musicTrackName) musicTrackName.textContent = MUSIC_TRACKS[currentTrackKey].label;
+  if (musicMuteBtn && audioStateIcon) {
+    musicMuteBtn.classList.toggle('is-muted', isMuted);
+    audioStateIcon.textContent = isMuted ? '🔇' : '🔊';
+  }
   musicOptions.forEach(opt => opt.classList.toggle('active', opt.dataset.track === currentTrackKey));
 
   function startMusic() {
-    if (hasStartedMusic || isMuted) return;
-    const music = getBgMusic();
-    const track = MUSIC_TRACKS[currentTrackKey];
-    if (track && typeof track.hookStart === 'number' && music.readyState >= 1 && music.currentTime < track.hookStart) {
-      music.currentTime = track.hookStart;
-    }
-    music.play().then(() => {
-      hasStartedMusic = true;
-    }).catch(() => {
-      // Browsers require first user gesture to play audio
-    });
+    // Muted by default with no autoplay; music starts only on explicit player tap.
+    return;
   }
 
   function toggleMute() {
