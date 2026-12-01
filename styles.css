@@ -2170,6 +2170,9 @@ body {
 .c-box { background: #1D4ED8; color: #FFF; font-weight: 900; }
 .git-box { background: #F05032; color: #FFF; font-size: 1.3rem; }
 .vercel-box { background: #000; color: #FFF; font-size: 1.2rem; }
+.vscode-box { background: #007ACC; color: #FFF; }
+.agy-box { background: linear-gradient(135deg, #0F172A, #1E1B4B); border: 1.5px solid rgba(56, 189, 248, 0.45); }
+.gpt-box { background: #10A37F; color: #FFF; }
 
 /* ====================================================
    INTERACTIVE DEV TERMINAL (Ctrl+K or ~)
