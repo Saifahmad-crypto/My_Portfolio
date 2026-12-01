@@ -369,6 +369,11 @@
     const tot = String(slides.length).padStart(2, '0');
     slideIndicator.textContent = `${num} / ${tot} ▾`;
 
+    const progressFill = document.getElementById('deckProgressFill');
+    if (progressFill) {
+      progressFill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+
     dots.forEach((d, i) => d.classList.toggle('active', i === idx));
     document.querySelectorAll('.slide-map-card').forEach(card => {
       card.classList.toggle('is-current', Number(card.dataset.jump) === idx);
@@ -613,6 +618,7 @@
   window.goToSlide = goToSlide;
   window.showToast = showToast;
   window.triggerHaptic = triggerHaptic;
+  window.pauseAutoPlay = () => { if (isAutoPlaying) toggleAutoPlay(); };
 })();
 
 
@@ -793,10 +799,15 @@
   const modalIframe = document.getElementById('modalIframe');
   const modalLoader = document.getElementById('modalLoader');
   const modalLaunchBtn = document.getElementById('modalLaunchBtn');
+  const modalPrevBtn = document.getElementById('modalPrevBtn');
+  const modalNextBtn = document.getElementById('modalNextBtn');
+  const projectKeys = Object.keys(projectData);
+  let currentProjectKey = projectKeys[0];
 
   function openProjectModal(key) {
     const data = projectData[key];
     if (!data) return;
+    currentProjectKey = key;
 
     modalProjectTitle.textContent = data.title;
     modalTag.textContent = data.tag;
@@ -828,10 +839,19 @@
     projectModal.setAttribute('aria-hidden', 'false');
 
     // Pause autoplay during modal inspection
-    if (isAutoPlaying) {
-      toggleAutoPlay();
+    if (typeof window.pauseAutoPlay === 'function') {
+      window.pauseAutoPlay();
     }
   }
+
+  function stepProjectModal(delta) {
+    const idx = projectKeys.indexOf(currentProjectKey);
+    const nextIdx = (idx + delta + projectKeys.length) % projectKeys.length;
+    openProjectModal(projectKeys[nextIdx]);
+  }
+
+  if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => stepProjectModal(-1));
+  if (modalNextBtn) modalNextBtn.addEventListener('click', () => stepProjectModal(1));
 
   function closeProjectModal() {
     projectModal.classList.remove('is-open');
@@ -942,6 +962,11 @@
         if (res.ok) {
           triggerHaptic([25, 40, 25]);
           showToast('✅ Message sent directly to Saif\'s Gmail!');
+          const stamp = document.getElementById('paperDeliveredStamp');
+          if (stamp) {
+            stamp.classList.add('is-stamped');
+            setTimeout(() => stamp.classList.remove('is-stamped'), 3600);
+          }
           contactForm.reset();
         } else {
           throw new Error('FormSubmit response not ok');
@@ -958,7 +983,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'SEND DIRECT MESSAGE 🚀';
+          submitBtn.textContent = 'Send Message →';
         }
       }
     });
@@ -1262,4 +1287,23 @@
     requestIdleCallback(preloadImages, { timeout: 2500 });
   } else {
     setTimeout(preloadImages, 1500);
+  }
+
+  // ====================================================
+  // TACTILE 2.5deg PAPER TILT ON DESKTOP HOVER
+  // ====================================================
+  if (window.matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll('.polaroid-frame, .project-showcase-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-ny * 5).toFixed(2);
+        const ry = (nx * 5).toFixed(2);
+        card.style.transform = `perspective(850px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
   }

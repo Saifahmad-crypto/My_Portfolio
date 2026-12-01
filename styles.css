@@ -759,6 +759,7 @@ body {
   inset: 0;
   z-index: 50;
   transform: translateY(105%);
+  will-change: transform;
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -1513,9 +1514,39 @@ body {
 }
 
 .modal-header-strip {
-  padding: 18px 24px 14px;
+  padding: 18px 64px 14px 24px;
   background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-nav-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-switch-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-switch-btn:hover {
+  background: var(--gold);
+  color: #1A1918;
+  border-color: var(--gold);
 }
 
 .modal-tag-badge {
@@ -3467,4 +3498,56 @@ body {
   .share-floating-btn .share-label { display: none; }
   .slide-map-grid { grid-template-columns: 1fr; }
   .slide-map-sheet { padding: 18px 16px; }
+}
+
+/* 2px Thin Deck Progress Bar */
+.deck-progress-track {
+  position: relative;
+  z-index: 24;
+  width: 100%;
+  height: 2.5px;
+  background: rgba(140, 29, 40, 0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.deck-progress-fill {
+  height: 100%;
+  width: 10%;
+  background: linear-gradient(90deg, var(--crimson) 0%, #D49A3A 100%);
+  transition: width 0.38s var(--ease-spring);
+}
+
+/* Contact Form "DELIVERED ✓" Paper Stamp */
+.paper-delivered-stamp {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  padding: 6px 12px;
+  border: 2.5px solid #16A34A;
+  border-radius: 6px;
+  color: #16A34A;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(-10deg) scale(1.7);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-spring);
+  z-index: 5;
+}
+
+.paper-delivered-stamp.is-stamped {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1);
+}
+
+/* Tactile Paper Tilt Smooth Return */
+.polaroid-frame,
+.project-showcase-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out, box-shadow 0.25s ease;
 }

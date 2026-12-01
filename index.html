@@ -27,12 +27,13 @@
   
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="alternate icon" type="image/webp" href="saif-closeup.webp">
+  <link rel="preload" as="image" href="saif-closeup.webp">
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.2">
+  <link rel="stylesheet" href="styles.css?v=5.3">
 </head>
 <body>
 
@@ -105,6 +106,11 @@
         <button type="button" class="slide-indicator" id="slideIndicator" title="Quick Slide Map (Press G)" aria-label="Open Quick Slide Map">01 / 10 ▾</button>
       </div>
     </header>
+
+    <!-- 2px Thin Deck Progress Bar -->
+    <div class="deck-progress-track" aria-hidden="true">
+      <div class="deck-progress-fill" id="deckProgressFill"></div>
+    </div>
 
     <!-- SLIDES CONTAINER -->
     <div class="slides-stage">
@@ -510,6 +516,7 @@
 
           <!-- Right: Clean Paper Note Message Form -->
           <div class="connect-form-card">
+            <div class="paper-delivered-stamp" id="paperDeliveredStamp" aria-hidden="true">DELIVERED ✓</div>
             <span class="connect-kicker">DROP A NOTE</span>
             <form class="paper-contact-form" id="contactForm">
               <input type="text" id="senderName" placeholder="Your Name" required class="paper-input" />
@@ -568,7 +575,7 @@
           C 40,35 90,65 140,30 C 200,60 260,25 320,55 C 380,20 440,55 500,25 
           C 560,58 620,22 680,52 C 740,20 800,56 860,24 C 920,58 980,22 1040,52 
           C 1100,24 1160,56 1220,26 C 1280,54 1340,28 1400,52 L1440,38 L1440,100 Z" 
-          fill="#8C1D28" filter="url(#torn-fiber-filter)"/>
+          fill="#8C1D28"/>
       </svg>
       <div class="wipe-curtain-body"></div>
     </div>
@@ -603,8 +610,14 @@
       <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Preview">&times;</button>
       
       <div class="modal-header-strip">
-        <span class="modal-tag-badge" id="modalTag">FEATURED PROJECT</span>
-        <h2 class="modal-project-title" id="modalProjectTitle">Project Title</h2>
+        <div>
+          <span class="modal-tag-badge" id="modalTag">FEATURED PROJECT</span>
+          <h2 class="modal-project-title" id="modalProjectTitle">Project Title</h2>
+        </div>
+        <div class="modal-nav-pills">
+          <button type="button" class="modal-switch-btn" id="modalPrevBtn" aria-label="Previous Project">&larr; Prev</button>
+          <button type="button" class="modal-switch-btn" id="modalNextBtn" aria-label="Next Project">Next &rarr;</button>
+        </div>
       </div>
 
       <div class="modal-body-layout">
@@ -684,6 +697,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=4.3" defer></script>
+  <script src="script.js?v=4.4" defer></script>
 </body>
 </html>
