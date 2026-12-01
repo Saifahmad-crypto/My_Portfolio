@@ -3054,3 +3054,117 @@ body {
     padding-bottom: 10px;
   }
 }
+
+/* ====================================================
+   SLIDE 8: REAL MILESTONES & LIVE GITHUB ACTIVITY
+   ==================================================== */
+.eng-activity-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: clamp(20px, 3.5vw, 40px);
+  max-width: 1040px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.eng-milestones-card {
+  position: relative;
+  background: #FFFDF8;
+  border: 1px solid rgba(30, 29, 27, 0.14);
+  border-radius: 4px;
+  padding: clamp(22px, 2.8vw, 32px) clamp(20px, 2.6vw, 30px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.eng-tape {
+  position: absolute;
+  top: -11px;
+  left: 32px;
+  width: 78px;
+  height: 22px;
+  background: rgba(214, 189, 142, 0.88);
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.eng-m-item {
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(30, 29, 27, 0.15);
+}
+
+.eng-m-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.eng-m-kicker {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 4px;
+}
+
+.eng-m-item h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  color: #111111;
+  margin-bottom: 3px;
+}
+
+.eng-m-item p {
+  font-size: clamp(0.8rem, 0.96vw, 0.88rem);
+  line-height: 1.5;
+  color: #464440;
+}
+
+.eng-github-card {
+  background: linear-gradient(150deg, #16171B, #22252B);
+  border: 1.5px solid rgba(212, 154, 58, 0.35);
+  border-radius: 10px;
+  padding: clamp(20px, 2.6vw, 28px);
+  color: #FFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+}
+
+.eng-gh-link {
+  display: inline-block;
+  text-align: center;
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FDE68A;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.eng-gh-link:hover {
+  background: var(--crimson);
+  color: #FFF;
+  border-color: var(--crimson);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .eng-activity-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
