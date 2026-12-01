@@ -61,6 +61,7 @@
   const musicMuteBtn = document.getElementById('musicMuteBtn');
   const audioStateIcon = document.getElementById('audioStateIcon');
   const musicTrackName = document.getElementById('musicTrackName');
+  const musicNextBtn = document.getElementById('musicNextBtn');
   const musicMenuBtn = document.getElementById('musicMenuBtn');
   const musicDropdown = document.getElementById('musicDropdown');
   const musicOptions = Array.from(document.querySelectorAll('.music-option'));
@@ -131,6 +132,15 @@
     musicMuteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleMute();
+    });
+  }
+
+  if (musicNextBtn) {
+    musicNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const keys = Object.keys(MUSIC_TRACKS);
+      const nextIdx = (keys.indexOf(currentTrackKey) + 1) % keys.length;
+      selectTrack(keys[nextIdx]);
     });
   }
 
