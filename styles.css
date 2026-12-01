@@ -3500,21 +3500,25 @@ body {
   .slide-map-sheet { padding: 18px 16px; }
 }
 
-/* 2px Thin Deck Progress Bar */
+/* 3px Thin Deck Progress Bar (Fixed Top Edge) */
 .deck-progress-track {
-  position: relative;
-  z-index: 24;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
   width: 100%;
-  height: 2.5px;
-  background: rgba(140, 29, 40, 0.1);
+  height: 3px;
+  background: rgba(140, 29, 40, 0.14);
   overflow: hidden;
-  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .deck-progress-fill {
   height: 100%;
   width: 10%;
   background: linear-gradient(90deg, var(--crimson) 0%, #D49A3A 100%);
+  box-shadow: 0 0 8px rgba(140, 29, 40, 0.35);
   transition: width 0.38s var(--ease-spring);
 }
 
