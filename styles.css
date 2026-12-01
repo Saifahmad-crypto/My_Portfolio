@@ -3226,3 +3226,203 @@ body {
     gap: 12px;
   }
 }
+
+/* ====================================================
+   SLIDE 10: CLEAN PAPER POSTCARD & NOTE FORM
+   ==================================================== */
+.connect-desk-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(20px, 3.5vw, 40px);
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.connect-info-card,
+.connect-form-card {
+  position: relative;
+  background: #FFFDF8;
+  border: 1px solid rgba(30, 29, 27, 0.14);
+  border-radius: 4px;
+  padding: clamp(20px, 2.6vw, 30px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.connect-tape {
+  position: absolute;
+  top: -11px;
+  left: 30px;
+  width: 76px;
+  height: 22px;
+  background: rgba(214, 189, 142, 0.88);
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.connect-kicker {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+.connect-info-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  color: #111111;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.connect-sub {
+  font-size: clamp(0.84rem, 1vw, 0.94rem);
+  line-height: 1.5;
+  color: #464440;
+  margin-bottom: 16px;
+}
+
+.connect-direct-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px dashed rgba(30, 29, 27, 0.16);
+  border-bottom: 1px dashed rgba(30, 29, 27, 0.16);
+}
+
+.connect-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.c-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #78716C;
+}
+
+.c-val-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.c-val-group a {
+  color: #1E1D1B;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.c-val-group a:hover {
+  color: var(--crimson);
+}
+
+.wa-text-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  color: #15803D !important;
+  background: rgba(21, 128, 61, 0.1);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.connect-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.connect-social-links a {
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #1E1D1B;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(30, 29, 27, 0.18);
+  background: #F7F4EC;
+  transition: all 0.2s ease;
+}
+
+.connect-social-links a:hover {
+  background: var(--crimson);
+  color: #FFF;
+  border-color: var(--crimson);
+}
+
+.paper-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.paper-input,
+.paper-textarea {
+  width: 100%;
+  background: #F7F4EC;
+  border: 1px solid rgba(30, 29, 27, 0.16);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  color: #1E1D1B;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.paper-input:focus,
+.paper-textarea:focus {
+  border-color: var(--crimson);
+  background: #FFF;
+}
+
+.paper-textarea {
+  resize: none;
+}
+
+.paper-submit-btn {
+  margin-top: 4px;
+  background: var(--crimson) !important;
+  color: #FFF !important;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.paper-submit-btn:hover {
+  background: var(--crimson-dark) !important;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .connect-desk-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

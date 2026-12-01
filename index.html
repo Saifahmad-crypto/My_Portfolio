@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.1">
+  <link rel="stylesheet" href="styles.css?v=4.2">
 </head>
 <body>
 
@@ -484,48 +484,52 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: GET IN TOUCH / CONNECT (OPTION 3: DIRECT SEND MESSAGE FORM) -->
+      <!-- SLIDE 10: GET IN TOUCH / CONNECT (CLEAN PAPER POSTCARD & NOTE FORM) -->
       <section class="p-slide slide-posts" data-index="9">
         <div class="torn-ribbon crimson-ribbon">LET'S CONNECT</div>
-        <div class="flyers-flex-row">
-          
-          <!-- Direct Quick Message Form -->
-          <article class="flyer-card flyer-form-card">
-            <span class="pill-tag">QUICK MESSAGE</span>
-            <h3>SEND A<br><span>MESSAGE</span></h3>
-            <form class="direct-contact-form" id="contactForm">
-              <input type="text" id="senderName" placeholder="Your Name" required class="form-input" />
-              <input type="email" id="senderEmail" placeholder="Your Email" required class="form-input" />
-              <textarea id="senderMsg" placeholder="Hi Saif, I want to talk about..." rows="2" required class="form-textarea"></textarea>
-              <button type="submit" class="form-submit-btn">SEND DIRECT MESSAGE 🚀</button>
+        <div class="connect-desk-grid">
+          <!-- Left: Clean Contact & Socials Card -->
+          <div class="connect-info-card">
+            <div class="connect-tape"></div>
+            <span class="connect-kicker">GET IN TOUCH</span>
+            <h3>Say Hello.</h3>
+            <p class="connect-sub">Open to internships, hackathon teams, and building useful web or Python projects together.</p>
+
+            <div class="connect-direct-list">
+              <div class="connect-row">
+                <span class="c-label">EMAIL</span>
+                <div class="c-val-group">
+                  <a href="mailto:saif4ahmad30@gmail.com">saif4ahmad30@gmail.com</a>
+                  <button type="button" class="copy-mini-btn" data-copy="saif4ahmad30@gmail.com" title="Copy Email" aria-label="Copy Email">📋</button>
+                </div>
+              </div>
+              <div class="connect-row">
+                <span class="c-label">PHONE / WA</span>
+                <div class="c-val-group">
+                  <a href="tel:+919472003550">+91 9472003550</a>
+                  <a href="https://wa.me/919472003550?text=Hi%20Saif,%20I%20saw%20your%20portfolio%20and%20want%20to%20connect!" target="_blank" rel="noopener" class="wa-text-pill">WhatsApp &rarr;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="connect-social-links">
+              <a href="https://github.com/Saifahmad-crypto" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://x.com/Saif4hmad" target="_blank" rel="noopener">X / Twitter</a>
+              <a href="https://www.instagram.com/saif_4hmad?bqrl=dDJ5emFpNGRwY2V2" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+
+          <!-- Right: Clean Paper Note Message Form -->
+          <div class="connect-form-card">
+            <span class="connect-kicker">DROP A NOTE</span>
+            <form class="paper-contact-form" id="contactForm">
+              <input type="text" id="senderName" placeholder="Your Name" required class="paper-input" />
+              <input type="email" id="senderEmail" placeholder="Your Email" required class="paper-input" />
+              <textarea id="senderMsg" placeholder="Write your message here..." rows="3" required class="paper-textarea"></textarea>
+              <button type="submit" class="form-submit-btn paper-submit-btn">Send Message &rarr;</button>
             </form>
-          </article>
-
-          <article class="flyer-card flyer-dark">
-            <span class="pill-tag">DIRECT CALL / WA</span>
-            <h3>WHATSAPP &amp;<br><span>PHONE</span></h3>
-            <div class="flyer-icons">📱 💬 📞</div>
-            <ul class="flyer-list">
-              <li>+91 9472003550</li>
-              <li>Open for Summer '25 Internships</li>
-              <li>Collaborations &amp; Full-Stack Gigs</li>
-            </ul>
-            <div class="contact-btns-grid">
-              <a href="https://wa.me/919472003550?text=Hi%20Saif,%20I%20saw%20your%20portfolio%20and%20want%20to%20connect!" target="_blank" rel="noopener" class="flyer-btn-wa">💬 WHATSAPP</a>
-              <a href="tel:+919472003550" class="flyer-btn-dark">📞 CALL</a>
-            </div>
-          </article>
-
-          <article class="flyer-card flyer-blue">
-            <span class="pill-tag-white">SOCIAL CHANNELS</span>
-            <h3>LINKEDIN, X &amp;<br>INSTAGRAM</h3>
-            <div class="social-pills-row">
-              <a href="https://www.linkedin.com/in/saif-ahmad-tech" target="_blank" rel="noopener" class="flyer-sub-btn">LinkedIn</a>
-              <a href="https://x.com/Saif4hmad" target="_blank" rel="noopener" class="flyer-sub-btn">𝕏 Twitter</a>
-              <a href="https://www.instagram.com/saif_4hmad?bqrl=dDJ5emFpNGRwY2V2" target="_blank" rel="noopener" class="flyer-sub-btn">Instagram</a>
-            </div>
-            <a href="https://github.com/Saifahmad-crypto" target="_blank" rel="noopener" class="flyer-btn-outline">VIEW GITHUB</a>
-          </article>
+          </div>
         </div>
       </section>
 
