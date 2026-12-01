@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="styles.css?v=4.3">
 </head>
 <body>
 
@@ -98,9 +98,9 @@
         <button class="terminal-header-btn" id="openTerminalBtn" title="Open Dev Terminal (Ctrl+K or ~)" aria-label="Open Developer Terminal">
           &gt;_
         </button>
-        <button class="auto-play-pill" id="autoPlayToggle">
+        <button class="auto-play-pill paused" id="autoPlayToggle">
           <span class="live-dot"></span>
-          <span class="auto-label">Auto Slide</span>
+          <span class="auto-label">Paused</span>
         </button>
         <span class="slide-indicator" id="slideIndicator">01 / 10</span>
       </div>
@@ -180,7 +180,7 @@
           <div class="about-right-col">
             <h2 class="bullet-section-title">• ABOUT ME</h2>
             <p class="about-paragraph">
-              Hey, I'm <strong>Saif Ahmad</strong> — a 1st-year CSE undergrad who actually writes code every single day. I don't just build static web pages; I care deeply about what happens under the hood — state management, low-latency API calls, modular logic, and clean terminal workflows. When I'm not writing Python scripts or debugging component states, I'm usually building developer tools or experimenting with audio DSP algorithms.
+              Hey, I'm <strong>Saif Ahmad</strong> — a 1st-year B.Tech CSE undergrad at Supaul Engineering College (BEU), after completing my 12th from AMU. I build clean web interfaces, hackathon prototypes, and interactive Python learning tools — and I'm actively exploring Cybersecurity &amp; AI-assisted development workflows.
             </p>
 
             <div class="dev-quick-sticky-notes">
@@ -205,11 +205,11 @@
 
             <div class="tools-flex-row">
               <div class="tool-tile dev-box" title="HTML5 &amp; CSS3">&lt;/&gt;</div>
-              <div class="tool-tile js-box" title="JavaScript ES6+">JS</div>
-              <div class="tool-tile react-box" title="React.js">⚛️</div>
-              <div class="tool-tile python-box" title="Python 3">Py</div>
+              <div class="tool-tile c-box" title="C Programming">C</div>
+              <div class="tool-tile python-box" title="Python (Beginner)">Py</div>
+              <div class="tool-tile js-box" title="JavaScript">JS</div>
               <div class="tool-tile git-box" title="Git &amp; GitHub">🐙</div>
-              <div class="tool-tile vercel-box" title="Vercel Edge Cloud">▲</div>
+              <div class="tool-tile vercel-box" title="Vercel Hosting">▲</div>
             </div>
           </div>
         </div>
@@ -666,6 +666,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3.8" defer></script>
+  <script src="script.js?v=3.9" defer></script>
 </body>
 </html>

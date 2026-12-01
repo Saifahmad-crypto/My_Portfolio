@@ -10,10 +10,10 @@
   const phoneHang = document.getElementById('phoneHang');
 
   let currentIndex = 0;
-  let isAutoPlaying = true;
+  let isAutoPlaying = false;
   let autoTimer = null;
   let isTransitioning = false;
-  const SLIDE_INTERVAL = 4000;
+  const SLIDE_INTERVAL = 7000;
 
   // 1. Background Music Switcher (5 Hook Tracks) - On-demand streaming
   const MUSIC_TRACKS = {
@@ -984,15 +984,15 @@
           appendTermLine('Available commands: <span class="t-cmd">whoami</span>, <span class="t-cmd">skills</span>, <span class="t-cmd">projects</span>, <span class="t-cmd">github</span>, <span class="t-cmd">contact</span>, <span class="t-cmd">goto &lt;1-10&gt;</span>, <span class="t-cmd">clear</span>, <span class="t-cmd">exit</span>');
           break;
         case 'whoami':
-          appendTermLine('<span class="t-ok">Saif Ahmad</span> — 1st-Year B.Tech CSE Undergrad, Full-Stack Web Developer &amp; Systems Programmer.');
+          appendTermLine('<span class="t-ok">Saif Ahmad</span> — 1st-Year B.Tech CSE Undergrad (Supaul Engineering College, BEU) | Class XII: 82.8% (AMU).');
           break;
         case 'skills':
-          appendTermLine('Stack: <span class="t-cmd">HTML5, CSS3, JavaScript (ES6+), React.js, Python 3, Git/GitHub, Vercel Edge</span>. Currently exploring WebSockets &amp; Go.');
+          appendTermLine('Stack: <span class="t-cmd">C Programming, Python (Beginner), HTML5, CSS3, JavaScript, Git/GitHub, VS Code, Vercel</span>. Exploring Cybersecurity &amp; AI-Assisted Dev.');
           break;
         case 'projects':
-          appendTermLine('1. <span class="t-cmd">sudo spandr</span> — CLI &amp; System Automation Dashboard (sudospandrsce.vercel.app)');
-          appendTermLine('2. <span class="t-cmd">voxtrace</span> — Real-time Web Audio &amp; Signal Tracer (voxtrace.vercel.app)');
-          appendTermLine('3. <span class="t-cmd">pyverse</span> — Python Modules &amp; Automation Hub (pyversesaif.vercel.app)');
+          appendTermLine('1. <span class="t-cmd">sudo spandr</span> — AI Email Threat Detection &amp; Forensics (sudospandrsce.vercel.app)');
+          appendTermLine('2. <span class="t-cmd">voxtrace</span> — Voice Analysis Platform Prototype (voxtrace.vercel.app)');
+          appendTermLine('3. <span class="t-cmd">pyverse ai tutor</span> — Interactive Python Learning Platform (pyversesaif.vercel.app)');
           break;
         case 'github':
           appendTermLine('GitHub: <span class="t-accent">github.com/Saifahmad-crypto</span> (Public Repos: ' + (ghReposEl ? ghReposEl.textContent : '3+') + ')');
