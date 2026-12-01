@@ -1181,7 +1181,7 @@
           appendTermLine('GitHub: <span class="t-accent">github.com/Saifahmad-crypto</span> (Public Repos: ' + (ghReposEl ? ghReposEl.textContent : '3+') + ')');
           break;
         case 'contact':
-          appendTermLine('Email: <span class="t-cmd">saif4ahmad30@gmail.com</span> | Phone/WA: <span class="t-cmd">+91 9472003550</span>');
+          appendTermLine('Email: <span class="t-cmd">saif4ahmad30@gmail.com</span>');
           break;
         case 'goto': {
           const num = parseInt(parts[1], 10);
