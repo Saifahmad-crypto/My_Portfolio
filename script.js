@@ -199,6 +199,8 @@
   }
 
   function playRealPaperTearSound() {
+    // Play paper tear SFX only when background music is muted/off
+    if (!isMuted) return;
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
