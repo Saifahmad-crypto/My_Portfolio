@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | Saif Ahmad</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #F4F2EC;
+      background-image: radial-gradient(rgba(140, 29, 40, 0.2) 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #1E1D1B;
+    }
+    .sheet {
+      position: relative;
+      max-width: 480px;
+      width: 100%;
+      background: #FFFDF8;
+      border: 1px solid rgba(30, 29, 27, 0.14);
+      border-radius: 6px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+    }
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 86px;
+      height: 24px;
+      background: rgba(214, 189, 142, 0.88);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(140, 29, 40, 0.08);
+      border: 1px solid rgba(140, 29, 40, 0.22);
+      color: #8C1D28;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 12vw, 4.4rem);
+      line-height: 1;
+      color: #8C1D28;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #43413E;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #8C1D28;
+      color: #FFFDF8;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(140, 29, 40, 0.25);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover {
+      background: #580D14;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="tape" aria-hidden="true"></div>
+    <span class="badge">ERROR 404</span>
+    <h1>404</h1>
+    <h2>This page slipped off the desk.</h2>
+    <p>The link you opened doesn&rsquo;t exist or has moved. Head back to Saif Ahmad&rsquo;s interactive portfolio deck.</p>
+    <a href="/" class="btn">&larr; Back to Portfolio</a>
+  </main>
+</body>
+</html>
