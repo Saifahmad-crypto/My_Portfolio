@@ -1170,7 +1170,7 @@
           appendTermLine('<span class="t-ok">Saif Ahmad</span> — 1st-Year B.Tech CSE Undergrad (Supaul Engineering College, BEU) | Class XII: 82.8% (AMU).');
           break;
         case 'skills':
-          appendTermLine('Stack: <span class="t-cmd">C Programming, Python (Beginner), HTML5, CSS3, JavaScript, Git/GitHub, VS Code, Vercel</span>. Exploring Cybersecurity &amp; AI-Assisted Dev.');
+          appendTermLine('Stack: <span class="t-cmd">C Programming, Python (learning, built PyVerse), HTML5, CSS3, JavaScript, Git/GitHub, VS Code, Vercel</span>. Exploring Cybersecurity &amp; AI-Assisted Dev.');
           break;
         case 'projects':
           appendTermLine('1. <span class="t-cmd">sudo spandr</span> — AI Email Threat Detection &amp; Forensics (sudospandrsce.vercel.app)');
