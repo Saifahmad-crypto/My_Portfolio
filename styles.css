@@ -2576,3 +2576,145 @@ body {
   font-family: inherit;
   font-size: 0.85rem;
 }
+
+/* ====================================================
+   SLIDE 3: HAND-CRAFTED NOTEBOOK TECH SHEET (CLEAN)
+   ==================================================== */
+.tech-notebook-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: clamp(22px, 4vw, 48px);
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.notebook-sheet {
+  position: relative;
+  background: #FFFDF8;
+  border: 1px solid rgba(30, 29, 27, 0.14);
+  border-radius: 4px;
+  padding: clamp(24px, 3.2vw, 38px) clamp(22px, 3vw, 34px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 35px,
+    rgba(140, 29, 40, 0.08) 36px
+  );
+}
+
+.notebook-tape {
+  position: absolute;
+  top: -12px;
+  left: 36px;
+  width: 78px;
+  height: 24px;
+  background: rgba(214, 189, 142, 0.85);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+.nb-row {
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(30, 29, 27, 0.16);
+}
+
+.nb-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.nb-row:first-of-type {
+  padding-top: 4px;
+}
+
+.nb-label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--crimson);
+  margin-bottom: 5px;
+}
+
+.nb-items {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  font-weight: 700;
+  color: #1E1D1B;
+  line-height: 1.5;
+}
+
+.pinned-field-note {
+  position: relative;
+  background: #FEF3C7;
+  border: 1px solid rgba(180, 120, 20, 0.28);
+  border-radius: 3px;
+  padding: clamp(22px, 3vw, 32px) 24px;
+  box-shadow: 0 14px 28px rgba(80, 50, 10, 0.12);
+  transform: rotate(2deg);
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.pinned-field-note:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.note-pin-dot {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #E11D48, #8C1D28);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.note-kicker {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #92400E;
+}
+
+.pinned-field-note h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+  color: #1E1D1B;
+  margin: 6px 0 10px;
+}
+
+.pinned-field-note p {
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  line-height: 1.6;
+  color: #451A03;
+}
+
+.note-hand-sign {
+  display: block;
+  margin-top: 14px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--crimson);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .tech-notebook-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pinned-field-note {
+    transform: rotate(0deg);
+  }
+}
