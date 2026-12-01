@@ -2970,105 +2970,87 @@ body {
 }
 
 /* ====================================================
-   SLIDE 7: 4-STEP ENGINEERING WORKFLOW PIPELINE
+   SLIDE 7: CLEAN TAPED DESK LOG SHEET (NO AI CARDS)
    ==================================================== */
-.workflow-pipeline-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(14px, 2vw, 24px);
-  max-width: 1100px;
+.desk-log-sheet {
+  position: relative;
+  max-width: 780px;
   width: 100%;
   margin: 0 auto;
-}
-
-.wf-card {
   background: #FFFDF8;
-  border: 1.5px solid rgba(30, 29, 27, 0.14);
-  border-top: 5px solid var(--crimson);
-  border-radius: 8px;
-  padding: clamp(18px, 2.2vw, 26px) 18px;
+  border: 1px solid rgba(30, 29, 27, 0.14);
+  border-radius: 4px;
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3.2vw, 38px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+  gap: 14px;
 }
 
-.wf-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 36px rgba(140, 29, 40, 0.14);
+.desk-log-tape {
+  position: absolute;
+  top: -11px;
+  left: 34px;
+  width: 82px;
+  height: 22px;
+  background: rgba(214, 189, 142, 0.88);
+  transform: rotate(-2.5deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
 }
 
-.wf-step-2 { border-top-color: #D97706; }
-.wf-step-3 { border-top-color: #1E293B; }
-.wf-step-4 { border-top-color: #15803D; }
-
-.wf-top-row {
+.log-entry {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(30, 29, 27, 0.14);
 }
 
-.wf-num {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 900;
-  font-size: clamp(1.7rem, 2.4vw, 2.2rem);
-  line-height: 1;
-  color: rgba(30, 29, 27, 0.18);
+.log-entry:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
 }
 
-.wf-tag {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.64rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: rgba(140, 29, 40, 0.1);
-  color: var(--crimson);
-}
-
-.wf-step-2 .wf-tag { background: rgba(217, 119, 6, 0.12); color: #92400E; }
-.wf-step-3 .wf-tag { background: rgba(30, 41, 59, 0.1); color: #1E293B; }
-.wf-step-4 .wf-tag { background: rgba(21, 128, 61, 0.12); color: #166534; }
-
-.wf-card h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 900;
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
-  color: #111111;
-  line-height: 1.2;
-}
-
-.wf-card p {
-  font-size: clamp(0.8rem, 0.95vw, 0.88rem);
-  line-height: 1.55;
-  color: #464440;
-  flex: 1;
-}
-
-.wf-foot {
+.log-mark {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #6B7280;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(30, 29, 27, 0.15);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--crimson);
+  padding-top: 2px;
+  flex-shrink: 0;
 }
 
-@media (max-width: 1024px) {
-  .workflow-pipeline-grid {
-    grid-template-columns: repeat(2, 1fr);
-    max-height: 60vh;
-    overflow-y: auto;
-  }
+.log-entry strong {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  color: #111111;
+  margin-bottom: 2px;
+}
+
+.log-entry p {
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+  line-height: 1.5;
+  color: #464440;
+}
+
+.log-sign-off {
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--crimson);
+  text-align: right;
+  margin-top: 2px;
 }
 
 @media (max-width: 768px) {
-  .workflow-pipeline-grid {
-    grid-template-columns: 1fr;
-    max-height: none;
-    gap: 12px;
+  .desk-log-sheet {
+    padding: 20px 16px;
+    gap: 11px;
+  }
+  .log-entry {
+    gap: 10px;
+    padding-bottom: 10px;
   }
 }
