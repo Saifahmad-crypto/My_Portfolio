@@ -794,11 +794,14 @@
   const modalTechChips = document.getElementById('modalTechChips');
   const modalIframe = document.getElementById('modalIframe');
   const modalLoader = document.getElementById('modalLoader');
+  const modalFallback = document.getElementById('modalFallback');
+  const modalFallbackLink = document.getElementById('modalFallbackLink');
   const modalLaunchBtn = document.getElementById('modalLaunchBtn');
   const modalPrevBtn = document.getElementById('modalPrevBtn');
   const modalNextBtn = document.getElementById('modalNextBtn');
   const projectKeys = Object.keys(projectData);
   let currentProjectKey = projectKeys[0];
+  let modalLoadTimer = null;
 
   function openProjectModal(key) {
     const data = projectData[key];
@@ -820,16 +823,26 @@
       modalTechChips.appendChild(chip);
     });
 
-    // Show loader & load live iframe (with timeout fallback if host blocks embedding)
+    // Lazy-load live iframe only when modal opens, with small loader & fallback
+    clearTimeout(modalLoadTimer);
+    if (modalFallback) modalFallback.hidden = true;
+    if (modalFallbackLink) modalFallbackLink.href = data.url;
     if (modalLoader) modalLoader.classList.remove('is-hidden');
-    modalIframe.src = data.url;
-    const loaderFallbackTimer = setTimeout(() => {
+
+    const showPreviewFallback = () => {
+      clearTimeout(modalLoadTimer);
       if (modalLoader) modalLoader.classList.add('is-hidden');
-    }, 4000);
-    modalIframe.onload = () => {
-      clearTimeout(loaderFallbackTimer);
-      if (modalLoader) modalLoader.classList.add('is-hidden');
+      if (modalFallback) modalFallback.hidden = false;
     };
+
+    modalIframe.onload = () => {
+      clearTimeout(modalLoadTimer);
+      if (modalLoader) modalLoader.classList.add('is-hidden');
+      if (modalFallback) modalFallback.hidden = true;
+    };
+    modalIframe.onerror = showPreviewFallback;
+    modalLoadTimer = setTimeout(showPreviewFallback, 7000);
+    modalIframe.src = data.url;
 
     projectModal.classList.add('is-open');
     projectModal.setAttribute('aria-hidden', 'false');
@@ -850,9 +863,13 @@
   if (modalNextBtn) modalNextBtn.addEventListener('click', () => stepProjectModal(1));
 
   function closeProjectModal() {
+    clearTimeout(modalLoadTimer);
     projectModal.classList.remove('is-open');
     projectModal.setAttribute('aria-hidden', 'true');
-    modalIframe.src = '';
+    modalIframe.onload = null;
+    modalIframe.onerror = null;
+    modalIframe.removeAttribute('src');
+    if (modalFallback) modalFallback.hidden = true;
   }
 
   // Bind clicks for modal triggers

@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5.5">
+  <link rel="stylesheet" href="styles.css?v=5.6">
 </head>
 <body>
 
@@ -627,8 +627,15 @@
             <div class="browser-url-pill" id="modalUrlPill"></div>
           </div>
           <div class="modal-live-view">
-            <iframe id="modalIframe" src="" title="Live Project Preview" loading="lazy"></iframe>
-            <div class="modal-loader" id="modalLoader"><span>⚡ Loading Live Preview...</span></div>
+            <iframe id="modalIframe" title="Live Project Preview" loading="lazy"></iframe>
+            <div class="modal-loader" id="modalLoader">
+              <span class="modal-spinner" aria-hidden="true"></span>
+              <span>Loading live preview&hellip;</span>
+            </div>
+            <div class="modal-fallback" id="modalFallback" hidden>
+              <p>Live preview couldn&rsquo;t load inside this frame.</p>
+              <a href="#" target="_blank" rel="noopener" class="modal-fallback-link" id="modalFallbackLink">Open Live App &rarr;</a>
+            </div>
           </div>
         </div>
 
@@ -697,6 +704,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=4.6" defer></script>
+  <script src="script.js?v=4.7" defer></script>
 </body>
 </html>

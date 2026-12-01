@@ -1630,19 +1630,75 @@ body {
   position: absolute;
   inset: 0;
   background: #141315;
-  color: var(--gold);
+  color: #E5E7EB;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.3s ease;
+  gap: 10px;
+  transition: opacity 0.25s ease;
   pointer-events: none;
+}
+
+.modal-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--gold);
+  animation: modalSpin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes modalSpin {
+  to { transform: rotate(360deg); }
 }
 
 .modal-loader.is-hidden {
   opacity: 0;
+}
+
+.modal-fallback {
+  position: absolute;
+  inset: 0;
+  background: #141315;
+  color: #E5E7EB;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.modal-fallback[hidden] {
+  display: none;
+}
+
+.modal-fallback p {
+  margin: 0;
+  color: #9CA3AF;
+}
+
+.modal-fallback-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1A1918;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.modal-fallback-link:hover {
+  transform: translateY(-1px);
 }
 
 .modal-sidebar-info {
