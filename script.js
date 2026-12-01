@@ -24,7 +24,8 @@
     bellaciao: { label: '🎭 Bella Ciao', src: 'bellaciao.mp3' }
   };
 
-  let currentTrackKey = 'rasputin';
+  const trackKeys = Object.keys(MUSIC_TRACKS);
+  let currentTrackKey = trackKeys[Math.floor(Math.random() * trackKeys.length)];
   let bgMusic = null;
   let isSwitchingTrack = false;
 
@@ -83,6 +84,10 @@
   const musicMenuBtn = document.getElementById('musicMenuBtn');
   const musicDropdown = document.getElementById('musicDropdown');
   const musicOptions = Array.from(document.querySelectorAll('.music-option'));
+
+  // Sync UI badge & dropdown active state with the randomly chosen initial track
+  if (musicTrackName) musicTrackName.textContent = MUSIC_TRACKS[currentTrackKey].label;
+  musicOptions.forEach(opt => opt.classList.toggle('active', opt.dataset.track === currentTrackKey));
 
   function startMusic() {
     if (hasStartedMusic || isMuted) return;
