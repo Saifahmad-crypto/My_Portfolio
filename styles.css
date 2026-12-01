@@ -826,6 +826,8 @@ body {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
   margin-bottom: 6px;
 }
+
+.rotate-asterisk {
   font-size: 2rem;
   line-height: 1;
   align-self: flex-end;
