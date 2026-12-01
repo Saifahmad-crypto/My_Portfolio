@@ -10,7 +10,7 @@
   const phoneHang = document.getElementById('phoneHang');
 
   let currentIndex = 0;
-  let isAutoPlaying = false;
+  let isAutoPlaying = true;
   let autoTimer = null;
   let isTransitioning = false;
   const SLIDE_INTERVAL = 7000;
