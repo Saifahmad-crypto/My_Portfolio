@@ -3244,27 +3244,32 @@ body {
 /* ====================================================
    SHARE BUTTON, TERMINAL KBD HINT, SLIDE MAP & TOAST
    ==================================================== */
-.share-header-btn {
+.share-floating-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 35;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(140, 29, 40, 0.25);
-  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 253, 248, 0.35);
+  background: rgba(255, 253, 248, 0.92);
   backdrop-filter: blur(8px);
   font-family: 'Montserrat', sans-serif;
   font-size: 0.72rem;
   font-weight: 800;
   color: var(--crimson);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
   cursor: pointer;
   transition: all 0.22s ease;
 }
 
-.share-header-btn:hover {
-  background: var(--crimson);
-  color: #FFF;
-  border-color: var(--crimson);
+.share-floating-btn:hover {
+  background: #FFD238;
+  color: #1E1D1B;
+  border-color: #FFD238;
   transform: translateY(-2px);
 }
 
@@ -3444,8 +3449,13 @@ body {
 }
 
 @media (max-width: 768px) {
-  .kbd-hint { display: none; }
-  .share-header-btn { padding: 4px 10px; font-size: 0.65rem; }
+  .share-floating-btn {
+    right: 10px;
+    bottom: 18px;
+    padding: 5px 9px;
+    font-size: 0.68rem;
+  }
+  .share-floating-btn .share-label { display: none; }
   .slide-map-grid { grid-template-columns: 1fr; }
   .slide-map-sheet { padding: 18px 16px; }
 }

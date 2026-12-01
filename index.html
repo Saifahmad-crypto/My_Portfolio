@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4.9">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
 
@@ -94,13 +94,9 @@
         <a href="resume.pdf" target="_blank" rel="noopener" class="resume-header-btn" id="resumeBtn" title="View / Download Saif Ahmad's Resume (PDF)">
           <span>📄</span> Resume
         </a>
-        <!-- One-Tap Share Portfolio -->
-        <button type="button" class="share-header-btn" id="sharePortfolioBtn" title="Share Portfolio Link" aria-label="Share Portfolio">
-          <span>↗</span> Share
-        </button>
         <!-- Quick Dev Terminal Trigger (Ctrl+K or ~) -->
         <button class="terminal-header-btn" id="openTerminalBtn" title="Open Dev Terminal (Ctrl+K or ~)" aria-label="Open Developer Terminal">
-          &gt;_ <kbd class="kbd-hint">Ctrl+K</kbd>
+          &gt;_
         </button>
         <button class="auto-play-pill" id="autoPlayToggle">
           <span class="live-dot"></span>
@@ -583,6 +579,11 @@
 
     <!-- Bottom Progress Dots -->
     <div class="deck-dots" id="dotsContainer"></div>
+
+    <!-- One-Tap Share Portfolio (Bottom-Right Corner) -->
+    <button type="button" class="share-floating-btn" id="sharePortfolioBtn" title="Share Portfolio Link" aria-label="Share Portfolio">
+      <span>↗</span> <span class="share-label">Share</span>
+    </button>
 
     <!-- Subtle Micro-Credits Footer -->
     <footer class="deck-micro-footer">
