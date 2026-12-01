@@ -621,8 +621,8 @@
       title: 'voxtrace',
       tag: 'VOICE ANALYSIS PLATFORM · PROTOTYPE',
       url: 'https://voxtrace.vercel.app/',
-      desc: 'Voice Analysis Platform prototype focused on intelligent audio signal tracing, interface development, UI/UX exploration, and real-time waveform visualization.',
-      stack: ['Web Audio API', 'Voice Analysis', 'UI/UX Exploration', 'Canvas DSP', 'Vercel Live']
+      desc: 'Voice Analysis Platform (Prototype) — contributed to frontend interface development, UI/UX exploration, project research, and structured documentation.',
+      stack: ['Voice Analysis', 'Interface Dev', 'UI/UX Exploration', 'Documentation', 'Vercel Live']
     },
     pyverse: {
       title: 'pyverse ai tutor',
