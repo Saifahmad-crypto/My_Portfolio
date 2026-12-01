@@ -367,16 +367,68 @@
     });
   }
 
-  function goToSlide(targetIdx) {
+  const SLIDE_SLUGS = [
+    'cover',
+    'about',
+    'tech',
+    'sudo-spandr',
+    'voxtrace',
+    'pyverse',
+    'workflow',
+    'engineering',
+    'systems',
+    'connect'
+  ];
+
+  const SLUG_ALIASES = {
+    projects: 3,
+    work: 3,
+    skills: 2,
+    contact: 9
+  };
+
+  function getSlideIndexFromHash() {
+    const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+    if (!hash) return 0;
+    const directIdx = SLIDE_SLUGS.indexOf(hash);
+    if (directIdx !== -1) return directIdx;
+    if (hash in SLUG_ALIASES) return SLUG_ALIASES[hash];
+    return 0;
+  }
+
+  function hideExploreHint() {
+    const hint = document.getElementById('exploreHint');
+    if (hint && !hint.classList.contains('is-hidden')) {
+      hint.classList.add('is-hidden');
+    }
+  }
+
+  function goToSlide(targetIdx, options = {}) {
+    const { skipHistory = false, instant = false } = options;
     const nextIdx = (targetIdx + slides.length) % slides.length;
-    if (nextIdx === currentIndex || isTransitioning) return;
+    if (nextIdx === currentIndex && !instant) return;
+    if (isTransitioning && !instant) return;
+
+    hideExploreHint();
+
+    if (!skipHistory && SLIDE_SLUGS[nextIdx]) {
+      history.pushState({ slide: nextIdx }, '', `#${SLIDE_SLUGS[nextIdx]}`);
+    }
+
+    if (instant) {
+      slides[currentIndex].classList.remove('active');
+      currentIndex = nextIdx;
+      slides[currentIndex].classList.add('active');
+      updateIndicator(currentIndex);
+      return;
+    }
 
     isTransitioning = true;
     wipeCurtain.classList.remove('wipe-running');
     void wipeCurtain.offsetWidth;
     wipeCurtain.classList.add('wipe-running');
 
-    // Real Paper Tear sound + subtle mobile haptic
+    // Real Paper Tear sound (only when muted) + subtle mobile haptic
     playRealPaperTearSound();
     triggerHaptic(12);
 
@@ -389,12 +441,12 @@
       if (slides[currentIndex].classList.contains('slide-presentation')) {
         countUpNumbers(slides[currentIndex]);
       }
-    }, 300);
+    }, 220);
 
     setTimeout(() => {
       wipeCurtain.classList.remove('wipe-running');
       isTransitioning = false;
-    }, 700);
+    }, 500);
 
     resetAutoPlay();
   }
@@ -465,6 +517,9 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+    if (inInput) return;
+
     startMusic();
     if (e.key === 'ArrowRight') nextSlide();
     else if (e.key === 'ArrowLeft') prevSlide();
@@ -472,6 +527,38 @@
       e.preventDefault();
       toggleAutoPlay();
     }
+  });
+
+  // Trackpad / Mouse Wheel Slide Navigation (with modal & scroll guards)
+  let lastWheelTime = 0;
+  window.addEventListener('wheel', (e) => {
+    const projectModalEl = document.getElementById('projectModal');
+    const devTerminalEl = document.getElementById('devTerminalModal');
+    if (projectModalEl?.classList.contains('is-open') || devTerminalEl?.classList.contains('is-open')) {
+      return;
+    }
+
+    // Do not hijack scroll if active slide has internal vertical scroll room
+    const activeSlide = slides[currentIndex];
+    if (activeSlide && activeSlide.scrollHeight > activeSlide.clientHeight + 8) {
+      const atTop = activeSlide.scrollTop <= 2;
+      const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
+      if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+    }
+
+    const now = performance.now();
+    if (now - lastWheelTime < 700 || Math.abs(e.deltaY) < 28) return;
+    lastWheelTime = now;
+
+    startMusic();
+    if (e.deltaY > 0) nextSlide();
+    else prevSlide();
+  }, { passive: true });
+
+  // Browser Back / Forward support via URL Hash
+  window.addEventListener('popstate', () => {
+    const targetIdx = getSlideIndexFromHash();
+    goToSlide(targetIdx, { skipHistory: true });
   });
 
   // Enable audio context & start music on first user touch / click anywhere
@@ -483,8 +570,13 @@
     }, { once: true });
   });
 
-  // Start
-  updateIndicator(0);
+  // Start at hash slide if provided (e.g., #connect, #projects)
+  const initialIdx = getSlideIndexFromHash();
+  if (initialIdx !== 0) {
+    goToSlide(initialIdx, { skipHistory: true, instant: true });
+  } else {
+    updateIndicator(0);
+  }
   startAutoPlay();
 })();
 

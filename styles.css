@@ -751,7 +751,7 @@ body {
 }
 
 .torn-wipe-curtain.wipe-running {
-  animation: curtainWipeUp 0.68s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation: curtainWipeUp 0.5s cubic-bezier(0.7, 0, 0.3, 1) forwards;
 }
 
 @keyframes curtainWipeUp {
@@ -3157,5 +3157,97 @@ body {
   .connect-desk-grid {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+}
+
+/* ====================================================
+   UX POLISH: DISCOVERABILITY HINTS, STAGGER & A11Y
+   ==================================================== */
+.phone-tap-hint {
+  position: absolute;
+  top: 44%;
+  right: -74px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--crimson);
+  white-space: nowrap;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.phone-tap-hint::before {
+  content: '↙ ';
+  font-style: normal;
+}
+
+.explore-hint-pill {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px dashed rgba(140, 29, 40, 0.28);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #55534F;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.explore-hint-pill.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .phone-tap-hint {
+    right: -54px;
+    font-size: 0.88rem;
+  }
+  .explore-hint-pill {
+    font-size: 0.62rem;
+    margin-top: 16px;
+  }
+}
+
+/* Subtle Staggered Entrance on Active Slide */
+@keyframes slideChildIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.p-slide.active > *:nth-child(1) {
+  animation: slideChildIn 0.38s var(--ease-spring) both;
+}
+
+.p-slide.active > *:nth-child(2) {
+  animation: slideChildIn 0.44s var(--ease-spring) 0.07s both;
+}
+
+/* Keyboard Focus Accessibility */
+:focus-visible {
+  outline: 2.5px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  .torn-wipe-curtain {
+    display: none !important;
   }
 }
