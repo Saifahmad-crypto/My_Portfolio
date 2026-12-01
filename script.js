@@ -26,23 +26,41 @@
 
   let currentTrackKey = 'rasputin';
   let bgMusic = null;
+  let isSwitchingTrack = false;
+
+  function playNextTrack() {
+    if (isSwitchingTrack) return;
+    isSwitchingTrack = true;
+    const keys = Object.keys(MUSIC_TRACKS);
+    const nextIdx = (keys.indexOf(currentTrackKey) + 1) % keys.length;
+    selectTrack(keys[nextIdx]);
+    setTimeout(() => { isSwitchingTrack = false; }, 400);
+  }
 
   function getBgMusic() {
     if (!bgMusic) {
       bgMusic = new Audio();
       bgMusic.preload = 'none';
       bgMusic.src = MUSIC_TRACKS[currentTrackKey].src;
-      bgMusic.loop = true;
+      bgMusic.loop = false;
       bgMusic.volume = 0.55;
 
-      // Enforce hook-only loop for tracks with hookStart/hookEnd (e.g., Rasputin)
+      // Auto-advance to next track when hook ends (e.g., Rasputin)
       bgMusic.addEventListener('timeupdate', () => {
+        if (isSwitchingTrack) return;
         const track = MUSIC_TRACKS[currentTrackKey];
         if (track && typeof track.hookStart === 'number' && typeof track.hookEnd === 'number') {
-          if (bgMusic.currentTime >= track.hookEnd || bgMusic.currentTime < track.hookStart - 0.5) {
+          if (bgMusic.currentTime >= track.hookEnd) {
+            playNextTrack();
+          } else if (bgMusic.currentTime < track.hookStart - 0.5) {
             bgMusic.currentTime = track.hookStart;
           }
         }
+      });
+
+      // Auto-advance when any MP3 hook clip finishes playing
+      bgMusic.addEventListener('ended', () => {
+        playNextTrack();
       });
 
       bgMusic.addEventListener('loadedmetadata', () => {
@@ -138,9 +156,7 @@
   if (musicNextBtn) {
     musicNextBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const keys = Object.keys(MUSIC_TRACKS);
-      const nextIdx = (keys.indexOf(currentTrackKey) + 1) % keys.length;
-      selectTrack(keys[nextIdx]);
+      playNextTrack();
     });
   }
 
