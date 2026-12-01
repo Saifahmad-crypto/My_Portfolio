@@ -641,28 +641,6 @@
     });
   }
 
-  // 2. Category Filter Pills Logic
-  const filterPills = document.querySelectorAll('.filter-pill');
-  const categorySlideMap = {
-    all: 0,
-    web: 3,      // Jump to sudo spandr
-    python: 5,   // Jump to pyverse
-    systems: 6   // Jump to development workflow
-  };
-
-  filterPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      filterPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      const cat = pill.dataset.filter;
-      const targetSlide = categorySlideMap[cat];
-      if (targetSlide !== undefined) {
-        startMusic();
-        goToSlide(targetSlide);
-      }
-    });
-  });
-
   // ====================================================
   // DYNAMIC TAB TITLE ANIMATION ON TAB SWITCH
   // ====================================================
