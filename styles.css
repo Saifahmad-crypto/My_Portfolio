@@ -73,7 +73,7 @@ body {
 .deck-nav {
   display: flex;
   flex-wrap: nowrap;
-  gap: clamp(6px, 0.9vw, 16px);
+  gap: clamp(8px, 1.05vw, 18px);
   align-items: center;
   flex: 1;
   min-width: 0;
@@ -84,9 +84,9 @@ body {
   background: none;
   border: none;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.64rem, 0.76vw, 0.76rem);
+  font-size: clamp(0.68rem, 0.85vw, 0.8rem);
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.07em;
   white-space: nowrap;
   color: #1A1918;
   cursor: pointer;
@@ -935,12 +935,22 @@ body {
   transform: translateY(-2px);
 }
 
-/* 5-Track Music Switcher Dropdown */
+/* 5-Track Music Switcher Dropdown (Merged Single Pill) */
 .music-switcher-wrap {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 29, 40, 0.28);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-switcher-wrap:has(.is-playing) {
+  border-color: rgba(140, 29, 40, 0.48);
+  box-shadow: 0 0 0 3px rgba(140, 29, 40, 0.1);
 }
 
 .music-select-toggle {
@@ -949,15 +959,19 @@ body {
   justify-content: center;
   width: 24px;
   height: 28px;
-  border-radius: 999px;
-  border: 1px solid rgba(140, 29, 40, 0.25);
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(8px);
+  border: none;
+  border-left: 1px solid rgba(140, 29, 40, 0.16);
+  border-radius: 0;
+  background: transparent;
   color: var(--crimson);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 800;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.music-select-toggle:last-of-type {
+  border-radius: 0 999px 999px 0;
 }
 
 .music-select-toggle:hover {
@@ -1073,24 +1087,21 @@ body {
 .reel-music-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(140, 29, 40, 0.28);
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px 0 0 999px;
+  border: none;
+  background: transparent;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--crimson);
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 .reel-music-badge:hover {
-  background: #FFF;
-  border-color: var(--crimson);
-  transform: translateY(-1px);
+  background: rgba(140, 29, 40, 0.08);
 }
 
 .audio-state-icon {
@@ -3311,10 +3322,7 @@ body {
   opacity: 0.88;
 }
 
-.reel-music-badge.is-playing {
-  border-color: rgba(140, 29, 40, 0.48);
-  box-shadow: 0 0 0 3px rgba(140, 29, 40, 0.12);
-}
+/* Merged music pill handles active glow on .music-switcher-wrap */
 
 /* Quick Slide Map Drawer */
 .slide-map-backdrop {
