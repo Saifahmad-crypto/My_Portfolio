@@ -3168,3 +3168,61 @@ body {
     gap: 16px;
   }
 }
+
+/* ====================================================
+   SLIDE 9: CLEAN SYSTEMS & INTERESTS BOARD
+   ==================================================== */
+.systems-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(16px, 2.4vw, 26px);
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sys-note-card {
+  background: #FFFDF8;
+  border: 1px solid rgba(30, 29, 27, 0.14);
+  border-left: 4px solid var(--crimson);
+  border-radius: 4px;
+  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.4vw, 26px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+}
+
+.sys-note-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(140, 29, 40, 0.12);
+}
+
+.sys-index {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+
+.sys-note-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  color: #111111;
+  margin-bottom: 6px;
+}
+
+.sys-note-card p {
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+  line-height: 1.55;
+  color: #464440;
+}
+
+@media (max-width: 768px) {
+  .systems-board-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
