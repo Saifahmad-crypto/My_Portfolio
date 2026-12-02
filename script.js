@@ -992,6 +992,11 @@
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const honey = document.getElementById('contactHoney');
+      if (honey && honey.value) {
+        contactForm.reset();
+        return;
+      }
       const name = document.getElementById('senderName').value.trim();
       const email = document.getElementById('senderEmail').value.trim();
       const msg = document.getElementById('senderMsg').value.trim();
@@ -1081,6 +1086,12 @@
   const ghStarsLabelEl = document.getElementById('ghStarsLabel');
   const ghLatestRepoEl = document.getElementById('ghLatestRepo');
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
   function applyGitHubStats(user, repos) {
     if (user && typeof user.public_repos === 'number' && user.public_repos > 0 && ghReposEl) {
       ghReposEl.textContent = `${user.public_repos}+`;
@@ -1107,7 +1118,7 @@
       ghStarsLabelEl.textContent = 'GitHub Stars';
     }
     if (ghLatestRepoEl && repos[0]?.name) {
-      ghLatestRepoEl.innerHTML = `<span class="dot-streak"></span> Latest Push: <strong>${repos[0].name}</strong>`;
+      ghLatestRepoEl.innerHTML = `<span class="dot-streak"></span> Latest Push: <strong>${escapeHtml(repos[0].name)}</strong>`;
     }
   }
 
@@ -1203,7 +1214,7 @@
       terminalInput.value = '';
       if (!raw) return;
 
-      appendTermLine(`<span class="t-ok">saif@dev:~$</span> ${raw.replace(/</g, '&lt;')}`);
+      appendTermLine(`<span class="t-ok">saif@dev:~$</span> ${escapeHtml(raw)}`);
       const parts = raw.toLowerCase().split(/\s+/);
       const cmd = parts[0];
 
@@ -1246,7 +1257,7 @@
           closeTerminal();
           break;
         default:
-          appendTermLine(`Command not found: ${cmd}. Type <span class="t-cmd">help</span>.`, 't-err');
+          appendTermLine(`Command not found: ${escapeHtml(cmd)}. Type <span class="t-cmd">help</span>.`, 't-err');
       }
     });
   }

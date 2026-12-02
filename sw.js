@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './styles.min.css?v=6.2',
-  './script.min.js?v=5.3',
+  './script.min.js?v=5.4',
   './favicon.svg',
   './saif-closeup.webp',
   './spandr-preview.webp',
