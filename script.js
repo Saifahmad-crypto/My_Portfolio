@@ -809,6 +809,7 @@
   const modalFallbackText = document.getElementById('modalFallbackText');
   const modalFallbackLink = document.getElementById('modalFallbackLink');
   const modalLaunchBtn = document.getElementById('modalLaunchBtn');
+  const modalGithubBtn = document.getElementById('modalGithubBtn');
   const modalPrevBtn = document.getElementById('modalPrevBtn');
   const modalNextBtn = document.getElementById('modalNextBtn');
   const projectKeys = Object.keys(projectData);
@@ -825,6 +826,7 @@
     modalUrlPill.textContent = data.url;
     modalDesc.textContent = data.desc;
     modalLaunchBtn.href = data.url;
+    if (modalGithubBtn) modalGithubBtn.href = data.github || 'https://github.com/Saifahmad-crypto';
 
     // Populate tech chips
     modalTechChips.innerHTML = '';
