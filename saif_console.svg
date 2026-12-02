@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="420" style="background: #0B0D12; border: 1.5px solid #D49A3A; border-radius: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">
+  <style>
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes scan { 0% { transform: translateY(-10px); } 100% { transform: translateY(430px); } }
+    @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .cursor { animation: blink 1s infinite; fill: #00FF88; }
+    .scanline { animation: scan 5.5s linear infinite; stroke: rgba(212, 154, 58, 0.16); stroke-width: 2; }
+    .radar { transform-origin: 655px 215px; animation: rotate 18s linear infinite; }
+    .radar-rev { transform-origin: 655px 215px; animation: rotate 12s linear infinite reverse; }
+    .pulse-dot { animation: pulse 2s ease-in-out infinite; }
+    .t-gold { fill: #FBBF24; }
+    .t-green { fill: #00FF88; }
+    .t-crimson { fill: #FB7185; }
+    .t-cyan { fill: #38BDF8; }
+    .t-muted { fill: #94A3B8; }
+    .t-white { fill: #F8FAFC; }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(212, 154, 58, 0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="#0B0D12" />
+  <rect width="800" height="420" fill="url(#grid)" />
+  <line x1="0" y1="0" x2="800" y2="0" class="scanline" />
+
+  <!-- Window Titlebar -->
+  <circle cx="24" cy="22" r="6" fill="#FF5F56" />
+  <circle cx="44" cy="22" r="6" fill="#FFBD2E" />
+  <circle cx="64" cy="22" r="6" fill="#27C93F" />
+  <text x="88" y="26" class="t-muted" font-size="12">saif@btech-cse:~/portfolio — zsh</text>
+  <line x1="14" y1="40" x2="786" y2="40" stroke="rgba(212, 154, 58, 0.25)" stroke-width="1" />
+
+  <!-- Terminal Commands -->
+  <g font-size="13.5">
+    <text x="26" y="74" class="t-green">saif@dev:~$ <tspan class="t-white">whoami</tspan></text>
+    <text x="26" y="96" class="t-muted">[+] Saif Ahmad — 1st-Yr B.Tech CSE (BEU) | Class XII: 82.8% (AMU)</text>
+    <text x="26" y="116" class="t-muted">[+] Full-Stack Web Developer &amp; Programmer</text>
+
+    <text x="26" y="152" class="t-green">saif@dev:~$ <tspan class="t-white">stack --list</tspan></text>
+    <text x="26" y="174" class="t-gold">[+] Core: <tspan class="t-white">C, Python (learning, built PyVerse), HTML5, CSS3, JS</tspan></text>
+    <text x="26" y="194" class="t-gold">[+] Tools: <tspan class="t-white">VS Code, Git, GitHub, Vercel, Antigravity</tspan></text>
+
+    <text x="26" y="230" class="t-green">saif@dev:~$ <tspan class="t-white">projects --live</tspan></text>
+    <text x="26" y="252" class="t-cyan">[1] sudo spandr <tspan class="t-muted">— Email Forensics (Hackathon Pick)</tspan></text>
+    <text x="26" y="272" class="t-cyan">[2] voxtrace    <tspan class="t-muted">— Voice Analysis Prototype</tspan></text>
+    <text x="26" y="292" class="t-cyan">[3] pyverse     <tspan class="t-muted">— Interactive Python Tutor</tspan></text>
+
+    <text x="26" y="330" class="t-green">saif@dev:~$ <tspan class="t-white">explore --focus</tspan></text>
+    <text x="26" y="352" class="t-crimson">[&gt;] Cybersecurity, Ethical Hacking &amp; AI-Assisted Workflows</text>
+
+    <text x="26" y="388" class="t-green">saif@dev:~$ <tspan class="t-white">open https://saifahmad-portfolio.vercel.app</tspan></text>
+    <rect x="448" y="376" width="9" height="15" class="cursor" />
+  </g>
+
+  <!-- Right Animated Cyber Radar / Node Graphic -->
+  <g>
+    <circle cx="655" cy="215" r="96" fill="none" stroke="rgba(212, 154, 58, 0.16)" stroke-width="1.5" />
+    <circle cx="655" cy="215" r="66" fill="none" stroke="rgba(0, 255, 136, 0.18)" stroke-width="1.2" stroke-dasharray="6 6" class="radar-rev" />
+    <circle cx="655" cy="215" r="88" fill="none" stroke="#D49A3A" stroke-width="2" stroke-dasharray="28 18 8 18" class="radar" />
+    <circle cx="655" cy="215" r="34" fill="rgba(140, 29, 40, 0.25)" stroke="#FB7185" stroke-width="1.5" />
+    <text x="655" y="220" text-anchor="middle" class="t-gold" font-size="16" font-weight="bold">&gt;_</text>
+    <circle cx="655" cy="127" r="4.5" fill="#00FF88" class="pulse-dot" />
+    <circle cx="743" cy="215" r="4" fill="#38BDF8" class="pulse-dot" />
+    <text x="655" y="344" text-anchor="middle" class="t-muted" font-size="11">STATUS: ONLINE // OPEN TO BUILD</text>
+  </g>
+</svg>
