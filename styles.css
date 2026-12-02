@@ -1878,7 +1878,7 @@ body {
 @media (max-width: 768px) {
   /* Scrollable slides for mobile without breaking layout */
   .p-slide {
-    padding: 12px 26px 85px;
+    padding: 20px 34px 88px;
     justify-content: flex-start;
     overflow-y: auto;
     overflow-x: hidden;
@@ -1994,7 +1994,7 @@ body {
   /* Slides 4-6: Projects */
   .case-content-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 24px;
     width: 100%;
     max-width: 100%;
   }

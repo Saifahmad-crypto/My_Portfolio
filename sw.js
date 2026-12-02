@@ -2,7 +2,7 @@ const CACHE_NAME = 'saif-portfolio-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.min.css?v=6.2',
+  './styles.min.css?v=6.3',
   './script.min.js?v=5.4',
   './favicon.svg',
   './saif-closeup.webp',
